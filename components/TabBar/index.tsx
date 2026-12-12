@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { TABS_CONFIG } from "../../constants/tabs";
 import TabBarItem from "./TabBarItem";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 interface TabBarProps {
     state: {
@@ -40,6 +40,7 @@ function getActiveChildRoute(route: any): any {
 }
 
 export default function TabBar({ state, descriptors, navigation }: TabBarProps) {
+    const styles = useStyles();
     const insets = useSafeAreaInsets();
 
     const focusedRoute = state.routes[state.index];

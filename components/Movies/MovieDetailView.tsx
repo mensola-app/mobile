@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { ScrollView, RefreshControl, View, StyleSheet } from "react-native";
+import { ScrollView, RefreshControl, View } from "react-native";
 import MovieHero from "./MovieHero";
 import MovieOverview from "./MovieOverview";
 import MovieCreditsSection from "./MovieCreditsSection";
 import LatestComments from "./LatestComments";
 import { MovieDetailViewProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import WatchedToast from "./WatchedToast";
 import WatchedMovieBottomSheet from "./WatchedMovieBottomSheet";
 import { WatchedMovie } from "@/types/movie.types";
@@ -18,6 +18,8 @@ export default function MovieDetailView({
     error,
     refetch,
 }: MovieDetailViewProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const [isInteractionSheetOpen, setIsInteractionSheetOpen] = useState<boolean>(false);
     const [localRefreshing, setLocalRefreshing] = useState<boolean>(false);
 
@@ -67,8 +69,8 @@ export default function MovieDetailView({
                         <RefreshControl
                             refreshing={isRefreshActive}
                             onRefresh={handleRefresh}
-                            tintColor={Colors.primary}
-                            colors={[Colors.primary]}
+                            tintColor={colors.primary}
+                            colors={[colors.primary]}
                         />
                     ) : undefined
                 }
@@ -135,8 +137,8 @@ export default function MovieDetailView({
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles(() => ({
     container: {
         flex: 1,
     },
-});
+}));

@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { Stack, router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { AuthProvider } from "../context/AuthContext";
+import { ThemeProvider, useTheme } from "../context/ThemeContext";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { queryClient, queryPersistOptions } from "../lib/queryClient";
-import { Colors } from "../constants/colors";
 import { configureGoogleSignIn } from "../services/googleAuth.service";
 import * as Notifications from "expo-notifications";
 import ErrorFallback from "../components/ErrorFallback";
@@ -19,6 +19,35 @@ setupNetworkListener();
 
 // expo-router renders this instead of the app when a render error bubbles up to the root.
 export { ErrorFallback as ErrorBoundary };
+
+function ThemedRootStack() {
+    const { colors, isDark } = useTheme();
+
+    return (
+        <>
+            <StatusBar style={isDark ? "light" : "dark"} />
+            <OfflineBanner />
+            <Stack
+                screenOptions={{
+                    headerShown: false,
+                    contentStyle: { backgroundColor: colors.background },
+                }}>
+                <Stack.Screen name="index" />
+                <Stack.Screen name="(auth)" />
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen
+                    name="taste-card"
+                    options={{
+                        presentation: "transparentModal",
+                        animation: "fade",
+                        headerShown: false,
+                        contentStyle: { backgroundColor: "transparent" },
+                    }}
+                />
+            </Stack>
+        </>
+    );
+}
 
 function RootLayout() {
     useEffect(() => {
@@ -43,28 +72,11 @@ function RootLayout() {
 
     return (
         <PersistQueryClientProvider client={queryClient} persistOptions={queryPersistOptions}>
-            <AuthProvider>
-                <StatusBar style="light" />
-                <OfflineBanner />
-                <Stack
-                    screenOptions={{
-                        headerShown: false,
-                        contentStyle: { backgroundColor: Colors.background },
-                    }}>
-                    <Stack.Screen name="index" />
-                    <Stack.Screen name="(auth)" />
-                    <Stack.Screen name="(tabs)" />
-                    <Stack.Screen
-                        name="taste-card"
-                        options={{
-                            presentation: "transparentModal",
-                            animation: "fade",
-                            headerShown: false,
-                            contentStyle: { backgroundColor: "transparent" },
-                        }}
-                    />
-                </Stack>
-            </AuthProvider>
+            <ThemeProvider>
+                <AuthProvider>
+                    <ThemedRootStack />
+                </AuthProvider>
+            </ThemeProvider>
         </PersistQueryClientProvider>
     );
 }

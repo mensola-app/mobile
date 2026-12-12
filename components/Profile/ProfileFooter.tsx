@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import FooterItem from "./ProfileFooterItem";
 
 import { useProfileContext } from "../../context/ProfileContext";
@@ -26,6 +26,7 @@ const MUSIC_KEYS: StatTypeKey[] = [
 const SOCIAL_KEYS: StatTypeKey[] = ["followersCount", "followingCount"];
 
 export default function ProfileFooter() {
+    const styles = useStyles();
     const { t } = useTranslation();
     const { footerData, handleStatPress } = useProfileContext();
     const { stats } = footerData;

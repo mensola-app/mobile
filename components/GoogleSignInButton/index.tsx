@@ -3,7 +3,8 @@ import { TouchableOpacity, Text, ActivityIndicator, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Ionicons } from "@expo/vector-icons";
 
-import { styles } from "./styles";
+import { useThemeColors } from "@/context/ThemeContext";
+import { useStyles } from "./styles";
 
 interface GoogleSignInButtonProps {
     onPress: () => void;
@@ -18,6 +19,8 @@ export default function GoogleSignInButton({
     disabled = false,
     testID = "google-signin-button",
 }: GoogleSignInButtonProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const isDisabled = disabled || loading;
 
@@ -32,11 +35,11 @@ export default function GoogleSignInButton({
             accessibilityState={{ busy: loading, disabled: isDisabled }}
             testID={testID}>
             {loading ? (
-                <ActivityIndicator size="small" color="#F0F4FF" />
+                <ActivityIndicator size="small" color={colors.textPrimary} />
             ) : (
                 <View style={styles.content}>
                     <View style={styles.iconWrapper}>
-                        <Ionicons name="logo-google" size={18} color="#F0F4FF" />
+                        <Ionicons name="logo-google" size={18} color={colors.textPrimary} />
                     </View>
                     <Text style={styles.label}>{t("auth.google.buttonLabel")}</Text>
                 </View>

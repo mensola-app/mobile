@@ -5,13 +5,15 @@ import { useTranslation } from "react-i18next";
 import Constants from "expo-constants";
 
 import { ListGroup, ListGroupItem } from "@/components/ListGroup";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { LINKS } from "@/constants/links";
 import { logger } from "@/utils/logger";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 export default function AboutView() {
     const { t } = useTranslation();
+    const colors = useThemeColors();
+    const styles = useStyles();
 
     const version = Constants.expoConfig?.version || "1.0.0";
 
@@ -45,7 +47,7 @@ export default function AboutView() {
                     <View style={styles.itemLeft}>
                         <Text style={styles.itemTitle}>{t("settings.about.privacyPolicy")}</Text>
                     </View>
-                    <Ionicons name="open-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="open-outline" size={18} color={colors.textMuted} />
                 </ListGroupItem>
 
                 <ListGroupItem
@@ -55,7 +57,7 @@ export default function AboutView() {
                     <View style={styles.itemLeft}>
                         <Text style={styles.itemTitle}>{t("settings.about.termsOfService")}</Text>
                     </View>
-                    <Ionicons name="open-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="open-outline" size={18} color={colors.textMuted} />
                 </ListGroupItem>
             </ListGroup>
 
@@ -69,7 +71,7 @@ export default function AboutView() {
                         <Text style={styles.itemTitle}>{t("settings.about.tmdbTitle")}</Text>
                         <Text style={styles.itemSubtitle}>{t("settings.about.tmdbDesc")}</Text>
                     </View>
-                    <Ionicons name="open-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="open-outline" size={18} color={colors.textMuted} />
                 </ListGroupItem>
 
                 <ListGroupItem
@@ -79,7 +81,7 @@ export default function AboutView() {
                     <View style={styles.itemLeft}>
                         <Text style={styles.itemTitle}>{t("settings.about.spotifyTitle")}</Text>
                     </View>
-                    <Ionicons name="open-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="open-outline" size={18} color={colors.textMuted} />
                 </ListGroupItem>
             </ListGroup>
 
@@ -90,10 +92,10 @@ export default function AboutView() {
                     onPress={() => handleOpenUrl(LINKS.SOCIAL_X)}
                     testID="about-social-x">
                     <View style={styles.itemWithIconLeft}>
-                        <FontAwesome6 name="x-twitter" size={17} color={Colors.textPrimary} style={styles.socialIcon} />
+                        <FontAwesome6 name="x-twitter" size={17} color={colors.textPrimary} style={styles.socialIcon} />
                         <Text style={styles.itemTitle}>{t("settings.about.followTwitter")}</Text>
                     </View>
-                    <Ionicons name="open-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="open-outline" size={18} color={colors.textMuted} />
                 </ListGroupItem>
 
                 <ListGroupItem
@@ -101,10 +103,10 @@ export default function AboutView() {
                     onPress={() => handleOpenUrl(LINKS.SOCIAL_INSTAGRAM)}
                     testID="about-social-instagram">
                     <View style={styles.itemWithIconLeft}>
-                        <Ionicons name="logo-instagram" size={18} color={Colors.textPrimary} style={styles.socialIcon} />
+                        <Ionicons name="logo-instagram" size={18} color={colors.textPrimary} style={styles.socialIcon} />
                         <Text style={styles.itemTitle}>{t("settings.about.followInstagram")}</Text>
                     </View>
-                    <Ionicons name="open-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="open-outline" size={18} color={colors.textMuted} />
                 </ListGroupItem>
             </ListGroup>
 

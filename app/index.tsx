@@ -1,16 +1,17 @@
 import { Redirect } from "expo-router";
 import { View, ActivityIndicator } from "react-native";
 import { useGlobalUser } from "../context/AuthContext";
-import { Colors } from "../constants/colors";
+import { createThemedStyles, useThemeColors } from "../context/ThemeContext";
 
 export default function Index() {
+    const colors = useThemeColors();
+    const styles = useStyles();
     const { user, isLoading } = useGlobalUser();
 
     if (isLoading) {
         return (
-            <View
-                style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: Colors.background }}>
-                <ActivityIndicator size="large" color={Colors.primary} />
+            <View style={styles.loadingContainer}>
+                <ActivityIndicator size="large" color={colors.primary} />
             </View>
         );
     }
@@ -21,3 +22,12 @@ export default function Index() {
 
     return <Redirect href="/login" />;
 }
+
+const useStyles = createThemedStyles((colors) => ({
+    loadingContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: colors.background,
+    },
+}));

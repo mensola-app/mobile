@@ -12,8 +12,8 @@ import SettingsItem from "./SettingsItem";
 import ImportLetterboxdModal from "./ImportLetterboxdModal";
 import ImportSpotifyModal from "./ImportSpotifyModal";
 import { SettingSection, OptionsSetting } from "./types";
-import { styles } from "./styles";
-import { Colors } from "@/constants/colors";
+import { useStyles } from "./styles";
+import { useThemeColors } from "@/context/ThemeContext";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useGlobalUser } from "@/context/AuthContext";
 import { UserService } from "@/services/user.service";
@@ -56,12 +56,11 @@ const getSettingsConfig = (t: any): SettingSection[] => [
                 id: "theme",
                 type: "options",
                 label: t("settings.menu.preferences.theme"),
-                value: "dark",
-                disabled: true,
+                value: "system",
                 options: [
+                    { label: t("settings.menu.preferences.theme-options.system"), value: "system" },
                     { label: t("settings.menu.preferences.theme-options.dark"), value: "dark" },
                     { label: t("settings.menu.preferences.theme-options.light"), value: "light" },
-                    { label: t("settings.menu.preferences.theme-options.system"), value: "system" },
                 ],
             },
             {
@@ -172,6 +171,8 @@ const getSettingsConfig = (t: any): SettingSection[] => [
 ];
 
 export default function SettingsView() {
+    const colors = useThemeColors();
+    const styles = useStyles();
     const theme = usePreferences((state) => state.theme);
     const language = usePreferences((state) => state.language);
     const defaultTab = usePreferences((state) => state["default-tab"]);
@@ -376,7 +377,7 @@ export default function SettingsView() {
                                     <Text style={[styles.sheetOptionText, isSelected && styles.sheetOptionTextActive]}>
                                         {option.label}
                                     </Text>
-                                    {isSelected && <Ionicons name="checkmark" size={20} color={Colors.primary} />}
+                                    {isSelected && <Ionicons name="checkmark" size={20} color={colors.primary} />}
                                 </TouchableOpacity>
                             );
                         })}

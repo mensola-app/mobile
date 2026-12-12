@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StyleSheet, View, Alert } from "react-native";
+import { View, Alert } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 
@@ -7,10 +7,12 @@ import MovieDetailView from "@/components/Movies/MovieDetailView";
 import { useMovie } from "@/hooks/movie/useMovie";
 import { useFavoriteMovies } from "@/hooks/movie/useFavoriteMovies";
 import { MovieId, TmdbId } from "@/types/common.types";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import ReplaceFavoriteBottomSheet from "@/components/ReplaceFavoriteBottomSheet";
 
 export default function MoviePage() {
+    const colors = useThemeColors();
+    const styles = useStyles();
     const { t } = useTranslation();
     const { movieId, type } = useLocalSearchParams<{
         movieId: string;
@@ -67,7 +69,7 @@ export default function MoviePage() {
                                 id: "add-favorite",
                                 icon: "sparkles",
                                 size: 22,
-                                color: isFavorite ? "#FFD700" : Colors.textMuted,
+                                color: isFavorite ? "#FFD700" : colors.textMuted,
                                 onPress: handleToggleFavorite,
                             },
                         ],
@@ -98,9 +100,9 @@ export default function MoviePage() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
-});
+}));

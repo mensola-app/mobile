@@ -6,9 +6,9 @@ import DynamicList from "@/components/DynamicList";
 import InteractionView from "@/components/Interaction";
 import EmptyState from "@/components/EmptyState";
 import { InteractionItemResponse } from "@/types/interaction.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { EntityInteractionsViewProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 export default function EntityInteractionsView({
     type,
@@ -23,6 +23,8 @@ export default function EntityInteractionsView({
     onRefresh,
     onLike,
 }: EntityInteractionsViewProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
 
     const renderItem = useCallback(
@@ -32,16 +34,16 @@ export default function EntityInteractionsView({
         [onLike],
     );
 
-    const renderSeparator = useCallback(() => <View style={styles.separator} />, []);
+    const renderSeparator = useCallback(() => <View style={styles.separator} />, [styles]);
 
     const renderFooter = useCallback(() => {
         if (!isFetchingNextPage) return null;
         return (
             <View style={styles.footerLoader} testID="entity-interactions-footer-loader">
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={colors.primary} />
             </View>
         );
-    }, [isFetchingNextPage]);
+    }, [isFetchingNextPage, styles, colors.primary]);
 
     const renderEmpty = useCallback(() => {
         if (isLoading) return null;
@@ -64,7 +66,7 @@ export default function EntityInteractionsView({
     if (isLoading && interactions.length === 0) {
         return (
             <View style={styles.loadingContainer} testID="entity-interactions-initial-loader">
-                <ActivityIndicator size="large" color={Colors.primary} />
+                <ActivityIndicator size="large" color={colors.primary} />
             </View>
         );
     }
@@ -107,8 +109,8 @@ export default function EntityInteractionsView({
                         <RefreshControl
                             refreshing={Boolean(isRefetching)}
                             onRefresh={onRefresh}
-                            tintColor={Colors.primary}
-                            colors={[Colors.primary]}
+                            tintColor={colors.primary}
+                            colors={[colors.primary]}
                         />
                     ) : undefined
                 }

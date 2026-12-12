@@ -6,16 +6,18 @@ import DynamicList from "../DynamicList";
 import MovieCard from "../MovieCard";
 import MusicCard from "../MusicCard";
 import { SearchEmptyStateProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { TmdbMovieItem } from "@/types/tmdb.types";
 import { NewAlbumsItem } from "@/types/spotify.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { MovieService } from "@/services/movie.service";
 import { TmdbId } from "@/types/common.types";
 import { useTranslation } from "react-i18next";
 import SearchEmptySkeleton from "./SearchEmptySkeleton";
 
 export default function SearchEmptyState({ activeTab }: SearchEmptyStateProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const params = useLocalSearchParams();
     const { t } = useTranslation();
@@ -63,7 +65,7 @@ export default function SearchEmptyState({ activeTab }: SearchEmptyStateProps) {
     if (activeTab === "user") {
         return (
             <View style={[styles.errorContainer, { justifyContent: "center", flex: 1, alignItems: "center" }]}>
-                <Text style={[styles.errorText, { color: Colors.textSecondary }]}>
+                <Text style={[styles.errorText, { color: colors.textSecondary }]}>
                     {t("search.emptyState.userPrompt")}
                 </Text>
             </View>
@@ -117,7 +119,7 @@ export default function SearchEmptyState({ activeTab }: SearchEmptyStateProps) {
             ListFooterComponent={
                 isFetchingNextPage ? (
                     <View style={styles.loadingContainer}>
-                        <ActivityIndicator size="small" color={Colors.primary} />
+                        <ActivityIndicator size="small" color={colors.primary} />
                     </View>
                 ) : null
             }

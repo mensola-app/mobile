@@ -4,23 +4,24 @@ import { Ionicons } from "@expo/vector-icons";
 import Avatar from "@/components/Avatar";
 import Button from "@/components/Button";
 import TextField from "@/components/TextField";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useChangeUsername } from "@/hooks/user/useChangeUsername";
 import { useTranslation } from "react-i18next";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IChangeUsernameProps, UsernameStatus } from "./types";
 
 // ── Status indicator icon ─────────────────────────────────────────────────────
 function StatusIcon({ status }: { status: UsernameStatus }) {
+    const colors = useThemeColors();
     switch (status) {
         case "checking":
-            return <ActivityIndicator size="small" color={Colors.textMuted} />;
+            return <ActivityIndicator size="small" color={colors.textMuted} />;
         case "available":
-            return <Ionicons name="checkmark-circle" size={20} color={Colors.success} />;
+            return <Ionicons name="checkmark-circle" size={20} color={colors.success} />;
         case "taken":
         case "invalid":
-            return <Ionicons name="close-circle" size={20} color={Colors.danger} />;
+            return <Ionicons name="close-circle" size={20} color={colors.danger} />;
         default:
             return null;
     }
@@ -34,6 +35,8 @@ export default function ChangeUsername({
     onSuccess,
 }: IChangeUsernameProps) {
     const { t } = useTranslation();
+    const colors = useThemeColors();
+    const styles = useStyles();
     const {
         value,
         status,
@@ -84,7 +87,7 @@ export default function ChangeUsername({
 
                 {/* ── Public URL Row ── */}
                 <View style={styles.urlRow}>
-                    <Ionicons name="link-outline" size={13} color={Colors.textMuted} />
+                    <Ionicons name="link-outline" size={13} color={colors.textMuted} />
                     <Text style={styles.urlText}>mensola.app/@{previewHandle}</Text>
                 </View>
 
@@ -119,7 +122,7 @@ export default function ChangeUsername({
                 {/* ── Guidelines Card ── */}
                 <View style={styles.guidelinesCard}>
                     <View style={styles.guidelinesHeader}>
-                        <Ionicons name="information-circle-outline" size={16} color={Colors.primary} />
+                        <Ionicons name="information-circle-outline" size={16} color={colors.primary} />
                         <Text style={styles.guidelinesTitle}>{t("settings.changeUsername.guidelinesTitle")}</Text>
                     </View>
 

@@ -1,9 +1,10 @@
 import { Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
 import PageHeader from "@/components/PageHeader";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function MoviesLayout() {
+    const colors = useThemeColors();
     const { t } = useTranslation();
     return (
         <Stack
@@ -11,7 +12,7 @@ export default function MoviesLayout() {
                 headerShown: true,
                 headerTransparent: true,
                 header: (props) => <PageHeader {...props} />,
-                contentStyle: { backgroundColor: Colors.background },
+                contentStyle: { backgroundColor: colors.background },
                 animation: "slide_from_right",
             }}>
             <Stack.Screen name="[movieId]" options={{ title: t("common.movie", "Film") }} />

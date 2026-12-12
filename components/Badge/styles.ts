@@ -1,7 +1,6 @@
-import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles(() => ({
     badge: {
         flexDirection: "row",
         alignItems: "center",
@@ -18,4 +17,4 @@ export const styles = StyleSheet.create({
         marginLeft: 4,
         includeFontPadding: false,
     },
-});
+}));

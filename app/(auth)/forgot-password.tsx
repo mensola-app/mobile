@@ -1,15 +1,16 @@
 import { useEffect } from "react";
-import { StyleSheet, Text, View, KeyboardAvoidingView, Platform, Alert } from "react-native";
+import { Text, View, KeyboardAvoidingView, Platform, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import TextField from "../../components/TextField";
 import Button from "../../components/Button";
 
 import { useForgotPassword } from "../../hooks/auth/useForgotPassword";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 
 export default function ForgotPasswordScreen() {
+    const styles = useStyles();
     const { email, setEmail, isLoading, error, handleForgotPassword } = useForgotPassword();
     const { t } = useTranslation();
 
@@ -48,8 +49,8 @@ export default function ForgotPasswordScreen() {
     );
 }
 
-const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+const useStyles = createThemedStyles((colors) => ({
+    container: { flex: 1, backgroundColor: colors.background },
     innerContainer: {
         flex: 1,
         justifyContent: "center",
@@ -59,8 +60,8 @@ const styles = StyleSheet.create({
     logoText: {
         fontSize: 42,
         fontWeight: "bold",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         letterSpacing: 1.5,
     },
     formContainer: { marginBottom: 24 },
-});
+}));

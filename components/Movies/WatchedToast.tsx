@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Animated, Modal, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 
 interface WatchedToastProps {
@@ -18,6 +18,8 @@ interface WatchedToastProps {
  * Modal kullanarak tüm ekran üzerinde render edilir.
  */
 export default function WatchedToast({ visible, onEdit, onHide, duration = 4000 }: WatchedToastProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const translateY = useRef(new Animated.Value(120)).current;
     const opacity = useRef(new Animated.Value(0)).current;
@@ -106,7 +108,7 @@ export default function WatchedToast({ visible, onEdit, onHide, duration = 4000 
                     <View style={styles.toast}>
                         <View style={styles.leftContent}>
                             <View style={styles.iconWrapper}>
-                                <Ionicons name="checkmark-circle" size={20} color={Colors.success} />
+                                <Ionicons name="checkmark-circle" size={20} color={colors.success} />
                             </View>
                             <Text style={styles.message}>{t("movies.detail.watchedHistory.addedToast")}</Text>
                         </View>
@@ -120,7 +122,7 @@ export default function WatchedToast({ visible, onEdit, onHide, duration = 4000 
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors, isDark) => ({
     overlay: {
         flex: 1,
     },
@@ -131,7 +133,7 @@ const styles = StyleSheet.create({
         right: 16,
     },
     toast: {
-        backgroundColor: "#1A2332",
+        backgroundColor: isDark ? "#1A2332" : colors.surface,
         borderRadius: 16,
         paddingVertical: 14,
         paddingHorizontal: 16,
@@ -139,7 +141,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "space-between",
         borderWidth: 1,
-        borderColor: Colors.success + "40",
+        borderColor: colors.border,
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
@@ -156,12 +158,12 @@ const styles = StyleSheet.create({
         width: 32,
         height: 32,
         borderRadius: 16,
-        backgroundColor: Colors.success + "20",
+        backgroundColor: colors.success + "20",
         alignItems: "center",
         justifyContent: "center",
     },
     message: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 14,
         fontWeight: "500",
         flex: 1,
@@ -170,11 +172,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderRadius: 8,
-        backgroundColor: Colors.surface,
+        backgroundColor: isDark ? colors.surface : colors.surfaceLight,
     },
     editText: {
-        color: Colors.primary,
+        color: colors.primary,
         fontSize: 13,
         fontWeight: "600",
     },
-});
+}));

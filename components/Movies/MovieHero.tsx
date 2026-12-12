@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Alert, Text, View } from "react-native";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import Badge from "../Badge";
 import { Entypo, Ionicons } from "@expo/vector-icons";
 import ActionButton from "./ActionButton";
@@ -34,6 +34,7 @@ export default function MovieHero({
     onShowWatchedToast,
     onOpenWatchedSheet,
 }: MovieHeroProps) {
+    const styles = useStyles();
     const { t } = useTranslation();
     const releaseYear = formatReleaseYear(movie?.releaseDate);
     const durationText = movie?.duration ? `${movie.duration} dk` : "";

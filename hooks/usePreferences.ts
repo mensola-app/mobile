@@ -52,7 +52,7 @@ export interface PreferencesState {
 export const usePreferences = create<PreferencesState>()(
     persist(
         (set: any): PreferencesState => ({
-            theme: "dark",
+            theme: "system",
             language: "system",
             "default-tab": "movies",
             "shelf-layout": "grid",

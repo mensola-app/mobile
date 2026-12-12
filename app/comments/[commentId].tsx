@@ -3,13 +3,15 @@ import { View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { CommentThreadView, CommentDetailParams, threadStyles as styles } from "@/components/CommentThread";
+import { CommentThreadView, CommentDetailParams } from "@/components/CommentThread";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { useCommentDetail } from "@/hooks/comment/useCommentDetail";
 import { CommentId } from "@/types/common.types";
 import { InteractionItemResponse } from "@/types/interaction.types";
 import { logger } from "@/utils/logger";
 
 export default function CommentDetailScreen() {
+    const styles = useStyles();
     const { t } = useTranslation();
     const params = useLocalSearchParams<CommentDetailParams>();
     const commentId = params.commentId as CommentId;
@@ -38,3 +40,10 @@ export default function CommentDetailScreen() {
         </View>
     );
 }
+
+const useStyles = createThemedStyles((colors) => ({
+    screen: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+}));

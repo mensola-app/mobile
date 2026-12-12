@@ -1,10 +1,9 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     horizontalContainer: { height: 105, flexDirection: "row", gap: 12, alignItems: "center" },
     verticalContainer: { width: 120 },
-    posterContainer: { aspectRatio: 2 / 3, borderRadius: 12, overflow: "hidden", backgroundColor: Colors.surface },
+    posterContainer: { aspectRatio: 2 / 3, borderRadius: 12, overflow: "hidden", backgroundColor: colors.surface },
     infoWrapper: { flex: 1, justifyContent: "center" },
     horizontalPosterContainer: { height: 105 },
     verticalPosterContainer: { width: "100%" },
@@ -14,7 +13,7 @@ export const styles = StyleSheet.create({
         height: "100%",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     badgeContainer: {
         position: "absolute",
@@ -43,11 +42,11 @@ export const styles = StyleSheet.create({
         borderRadius: 5,
     },
     badgeText: { fontSize: 11, fontWeight: "bold", marginLeft: 3, includeFontPadding: false },
-    title: { color: Colors.textPrimary, fontSize: 12, fontWeight: "600", marginTop: 6, lineHeight: 16 },
+    title: { color: colors.textPrimary, fontSize: 12, fontWeight: "600", marginTop: 6, lineHeight: 16 },
     horizontalTitle: { fontSize: 14, marginBottom: 4 },
     compactTitle: { fontSize: 11.5, fontWeight: "600", marginTop: 4, lineHeight: 15 },
-    genres: { fontSize: 12, color: Colors.textSecondary, marginBottom: 4 },
-    subTitle: { color: Colors.textSecondary, fontSize: 12, marginTop: 2 },
+    genres: { fontSize: 12, color: colors.textSecondary, marginBottom: 4 },
+    subTitle: { color: colors.textSecondary, fontSize: 12, marginTop: 2 },
     compactSubTitle: { fontSize: 10, marginTop: 1, lineHeight: 13 },
     gridContainer: {
         width: "100%",
@@ -66,4 +65,4 @@ export const styles = StyleSheet.create({
         gap: 6,
         marginTop: 4,
     },
-});
+}));

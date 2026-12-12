@@ -1,11 +1,10 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
         width: "100%",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingTop: 20,
     },
     listContent: {
@@ -19,18 +18,18 @@ export const styles = StyleSheet.create({
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     emptyContainer: {
         flexGrow: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingHorizontal: 24,
         paddingVertical: 48,
     },
     emptyText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 16,
         textAlign: "center",
         marginBottom: 16,
@@ -39,23 +38,23 @@ export const styles = StyleSheet.create({
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         padding: 24,
     },
     errorText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 16,
         textAlign: "center",
         marginBottom: 16,
     },
     retryButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingHorizontal: 20,
         paddingVertical: 10,
         borderRadius: 20,
     },
     retryText: {
-        color: "white",
+        color: colors.onPrimary,
         fontWeight: "600",
     },
-});
+}));

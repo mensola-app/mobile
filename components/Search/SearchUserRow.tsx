@@ -1,7 +1,7 @@
 import React from "react";
-import { TouchableOpacity, View, Text, StyleSheet, StyleProp, ViewStyle } from "react-native";
+import { TouchableOpacity, View, Text, StyleProp, ViewStyle } from "react-native";
 import Avatar from "../Avatar";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 export interface SearchUserRowUser {
     id: string | number;
@@ -18,6 +18,7 @@ export interface SearchUserRowProps {
 }
 
 export default function SearchUserRow({ user, onPress, style, testID }: SearchUserRowProps) {
+    const styles = useStyles();
     const hasFullname = Boolean(user.fullname && user.fullname.trim().length > 0);
 
     return (
@@ -49,7 +50,7 @@ export default function SearchUserRow({ user, onPress, style, testID }: SearchUs
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flexDirection: "row",
         alignItems: "center",
@@ -64,11 +65,11 @@ const styles = StyleSheet.create({
     fullname: {
         fontSize: 14,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         marginBottom: 2,
     },
     username: {
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
     },
-});
+}));

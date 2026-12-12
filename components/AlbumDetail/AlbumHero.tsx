@@ -9,11 +9,11 @@ import { Entypo, FontAwesome, Ionicons } from "@expo/vector-icons";
 
 import ActionButton from "@/components/Movies/ActionButton";
 import Badge from "@/components/Badge";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IAlbumHeroProps } from "./types";
 import { useRouter } from "expo-router";
 import { shareAlbum } from "@/utils/share";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { LINKS } from "@/constants/links";
 import DetailHero from "@/components/DetailHero";
 import { logger } from "@/utils/logger";
@@ -27,6 +27,8 @@ export default function AlbumHero({
     onSharePress,
     onPlayPress,
 }: IAlbumHeroProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
 
     if (!albumDetails) return null;
@@ -139,7 +141,7 @@ export default function AlbumHero({
                     <ActionButton
                         icon="share-social-outline"
                         isActive={false}
-                        activeColor={`${Colors.primary}66`}
+                        activeColor={`${colors.primary}66`}
                         onPress={handleShare}
                     />
 
@@ -147,7 +149,7 @@ export default function AlbumHero({
                     <ActionButton
                         icon="heart"
                         isActive={!!albumDetails.isLiked}
-                        activeColor={`${Colors.accentPink}66`}
+                        activeColor={`${colors.accentPink}66`}
                         onPress={toggleLike}
                     />
 
@@ -155,7 +157,7 @@ export default function AlbumHero({
                     <ActionButton
                         icon="star"
                         isActive={hasUserInteraction}
-                        activeColor={`${Colors.warning}66`}
+                        activeColor={`${colors.warning}66`}
                         onPress={onCommentPress}
                     />
                 </>

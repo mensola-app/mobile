@@ -361,7 +361,7 @@
             },
             "preferences": {
                 "title": "Tercihler",
-                "theme": "Görünüm (Yakında)",
+                "theme": "Görünüm",
                 "theme-options": {
                     "dark": "Koyu",
                     "light": "Açık",

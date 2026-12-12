@@ -1,9 +1,8 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingHorizontal: 12,
     },
     content: {
@@ -19,8 +18,8 @@ const styles = StyleSheet.create({
         borderRadius: 24,
         alignItems: "center",
         borderWidth: 1,
-        borderColor: Colors.border,
-        backgroundColor: Colors.surface,
+        borderColor: colors.border,
+        backgroundColor: colors.surface,
     },
     headerButton: {
         height: 48,
@@ -35,10 +34,8 @@ const styles = StyleSheet.create({
         paddingHorizontal: 24,
         justifyContent: "center",
         borderWidth: 1,
-        borderColor: Colors.border,
-        backgroundColor: Colors.surface,
+        borderColor: colors.border,
+        backgroundColor: colors.surface,
     },
-    titleText: { color: Colors.textSecondary, fontSize: 16 },
-});
-
-export { styles };
+    titleText: { color: colors.textSecondary, fontSize: 16 },
+}));

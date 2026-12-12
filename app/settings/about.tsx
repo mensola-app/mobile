@@ -1,11 +1,12 @@
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { StyleSheet } from "react-native";
 
 import AboutView from "@/components/Settings/About";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 export default function AboutPage() {
+    const styles = useStyles();
+
     return (
         <SafeAreaView style={styles.container} edges={["bottom", "left", "right"]}>
             <AboutView />
@@ -13,10 +14,10 @@ export default function AboutPage() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingHorizontal: 24,
     },
-});
+}));

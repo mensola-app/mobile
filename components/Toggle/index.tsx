@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, TouchableWithoutFeedback } from "react-native";
-import { Colors } from "@/constants/colors";
+import { Animated, TouchableWithoutFeedback } from "react-native";
+import { createThemedStyles, useTheme } from "@/context/ThemeContext";
 
 interface ToggleProps {
     value: boolean;
@@ -15,11 +15,17 @@ export default function Toggle({
     value,
     onValueChange,
     disabled = false,
-    activeColor = Colors.primary,
-    inactiveColor = Colors.border,
-    thumbColor = Colors.textPrimary,
+    activeColor,
+    inactiveColor,
+    thumbColor,
 }: ToggleProps) {
+    const styles = useStyles();
+    const { colors, isDark } = useTheme();
     const animatedValue = useRef(new Animated.Value(value ? 1 : 0)).current;
+
+    const resolvedActiveColor = activeColor ?? colors.primary;
+    const resolvedInactiveColor = inactiveColor ?? (isDark ? colors.skeleton : "#CBD5E1");
+    const resolvedThumbColor = thumbColor ?? colors.onPrimary;
 
     useEffect(() => {
         Animated.timing(animatedValue, {
@@ -36,7 +42,7 @@ export default function Toggle({
 
     const backgroundColor = animatedValue.interpolate({
         inputRange: [0, 1],
-        outputRange: [inactiveColor, activeColor],
+        outputRange: [resolvedInactiveColor, resolvedActiveColor],
     });
 
     return (
@@ -49,7 +55,7 @@ export default function Toggle({
                     style={[
                         styles.thumb,
                         {
-                            backgroundColor: thumbColor,
+                            backgroundColor: resolvedThumbColor,
                             transform: [{ translateX }],
                         },
                     ]}
@@ -59,7 +65,7 @@ export default function Toggle({
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((_colors, isDark) => ({
     container: {
         width: 42,
         height: 26,
@@ -76,8 +82,8 @@ const styles = StyleSheet.create({
             width: 0,
             height: 1.5,
         },
-        shadowOpacity: 0.2,
-        shadowRadius: 2,
+        shadowOpacity: isDark ? 0.25 : 0.2,
+        shadowRadius: 2.5,
         elevation: 2,
     },
-});
+}));

@@ -1,10 +1,10 @@
 import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors, isDark) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     listContent: {
         flexGrow: 1,
@@ -15,13 +15,13 @@ export const styles = StyleSheet.create({
         paddingTop: 16,
         paddingBottom: 14,
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: Colors.border,
-        backgroundColor: Colors.background,
+        borderBottomColor: colors.border,
+        backgroundColor: colors.background,
     },
     headerTitle: {
         fontSize: 24,
         fontWeight: "800",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         letterSpacing: -0.5,
     },
     row: {
@@ -30,8 +30,8 @@ export const styles = StyleSheet.create({
         paddingVertical: 14,
         paddingHorizontal: 16,
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: Colors.border,
-        backgroundColor: Colors.background,
+        borderBottomColor: colors.border,
+        backgroundColor: colors.background,
     },
     unreadRow: {
         backgroundColor: "rgba(255, 128, 0, 0.04)",
@@ -44,20 +44,20 @@ export const styles = StyleSheet.create({
         width: 46,
         height: 46,
         borderRadius: 23,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     avatarFallback: {
         width: 46,
         height: 46,
         borderRadius: 23,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         justifyContent: "center",
         alignItems: "center",
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     avatarFallbackText: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 16,
         fontWeight: "600",
     },
@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         borderWidth: 1.5,
-        borderColor: Colors.background,
+        borderColor: colors.background,
     },
     badgeFollow: {
         backgroundColor: "#3B82F6",
@@ -83,7 +83,7 @@ export const styles = StyleSheet.create({
         backgroundColor: "#10B981",
     },
     badgeRequest: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
     },
     contentContainer: {
         flex: 1,
@@ -91,17 +91,17 @@ export const styles = StyleSheet.create({
         marginRight: 8,
     },
     actorName: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontWeight: "700",
         fontSize: 14,
     },
     messageText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 14,
         lineHeight: 19,
     },
     timeText: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 12,
         marginTop: 4,
     },
@@ -109,20 +109,20 @@ export const styles = StyleSheet.create({
         width: 42,
         height: 42,
         borderRadius: 6,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     targetPlaceholder: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     unreadDot: {
         width: 8,
         height: 8,
         borderRadius: 4,
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         marginLeft: 6,
     },
     actionsContainer: {
@@ -131,7 +131,7 @@ export const styles = StyleSheet.create({
         gap: 8,
     },
     acceptButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingHorizontal: 14,
         paddingVertical: 8,
         borderRadius: 8,
@@ -139,14 +139,14 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     acceptButtonText: {
-        color: "#FFFFFF",
+        color: colors.onPrimary,
         fontSize: 13,
         fontWeight: "600",
     },
     declineButton: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         paddingHorizontal: 12,
         paddingVertical: 8,
         borderRadius: 8,
@@ -154,7 +154,7 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     declineButtonText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 13,
         fontWeight: "600",
     },
@@ -162,12 +162,12 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 10,
         paddingVertical: 6,
         borderRadius: 6,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     statusBadgeText: {
         fontSize: 12,
         fontWeight: "500",
-        color: Colors.textMuted,
+        color: colors.textMuted,
     },
     emptyContainer: {
         flex: 1,
@@ -180,7 +180,7 @@ export const styles = StyleSheet.create({
         width: 80,
         height: 80,
         borderRadius: 40,
-        backgroundColor: "rgba(255, 255, 255, 0.04)",
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.04)" : colors.surfaceLight,
         justifyContent: "center",
         alignItems: "center",
         marginBottom: 20,
@@ -188,14 +188,14 @@ export const styles = StyleSheet.create({
     emptyTitle: {
         fontSize: 18,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         marginBottom: 8,
         textAlign: "center",
     },
     emptySubtitle: {
         fontSize: 14,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
         lineHeight: 20,
     },
-});
+}));

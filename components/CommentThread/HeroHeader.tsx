@@ -4,9 +4,9 @@ import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import Avatar from "@/components/Avatar";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { formatRelativeTime } from "@/utils/date.utils";
-import { threadStyles as styles } from "./styles";
+import { useThreadStyles } from "./styles";
 import { InteractionItemResponse } from "@/types/interaction.types";
 
 interface HeroHeaderProps {
@@ -30,6 +30,8 @@ export default function HeroHeader({
     isLiked,
     onLike,
 }: HeroHeaderProps) {
+    const styles = useThreadStyles();
+    const colors = useThemeColors();
     const { t, i18n } = useTranslation();
     const { user, comment, rating, isLiked: interactionIsLiked } = interaction;
     const activeIsLiked = isLiked ?? interactionIsLiked ?? false;
@@ -124,7 +126,7 @@ export default function HeroHeader({
                             <Ionicons
                                 name={activeIsLiked ? "heart" : "heart-outline"}
                                 size={14}
-                                color={activeIsLiked ? Colors.danger : Colors.primary}
+                                color={activeIsLiked ? colors.danger : colors.primary}
                             />
                             <Text style={[styles.heroLikeText, activeIsLiked && styles.heroLikeTextActive]}>
                                 {displayLikeCount}
@@ -135,7 +137,7 @@ export default function HeroHeader({
                                 <Ionicons
                                     name="chatbubble-outline"
                                     size={14}
-                                    color={Colors.primary}
+                                    color={colors.primary}
                                 />
                                 <Text style={styles.heroReplyText}>
                                     {interaction.replyCount}

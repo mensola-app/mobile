@@ -1,7 +1,6 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     card: {
         width: 120,
         marginRight: 16,
@@ -12,9 +11,9 @@ export const styles = StyleSheet.create({
         height: 120,
         borderRadius: 60,
         overflow: "hidden",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     fullImage: {
         width: "100%",
@@ -22,16 +21,16 @@ export const styles = StyleSheet.create({
         resizeMode: "cover",
     },
     mainTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 14,
         fontWeight: "bold",
         marginTop: 10,
         textAlign: "center",
     },
     subTitle: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 12,
         marginTop: 2,
         textAlign: "center",
     },
-});
+}));

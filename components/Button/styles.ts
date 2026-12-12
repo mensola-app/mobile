@@ -1,17 +1,36 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     button: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         borderRadius: 8,
         paddingVertical: 14,
         alignItems: "center",
         justifyContent: "center",
         minHeight: 48,
     },
-    label: { color: Colors.textPrimary, fontSize: 16, fontWeight: "bold" },
-    disabled: { opacity: 0.6 },
-});
-
-export { styles };
+    secondaryButton: {
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+    },
+    outlineButton: {
+        backgroundColor: "transparent",
+        borderWidth: 1,
+        borderColor: colors.border,
+    },
+    ghostButton: {
+        backgroundColor: "transparent",
+    },
+    label: {
+        color: colors.onPrimary,
+        fontSize: 16,
+        fontWeight: "bold",
+    },
+    nonPrimaryLabel: {
+        color: colors.textPrimary,
+    },
+    disabled: {
+        opacity: 0.6,
+    },
+}));

@@ -1,7 +1,6 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     leftWrapper: {
         flexDirection: "row",
         alignItems: "center",
@@ -9,8 +8,8 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     nameWrapper: { flex: 1, justifyContent: "center" },
-    fullnameText: { fontSize: 14, color: Colors.textPrimary, fontWeight: "bold" },
-    usernameText: { fontSize: 12, color: Colors.textMuted },
+    fullnameText: { fontSize: 14, color: colors.textPrimary, fontWeight: "bold" },
+    usernameText: { fontSize: 12, color: colors.textMuted },
     btnFollow: {
         width: 120,
         height: 30,
@@ -24,9 +23,8 @@ const styles = StyleSheet.create({
         paddingVertical: 2,
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
     },
-    btnText: { fontSize: 13 },
-});
-
-export { styles };
+    btnText: { fontSize: 13, color: colors.onPrimary },
+    btnFollowingText: { fontSize: 13, color: colors.textPrimary },
+}));

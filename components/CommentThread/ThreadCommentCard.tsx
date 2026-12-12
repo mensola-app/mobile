@@ -4,9 +4,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import Avatar from "@/components/Avatar";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { formatRelativeTime } from "@/utils/date.utils";
-import { threadStyles as styles } from "./styles";
+import { useThreadStyles } from "./styles";
 import { LocalCommentItem, ReplyTarget } from "./types";
 import { CommentThreadItem } from "@/types/interaction.types";
 
@@ -29,6 +29,8 @@ const ThreadCommentCard = memo(function ThreadCommentCard({
     onToggleLike,
     isLikeLoading,
 }: ThreadCommentCardProps) {
+    const styles = useThreadStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const { t, i18n } = useTranslation();
 
@@ -96,7 +98,7 @@ const ThreadCommentCard = memo(function ThreadCommentCard({
                                 style={styles.commentActionBtn}
                                 activeOpacity={0.75}
                                 onPress={handleReply}>
-                                <Ionicons name="chatbubble-outline" size={13} color={Colors.primary} />
+                                <Ionicons name="chatbubble-outline" size={13} color={colors.primary} />
                                 <Text style={styles.commentActionText}>{t("comments.reply", "Yanıtla")}</Text>
                             </TouchableOpacity>
 
@@ -109,7 +111,7 @@ const ThreadCommentCard = memo(function ThreadCommentCard({
                                 <Ionicons
                                     name={isLiked ? "heart" : "heart-outline"}
                                     size={13}
-                                    color={isLiked ? Colors.danger : Colors.primary}
+                                    color={isLiked ? colors.danger : colors.primary}
                                 />
                                 {likeCount > 0 ? (
                                     <Text

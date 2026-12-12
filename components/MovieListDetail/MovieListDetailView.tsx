@@ -10,11 +10,12 @@ import InteractionView, { InteractionSheet } from "@/components/Interaction";
 import EmptyState from "@/components/EmptyState";
 import MovieListHero from "./MovieListHero";
 import MovieListDetailSkeleton from "./MovieListDetailSkeleton";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IMovieListDetailViewProps } from "./types";
 import { MovieSummaryViaInteraction } from "@/types/movie.types";
 import { InteractionItemResponse } from "@/types/interaction.types";
 import { MovieListId } from "@/types/common.types";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function MovieListDetailView({
     listDetails,
@@ -35,6 +36,8 @@ export default function MovieListDetailView({
     submitInteraction,
     ...props
 }: IMovieListDetailViewProps & { refetch?: () => void }) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState<"movies" | "comments">("movies");
@@ -144,7 +147,7 @@ export default function MovieListDetailView({
                                 style={[styles.tabButton, isMoviesTab && styles.activeTabButton]}
                                 onPress={() => setActiveTab("movies")}
                                 activeOpacity={0.7}>
-                                <Ionicons name="film-outline" size={18} color={isMoviesTab ? "#1DB954" : "#8c8c8c"} />
+                                <Ionicons name="film-outline" size={18} color={isMoviesTab ? "#1DB954" : colors.textMuted} />
                                 <Text style={[styles.tabText, isMoviesTab && styles.activeTabText]}>
                                     Filmler ({totalMoviesCount})
                                 </Text>
@@ -157,7 +160,7 @@ export default function MovieListDetailView({
                                 <Ionicons
                                     name="chatbubble-ellipses-outline"
                                     size={18}
-                                    color={!isMoviesTab ? "#1DB954" : "#8c8c8c"}
+                                    color={!isMoviesTab ? "#1DB954" : colors.textMuted}
                                 />
                                 <Text style={[styles.tabText, !isMoviesTab && styles.activeTabText]}>
                                     Yorumlar ({interactions.length})

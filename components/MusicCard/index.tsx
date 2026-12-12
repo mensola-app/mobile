@@ -1,11 +1,11 @@
 import React, { useMemo } from "react";
-import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
+import { Text, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 import { IMusicCardProps, MusicCardTrackData, MusicCardAlbumData, MusicCardPlaylistData } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { ITrack } from "@/types/track.types";
 import { IAlbum } from "@/types/album.types";
 import { IPlaylist } from "@/types/playlist.types";
@@ -27,6 +27,8 @@ function MusicCardComponent<
     TAlbum extends MusicCardAlbumData = MusicCardAlbumData,
     TPlaylist extends MusicCardPlaylistData = MusicCardPlaylistData,
 >({ layout = "vertical", compact = false, ...props }: IMusicCardProps<TTrack, TAlbum, TPlaylist>) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const { type, data, onPress, style } = props;
     const isHorizontal = layout === "horizontal";
@@ -125,7 +127,7 @@ function MusicCardComponent<
             if (trackImages.length === 0) {
                 return (
                     <View style={styles.placeholderContainer}>
-                        <Ionicons name="musical-notes-outline" size={32} color={Colors.textMuted} />
+                        <Ionicons name="musical-notes-outline" size={32} color={colors.textMuted} />
                     </View>
                 );
             }
@@ -173,11 +175,11 @@ function MusicCardComponent<
                 <Ionicons
                     name={type === "album" ? "disc-outline" : "musical-note-outline"}
                     size={32}
-                    color={Colors.textMuted}
+                    color={colors.textMuted}
                 />
             </View>
         );
-    }, [type, rawCoverImage, trackImages, rawImage]);
+    }, [type, rawCoverImage, trackImages, rawImage, styles, colors.textMuted]);
 
     return (
         <TouchableOpacity

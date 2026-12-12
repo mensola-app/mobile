@@ -1,11 +1,11 @@
 import { SafeAreaView } from "react-native-safe-area-context";
-import { StyleSheet } from "react-native";
 
 import ChangeUsername from "@/components/Settings/ChangeUsername";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { useGlobalUser } from "@/context/AuthContext";
 
 export default function UpdateUsernamePage() {
+    const styles = useStyles();
     const { user } = useGlobalUser();
 
     return (
@@ -20,9 +20,9 @@ export default function UpdateUsernamePage() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
-});
+}));

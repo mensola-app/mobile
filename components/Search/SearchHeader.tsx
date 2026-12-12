@@ -3,7 +3,7 @@ import { Keyboard, TouchableOpacity, View } from "react-native";
 import TextField from "../TextField";
 import { PillGroup, PillOption } from "../PillGroup";
 import { SearchTab } from "@/hooks/search/useSearch";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { SearchHeaderProps } from "./types";
 
 import { useTranslation } from "react-i18next";
@@ -16,6 +16,7 @@ export default function SearchHeader({
     isSearching,
     setIsSearching,
 }: SearchHeaderProps) {
+    const styles = useStyles();
     const { t } = useTranslation();
     const searchOptions: PillOption<SearchTab>[] = [
         { label: t("search.header.movies"), value: "movie", icon: "film" },

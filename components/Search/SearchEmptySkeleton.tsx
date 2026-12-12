@@ -1,9 +1,9 @@
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 import SkeletonBox from "@/components/ui/SkeletonBox";
-import { Colors } from "@/constants/colors";
-import { styles as searchStyles } from "./styles";
-import { styles as dynamicListStyles } from "../DynamicList/styles";
+import { createThemedStyles } from "@/context/ThemeContext";
+import { useStyles as useSearchStyles } from "./styles";
+import { useStyles as useDynamicListStyles } from "../DynamicList/styles";
 
 interface SearchEmptySkeletonProps {
     /** "movie" shows tall 2:3 posters, "track" shows square album covers */
@@ -14,6 +14,9 @@ const ROWS = [0, 1, 2];
 const COLS = [0, 1, 2];
 
 export default function SearchEmptySkeleton({ variant }: SearchEmptySkeletonProps) {
+    const styles = useStyles();
+    const searchStyles = useSearchStyles();
+    const dynamicListStyles = useDynamicListStyles();
     const isMovie = variant === "movie";
 
     return (
@@ -45,10 +48,10 @@ export default function SearchEmptySkeleton({ variant }: SearchEmptySkeletonProp
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         width: "100%",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     title: {
         marginHorizontal: 24,
@@ -64,5 +67,5 @@ const styles = StyleSheet.create({
     },
     mt4: { marginTop: 4 },
     mt6: { marginTop: 6 },
-});
+}));
 

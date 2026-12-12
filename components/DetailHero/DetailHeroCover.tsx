@@ -2,9 +2,9 @@ import React from "react";
 import { View } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IDetailHeroCoverProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function DetailHeroCover({
     imageUri,
@@ -15,6 +15,9 @@ export default function DetailHeroCover({
     style,
     testID,
 }: IDetailHeroCoverProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
+
     if (children) {
         return (
             <View
@@ -57,7 +60,7 @@ export default function DetailHeroCover({
             ]}
             testID={testID}
         >
-            <Ionicons name={placeholderIcon} size={36} color={Colors.textSecondary} />
+            <Ionicons name={placeholderIcon} size={36} color={colors.textSecondary} />
         </View>
     );
 }

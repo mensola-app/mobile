@@ -1,9 +1,9 @@
 import { View, Text, TouchableOpacity, FlatList, Platform, RefreshControl } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IDynamicListProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 const defaultKeyExtractor = (item: any, index: number): string => {
     if (!item) return index.toString();
@@ -33,6 +33,8 @@ export default function DynamicList<T>({
     refreshControl,
     ...restProps
 }: IDynamicListProps<T>) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const isHorizontal = variant === "horizontal";
 
@@ -46,8 +48,8 @@ export default function DynamicList<T>({
                     <RefreshControl
                         refreshing={Boolean(refreshing)}
                         onRefresh={onRefresh}
-                        tintColor={Colors.primary}
-                        colors={[Colors.primary]}
+                        tintColor={colors.primary}
+                        colors={[colors.primary]}
                     />
                 )
               : undefined;

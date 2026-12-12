@@ -1,7 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import { MovieCreditPerson } from "@/types/movie.types";
 
 interface CrewCardProps {
@@ -10,6 +10,8 @@ interface CrewCardProps {
 }
 
 export default function CrewCard({ person, role }: CrewCardProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const hasImage = !!person.profilePath && person.profilePath !== "";
 
     return (
@@ -25,7 +27,7 @@ export default function CrewCard({ person, role }: CrewCardProps) {
                     />
                 ) : (
                     <View style={[styles.image, styles.placeholder]}>
-                        <Ionicons name="person" size={18} color={Colors.textMuted} />
+                        <Ionicons name="person" size={18} color={colors.textMuted} />
                     </View>
                 )}
             </View>
@@ -41,7 +43,7 @@ export default function CrewCard({ person, role }: CrewCardProps) {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     card: {
         flexDirection: "row",
         alignItems: "center",
@@ -53,7 +55,7 @@ const styles = StyleSheet.create({
         height: 44,
         borderRadius: 22,
         overflow: "hidden",
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
     },
     image: {
         width: "100%",
@@ -62,19 +64,19 @@ const styles = StyleSheet.create({
     placeholder: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     info: {
         flex: 1,
         gap: 2,
     },
     name: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 14,
         fontWeight: "600",
     },
     role: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 12,
     },
-});
+}));

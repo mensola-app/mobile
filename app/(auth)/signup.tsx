@@ -22,10 +22,12 @@ import GoogleSignInButton from "../../components/GoogleSignInButton";
 
 import { useRegister } from "../../hooks/auth/useRegister";
 import { useGoogleLogin } from "../../hooks/auth/useGoogleLogin";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import { LINKS } from "@/constants/links";
 
 export default function SignupScreen() {
+    const colors = useThemeColors();
+    const styles = useStyles();
     const router = useRouter();
     const {
         username,
@@ -130,7 +132,7 @@ export default function SignupScreen() {
                                 <Ionicons
                                     name={hasAcceptedTerms ? "checkbox" : "square-outline"}
                                     size={20}
-                                    color={hasAcceptedTerms ? Colors.primary : Colors.textMuted}
+                                    color={hasAcceptedTerms ? colors.primary : colors.textMuted}
                                 />
                             </TouchableOpacity>
                             <Text style={styles.consentText}>
@@ -189,8 +191,8 @@ export default function SignupScreen() {
     );
 }
 
-const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+const useStyles = createThemedStyles((colors) => ({
+    container: { flex: 1, backgroundColor: colors.background },
     scrollContainer: {
         flexGrow: 1,
         justifyContent: "center",
@@ -201,7 +203,7 @@ const styles = StyleSheet.create({
     logoText: {
         fontSize: 42,
         fontWeight: "bold",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         letterSpacing: 1.5,
     },
     formContainer: { marginBottom: 24 },
@@ -213,10 +215,10 @@ const styles = StyleSheet.create({
     dividerLine: {
         flex: 1,
         height: StyleSheet.hairlineWidth,
-        backgroundColor: Colors.border,
+        backgroundColor: colors.border,
     },
     dividerText: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 13,
         marginHorizontal: 12,
         textTransform: "lowercase",
@@ -235,11 +237,11 @@ const styles = StyleSheet.create({
     consentText: {
         flex: 1,
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         lineHeight: 18,
     },
     consentLink: {
-        color: Colors.primary,
+        color: colors.primary,
         fontWeight: "600",
         textDecorationLine: "underline",
     },
@@ -249,6 +251,6 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginTop: 16,
     },
-    footerText: { color: Colors.textSecondary, fontSize: 14 },
-    loginLink: { color: Colors.primary, fontSize: 14, fontWeight: "bold" },
-});
+    footerText: { color: colors.textSecondary, fontSize: 14 },
+    loginLink: { color: colors.primary, fontSize: 14, fontWeight: "bold" },
+}));

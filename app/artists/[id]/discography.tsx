@@ -1,15 +1,17 @@
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, RefreshControl, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
 import { useTranslation } from "react-i18next";
 import DynamicList from "@/components/DynamicList";
 import MusicCard from "@/components/MusicCard";
 import { useArtistDiscography } from "@/hooks/artist/useArtistDiscography";
 import { ArtistAlbumItem } from "@/types/artist.types";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import { usePreferences } from "@/hooks/usePreferences";
 import { IHeaderAction } from "@/components/PageHeader/types";
 
 export default function ArtistDiscographyScreen() {
+    const colors = useThemeColors();
+    const styles = useStyles();
     const { t } = useTranslation();
     const router = useRouter();
     const { id } = useLocalSearchParams<{ id: string }>();
@@ -34,7 +36,7 @@ export default function ArtistDiscographyScreen() {
             id: "toggle-layout",
             icon: isGrid ? "list-outline" : "grid-outline",
             size: 24,
-            color: Colors.textPrimary,
+            color: colors.textPrimary,
             onPress: () => {
                 setPreference("shelf-layout", isGrid ? "list" : "grid");
             },
@@ -48,7 +50,7 @@ export default function ArtistDiscographyScreen() {
                     {
                         title: t("artist.discography", { defaultValue: "Diskografi" }),
                         headerTransparent: false,
-                        headerTintColor: Colors.textPrimary,
+                        headerTintColor: colors.textPrimary,
                         headerRightActions,
                     } as any
                 }
@@ -56,7 +58,7 @@ export default function ArtistDiscographyScreen() {
             <View style={styles.container}>
                 {isLoading && albums.length === 0 ? (
                     <View style={styles.centerContainer}>
-                        <ActivityIndicator size="large" color={Colors.primary} />
+                        <ActivityIndicator size="large" color={colors.primary} />
                     </View>
                 ) : isError && albums.length === 0 ? (
                     <View style={styles.centerContainer}>
@@ -76,8 +78,8 @@ export default function ArtistDiscographyScreen() {
                             <RefreshControl
                                 refreshing={isRefetching}
                                 onRefresh={refetch}
-                                tintColor={Colors.primary}
-                                colors={[Colors.primary]}
+                                tintColor={colors.primary}
+                                colors={[colors.primary]}
                             />
                         }
                     >
@@ -104,7 +106,7 @@ export default function ArtistDiscographyScreen() {
                         ListFooterComponent={
                             isFetchingNextPage ? (
                                 <View style={styles.footerLoading}>
-                                    <ActivityIndicator size="small" color={Colors.primary} />
+                                    <ActivityIndicator size="small" color={colors.primary} />
                                 </View>
                             ) : null
                         }
@@ -130,10 +132,10 @@ export default function ArtistDiscographyScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     centerContainer: {
         flex: 1,
@@ -162,25 +164,25 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     errorText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 15,
         marginBottom: 16,
         textAlign: "center",
     },
     retryButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingHorizontal: 20,
         paddingVertical: 10,
         borderRadius: 8,
     },
     retryButtonText: {
-        color: "#fff",
+        color: colors.onPrimary,
         fontWeight: "600",
         fontSize: 14,
     },
     emptyText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 15,
         textAlign: "center",
     },
-});
+}));

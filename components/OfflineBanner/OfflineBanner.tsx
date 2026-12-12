@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState, useContext } from "react";
 import {
     Animated,
-    StyleSheet,
     Text,
     View,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
+import { createThemedStyles, useTheme } from "@/context/ThemeContext";
 import { useNetworkStatus } from "@/utils/network";
 
 export interface OfflineBannerProps {
@@ -22,6 +22,8 @@ export const OfflineBanner: React.FC<OfflineBannerProps> = ({
     isOnlineOverride,
     hasBeenOfflineOverride,
 }) => {
+    const styles = useStyles();
+    const { isDark } = useTheme();
     const { t } = useTranslation();
     const network = useNetworkStatus();
     const insets = useContext(SafeAreaInsetsContext) || { top: 0, bottom: 0, left: 0, right: 0 };
@@ -102,11 +104,35 @@ export const OfflineBanner: React.FC<OfflineBannerProps> = ({
     }
 
     const isOffline = bannerType === "offline";
-    const backgroundColor = isOffline ? "#241014" : "#0F2417";
-    const borderColor = isOffline ? "#5C1D24" : "#1D5C35";
-    const textColor = isOffline ? "#FFCCC7" : "#D9F7BE";
+    const backgroundColor = isDark
+        ? isOffline
+            ? "#241014"
+            : "#0F2417"
+        : isOffline
+          ? "#FEF2F2"
+          : "#F0FDF4";
+    const borderColor = isDark
+        ? isOffline
+            ? "#5C1D24"
+            : "#1D5C35"
+        : isOffline
+          ? "#FECACA"
+          : "#BBF7D0";
+    const textColor = isDark
+        ? isOffline
+            ? "#FFCCC7"
+            : "#D9F7BE"
+        : isOffline
+          ? "#991B1B"
+          : "#166534";
     const iconName = isOffline ? "cloud-offline" : "checkmark-circle";
-    const iconColor = isOffline ? "#FF4D4F" : "#52C41A";
+    const iconColor = isDark
+        ? isOffline
+            ? "#FF4D4F"
+            : "#52C41A"
+        : isOffline
+          ? "#DC2626"
+          : "#16A34A";
     const message = isOffline
         ? t("common.offlineBanner", { defaultValue: "İnternet bağlantısı yok" })
         : t("common.onlineBanner", { defaultValue: "Yeniden bağlandı" });
@@ -138,7 +164,7 @@ export const OfflineBanner: React.FC<OfflineBannerProps> = ({
     );
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles(() => ({
     wrapper: {
         position: "absolute",
         left: 0,
@@ -168,6 +194,6 @@ const styles = StyleSheet.create({
         fontWeight: "600",
         letterSpacing: 0.2,
     },
-});
+}));
 
 export default OfflineBanner;

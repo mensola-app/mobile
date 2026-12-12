@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams } from "expo-router";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 export default function InteractionDetailPage() {
+    const styles = useStyles();
     const { interactionId } = useLocalSearchParams<{ interactionId: string }>();
 
     return (
@@ -16,10 +17,10 @@ export default function InteractionDetailPage() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     content: {
         flex: 1,
@@ -28,13 +29,13 @@ const styles = StyleSheet.create({
         padding: 24,
     },
     title: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 22,
         fontWeight: "700",
         marginBottom: 8,
     },
     subtitle: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 14,
     },
-});
+}));

@@ -14,9 +14,9 @@ import { useTranslation } from "react-i18next";
 import BottomSheet from "@/components/BottomSheet";
 import { ImportService } from "@/services/import.service";
 import { ImportFailedItem } from "@/types/import.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useImportJob } from "@/hooks/useImportJob";
-import { styles } from "./ImportSpotifyModal.styles";
+import { useStyles } from "./ImportSpotifyModal.styles";
 
 interface Props {
     isVisible: boolean;
@@ -34,6 +34,8 @@ const NON_PLAYLIST_PATTERN = /(?:open\.spotify\.com\/(?:intl-[a-z]{2}\/)?|spotif
 
 export default function ImportSpotifyModal({ isVisible, onClose, onSuccess }: Props) {
     const { t } = useTranslation();
+    const colors = useThemeColors();
+    const styles = useStyles();
 
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [urlInput, setUrlInput] = useState<string>("");
@@ -154,7 +156,7 @@ export default function ImportSpotifyModal({ isVisible, onClose, onSuccess }: Pr
 
             {error && (
                 <View style={styles.errorBanner}>
-                    <Ionicons name="alert-circle" size={18} color={Colors.danger} />
+                    <Ionicons name="alert-circle" size={18} color={colors.danger} />
                     <Text style={styles.errorText}>{error}</Text>
                 </View>
             )}
@@ -165,7 +167,7 @@ export default function ImportSpotifyModal({ isVisible, onClose, onSuccess }: Pr
                     <TextInput
                         style={styles.textInput}
                         placeholder={t("settings.spotifyImport.inputPlaceholder")}
-                        placeholderTextColor={Colors.textSecondary}
+                        placeholderTextColor={colors.textSecondary}
                         value={urlInput}
                         onChangeText={(text) => {
                             setUrlInput(text);
@@ -205,7 +207,7 @@ export default function ImportSpotifyModal({ isVisible, onClose, onSuccess }: Pr
                                     style={styles.removeButton}
                                     hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                                 >
-                                    <Ionicons name="close-circle" size={18} color={Colors.textSecondary} />
+                                    <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
                                 </TouchableOpacity>
                             </View>
                         ))}
@@ -214,7 +216,7 @@ export default function ImportSpotifyModal({ isVisible, onClose, onSuccess }: Pr
             )}
 
             <View style={styles.publicNoticeBox}>
-                <Ionicons name="information-circle-outline" size={18} color={Colors.primary} />
+                <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
                 <Text style={styles.publicNoticeText}>{t("settings.spotifyImport.publicNotice")}</Text>
             </View>
 
@@ -267,7 +269,7 @@ export default function ImportSpotifyModal({ isVisible, onClose, onSuccess }: Pr
                 </View>
 
                 <View style={styles.backgroundInfoBox}>
-                    <Ionicons name="notifications-outline" size={16} color={Colors.primary} />
+                    <Ionicons name="notifications-outline" size={16} color={colors.primary} />
                     <Text style={styles.backgroundInfoText}>{t("settings.spotifyImport.backgroundInfo")}</Text>
                 </View>
 
@@ -321,7 +323,7 @@ export default function ImportSpotifyModal({ isVisible, onClose, onSuccess }: Pr
                 {failedItems.length > 0 && (
                     <View style={styles.failedContainer}>
                         <View style={styles.failedHeader}>
-                            <Ionicons name="warning-outline" size={16} color={Colors.warning} />
+                            <Ionicons name="warning-outline" size={16} color={colors.warning} />
                             <Text style={styles.failedTitle}>
                                 {t("settings.spotifyImport.failedPlaylistsTitle", { count: failedItems.length })}
                             </Text>

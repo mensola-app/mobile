@@ -1,38 +1,38 @@
-import { Colors } from "@/constants/colors";
 import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     loadingContainer: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     errorContainer: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         padding: 24,
     },
     errorText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 16,
         textAlign: "center",
         marginBottom: 16,
     },
     retryButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingHorizontal: 20,
         paddingVertical: 10,
         borderRadius: 20,
     },
     retryText: {
-        color: Colors.textPrimary,
+        color: colors.onPrimary,
         fontWeight: "600",
     },
     rowWrapper: {
@@ -68,12 +68,12 @@ export const styles = StyleSheet.create({
         width: "100%",
         aspectRatio: 1,
         borderRadius: 12,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     posterPlaceholder: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     infoContainer: {
         flex: 1,
@@ -85,7 +85,7 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     movieTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 20,
         fontWeight: "bold",
     },
@@ -101,17 +101,17 @@ export const styles = StyleSheet.create({
         marginRight: 6,
     },
     avatarPlaceholder: {
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         justifyContent: "center",
         alignItems: "center",
     },
     avatarLetter: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 11,
         fontWeight: "bold",
     },
     creatorName: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 13,
         fontWeight: "500",
     },
@@ -138,7 +138,7 @@ export const styles = StyleSheet.create({
     tabContainer: {
         flexDirection: "row",
         borderBottomWidth: 1,
-        borderBottomColor: Colors.border,
+        borderBottomColor: colors.border,
         marginTop: 12,
         marginBottom: 16,
         paddingHorizontal: 16,
@@ -153,15 +153,15 @@ export const styles = StyleSheet.create({
         borderBottomColor: "transparent",
     },
     activeTabButton: {
-        borderBottomColor: Colors.primary,
+        borderBottomColor: colors.primary,
     },
     tabText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 15,
         fontWeight: "600",
     },
     activeTabText: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     emptyContainer: {
         alignItems: "center",
@@ -169,7 +169,7 @@ export const styles = StyleSheet.create({
         paddingVertical: 48,
     },
     emptyText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 15,
         marginTop: 12,
         textAlign: "center",
@@ -192,4 +192,4 @@ export const styles = StyleSheet.create({
         fontWeight: "600",
         color: "#FFCC00",
     },
-});
+}));

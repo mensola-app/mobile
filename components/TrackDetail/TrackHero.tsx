@@ -9,10 +9,10 @@ import { Entypo, FontAwesome, Ionicons } from "@expo/vector-icons";
 
 import ActionButton from "@/components/Movies/ActionButton";
 import Badge from "@/components/Badge";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { ITrackHeroProps } from "./types";
 import { useRouter } from "expo-router";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { LINKS } from "@/constants/links";
 import { logger } from "@/utils/logger";
 import DetailHero from "@/components/DetailHero";
@@ -25,6 +25,8 @@ export default function TrackHero({
     onPlayPress,
     commentsCount: propCommentsCount,
 }: ITrackHeroProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
 
     if (!trackDetails) return null;
@@ -113,21 +115,21 @@ export default function TrackHero({
                     <ActionButton
                         icon="add-outline"
                         isActive={false}
-                        activeColor={`${Colors.secondary}66`}
+                        activeColor={`${colors.secondary}66`}
                         onPress={onAddPress || (() => {})}
                     />
 
                     <ActionButton
                         icon="heart"
                         isActive={!!trackDetails.isLiked}
-                        activeColor={`${Colors.accentPink}66`}
+                        activeColor={`${colors.accentPink}66`}
                         onPress={toggleLike}
                     />
 
                     <ActionButton
                         icon="star"
                         isActive={hasUserInteraction}
-                        activeColor={`${Colors.warning}66`}
+                        activeColor={`${colors.warning}66`}
                         onPress={onCommentPress || (() => {})}
                     />
                 </>

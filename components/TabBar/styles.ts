@@ -1,20 +1,24 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors, isDark) => ({
     tabBarContainer: {
         flexDirection: "row",
         position: "absolute",
         width: "80%",
         alignSelf: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 34,
         height: 68,
         alignItems: "center",
         justifyContent: "center",
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         padding: 4,
+        shadowColor: "#0F172A",
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: isDark ? 0 : 0.08,
+        shadowRadius: 12,
+        elevation: isDark ? 0 : 6,
     },
     activeTabButton: {
         flex: 1,
@@ -22,7 +26,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         height: 60,
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         borderRadius: 30,
     },
     inactiveTabButton: {
@@ -43,13 +47,11 @@ const styles = StyleSheet.create({
         width: 12,
         height: 12,
         borderRadius: 6,
-        backgroundColor: Colors.accentPink,
+        backgroundColor: colors.accentPink,
         borderWidth: 1.5,
-        borderColor: Colors.surface,
+        borderColor: colors.surface,
     },
     activeBadge: {
-        borderColor: Colors.primary,
+        borderColor: colors.primary,
     },
-});
-
-export { styles };
+}));

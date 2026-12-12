@@ -1,12 +1,12 @@
 import React, { useMemo } from "react";
 import { TouchableOpacity, View, Text } from "react-native";
 import { Image } from "expo-image";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IMovieCardProps, MovieCardListData, MovieCardMovieData } from "./types";
 import MovieCardFooter from "./MovieCardFooter";
 import Badge from "../Badge";
 import { Ionicons, Entypo } from "@expo/vector-icons";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 import { IMovie, IMovieList } from "@/types/movie.types";
 
@@ -26,6 +26,8 @@ function MovieCardComponent<
     TMovie extends Omit<IMovie, "id"> = Omit<IMovie, "id">,
     TMovieList extends Omit<IMovieList, "id"> = Omit<IMovieList, "id">,
 >({ layout = "vertical", variant = "profile", compact = false, ...props }: IMovieCardProps<TMovie, TMovieList>) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const isHorizontal = layout === "horizontal";
     const type = props.type ?? "movie";
@@ -143,7 +145,7 @@ function MovieCardComponent<
             if (moviePosters.length === 0) {
                 return (
                     <View style={styles.placeholderContainer}>
-                        <Ionicons name="film-outline" size={32} color={Colors.textMuted} />
+                        <Ionicons name="film-outline" size={32} color={colors.textMuted} />
                     </View>
                 );
             }
@@ -190,10 +192,10 @@ function MovieCardComponent<
 
         return (
             <View style={styles.placeholderContainer}>
-                <Ionicons name="film-outline" size={32} color={Colors.textMuted} />
+                <Ionicons name="film-outline" size={32} color={colors.textMuted} />
             </View>
         );
-    }, [type, rawCoverImage, moviePosters, displayTitle, posterUri]);
+    }, [type, rawCoverImage, moviePosters, displayTitle, posterUri, styles, colors.textMuted]);
 
     const fullSubtitle = useMemo(() => {
         return type === "movie-list" ? [subtitle, secondaryInfo].filter(Boolean).join(" • ") : subtitle;

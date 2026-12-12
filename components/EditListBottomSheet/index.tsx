@@ -7,13 +7,13 @@ import { Ionicons } from "@expo/vector-icons";
 import BottomSheet from "@/components/BottomSheet";
 import TextField from "@/components/TextField";
 import Button from "@/components/Button";
-import { Colors } from "@/constants/colors";
+import { useTheme } from "@/context/ThemeContext";
 import { MovieService } from "@/services/movie.service";
 import { PlaylistService } from "@/services/playlist.service";
 import { StorageService } from "@/services/storage.service";
 import { useTranslation } from "react-i18next";
 import { logger } from "@/utils/logger";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { MovieListId, PlaylistId } from "@/types/common.types";
 
 interface Props {
@@ -41,6 +41,8 @@ export default function EditListBottomSheet({
     onSuccess,
     onDeleteSuccess,
 }: Props) {
+    const styles = useStyles();
+    const { colors, isDark } = useTheme();
     const { t } = useTranslation();
     const isMovie = type === "movie-lists";
 
@@ -220,7 +222,7 @@ export default function EditListBottomSheet({
                                         e?.stopPropagation?.();
                                         handleRemoveImage();
                                     }}>
-                                    <Ionicons name="close" size={12} color="#FFFFFF" />
+                                    <Ionicons name="close" size={12} color={colors.onPrimary} />
                                 </TouchableOpacity>
                             </>
                         ) : (
@@ -228,10 +230,10 @@ export default function EditListBottomSheet({
                                 <Ionicons
                                     name={isMovie ? "film-outline" : "musical-notes-outline"}
                                     size={isMovie ? 24 : 28}
-                                    color={Colors.textMuted}
+                                    color={colors.textMuted}
                                 />
                                 <View style={styles.addBadge}>
-                                    <Ionicons name="camera" size={11} color="#FFFFFF" />
+                                    <Ionicons name="camera" size={11} color={colors.onPrimary} />
                                 </View>
                             </View>
                         )}
@@ -272,8 +274,8 @@ export default function EditListBottomSheet({
                     <Switch
                         value={isPrivate}
                         onValueChange={setIsPrivate}
-                        trackColor={{ false: Colors.surface, true: Colors.primary }}
-                        thumbColor="#FFFFFF"
+                        trackColor={{ false: isDark ? colors.surface : colors.surfaceLight, true: colors.primary }}
+                        thumbColor={colors.onPrimary}
                     />
                 </View>
 
@@ -293,6 +295,7 @@ export default function EditListBottomSheet({
                     onPress={handleDeleteConfirm}
                     disabled={isLoading || isDeleting}
                     isLoading={isDeleting}
+                    indicatorColor={colors.danger}
                     style={styles.deleteBtn}
                     labelStyle={styles.deleteBtnLabel}
                 />

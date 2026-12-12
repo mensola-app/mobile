@@ -1,12 +1,13 @@
 import React from "react";
-import { Dimensions, ScrollView, View, StyleSheet } from "react-native";
+import { Dimensions, ScrollView, View } from "react-native";
 import SkeletonBox from "@/components/ui/SkeletonBox";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 const { width } = Dimensions.get("window");
 const ITEM_WIDTH = (width - 48 - 24) / 3;
 
 export default function ProfileSkeleton() {
+    const styles = useStyles();
     return (
         <ScrollView
             style={styles.scroll}
@@ -78,9 +79,9 @@ export default function ProfileSkeleton() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     scroll: {
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     content: {
         paddingBottom: 120,
@@ -112,7 +113,7 @@ const styles = StyleSheet.create({
     },
     divider: {
         height: 1,
-        backgroundColor: Colors.border,
+        backgroundColor: colors.border,
         marginHorizontal: 20,
         marginVertical: 4,
     },
@@ -131,4 +132,4 @@ const styles = StyleSheet.create({
     },
     mt4: { marginTop: 4 },
     mt6: { marginTop: 6 },
-});
+}));

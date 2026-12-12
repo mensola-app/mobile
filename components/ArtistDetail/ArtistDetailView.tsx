@@ -20,9 +20,9 @@ import DynamicList from "@/components/DynamicList";
 import MusicCard from "@/components/MusicCard";
 import { ArtistAlbumItem } from "@/types/artist.types";
 import { shareArtist } from "@/utils/share";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IArtistDetailViewProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { LINKS } from "@/constants/links";
 import { logger } from "@/utils/logger";
 
@@ -41,6 +41,8 @@ export default function ArtistDetailView({
     onToggleFollow,
     onRefetch,
 }: IArtistDetailViewProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const router = useRouter();
     const [refreshing, setRefreshing] = useState<boolean>(false);
@@ -75,7 +77,7 @@ export default function ArtistDetailView({
         return (
             <View style={styles.container}>
                 <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-                    <ActivityIndicator size="large" color={Colors.primary} />
+                    <ActivityIndicator size="large" color={colors.primary} />
                 </View>
             </View>
         );
@@ -107,8 +109,8 @@ export default function ArtistDetailView({
                     <RefreshControl
                         refreshing={propIsRefreshing !== undefined ? propIsRefreshing : refreshing}
                         onRefresh={onRefresh}
-                        tintColor={Colors.primary}
-                        colors={[Colors.primary]}
+                        tintColor={colors.primary}
+                        colors={[colors.primary]}
                     />
                 ) : undefined
             }
@@ -121,14 +123,14 @@ export default function ArtistDetailView({
                         source={{ uri: artistDetails.image }}
                     >
                         <LinearGradient
-                            colors={["transparent", "rgba(8, 12, 18, 0.8)", Colors.background]}
+                            colors={["transparent", colors.heroGradientMid, colors.background]}
                             style={styles.bannerGradient}
                         />
                     </ImageBackground>
                 ) : (
-                    <View style={[styles.bannerBackgroundImg, { backgroundColor: Colors.surface }]}>
+                    <View style={[styles.bannerBackgroundImg, { backgroundColor: colors.surface }]}>
                         <LinearGradient
-                            colors={["transparent", "rgba(8, 12, 18, 0.8)", Colors.background]}
+                            colors={["transparent", colors.heroGradientMid, colors.background]}
                             style={styles.bannerGradient}
                         />
                     </View>
@@ -146,7 +148,7 @@ export default function ArtistDetailView({
                             />
                         ) : (
                             <View style={[styles.poster, styles.posterPlaceholder]}>
-                                <Ionicons name="person" size={44} color={Colors.textSecondary} />
+                                <Ionicons name="person" size={44} color={colors.textSecondary} />
                             </View>
                         )}
                     </View>
@@ -183,7 +185,7 @@ export default function ArtistDetailView({
                                 {isFollowLoading ? (
                                     <ActivityIndicator
                                         size="small"
-                                        color={artistDetails.isFollowing ? Colors.textPrimary : "#FFFFFF"}
+                                        color={artistDetails.isFollowing ? colors.textPrimary : colors.onPrimary}
                                     />
                                 ) : (
                                     <Text
@@ -213,7 +215,7 @@ export default function ArtistDetailView({
                             <ActionButton
                                 icon="share-social-outline"
                                 isActive={false}
-                                activeColor={`${Colors.primary}66`}
+                                activeColor={`${colors.primary}66`}
                                 onPress={handleShare}
                                 testID="artist-share-button"
                             />
@@ -253,7 +255,7 @@ export default function ArtistDetailView({
                                 </Text>
                                 <Text style={styles.trackDuration}>{formatDuration(track.duration)}</Text>
                             </View>
-                            <Ionicons name="ellipsis-vertical" size={18} color={Colors.textMuted} />
+                            <Ionicons name="ellipsis-vertical" size={18} color={colors.textMuted} />
                         </TouchableOpacity>
                     ))}
                 </View>

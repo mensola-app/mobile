@@ -6,9 +6,10 @@ import EditListBottomSheet from "@/components/EditListBottomSheet";
 import { useMovieListDetails } from "@/hooks/movie/useMovieListDetails";
 import { useGlobalUser } from "@/context/AuthContext";
 import { MovieListId } from "@/types/common.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function MovieListDetailPage() {
+    const colors = useThemeColors();
     const { listId } = useLocalSearchParams<{ listId?: MovieListId }>();
     const { user } = useGlobalUser();
     const [isEditSheetVisible, setIsEditSheetVisible] = useState(false);
@@ -52,7 +53,7 @@ export default function MovieListDetailPage() {
                                       id: "edit-movie-list",
                                       icon: "create-outline",
                                       size: 22,
-                                      color: Colors.textMuted,
+                                      color: colors.textMuted,
                                       onPress: () => setIsEditSheetVisible(true),
                                   },
                               ]

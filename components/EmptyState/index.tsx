@@ -1,13 +1,13 @@
 import React from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { EmptyStateProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 export default function EmptyState({
     icon = "information-circle-outline",
-    iconColor = Colors.textMuted,
+    iconColor,
     iconSize = 32,
     title,
     subtitle,
@@ -15,6 +15,10 @@ export default function EmptyState({
     style,
     testID,
 }: EmptyStateProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
+    const resolvedIconColor = iconColor ?? colors.textMuted;
+
     const renderIcon = () => {
         if (!icon) return null;
         if (React.isValidElement(icon)) {
@@ -25,7 +29,7 @@ export default function EmptyState({
                 <Ionicons
                     name={icon as keyof typeof Ionicons.glyphMap}
                     size={iconSize}
-                    color={iconColor}
+                    color={resolvedIconColor}
                 />
             );
         }
@@ -54,7 +58,7 @@ export default function EmptyState({
                         <Ionicons
                             name={action.icon}
                             size={16}
-                            color={action.iconColor || Colors.primary}
+                            color={action.iconColor || colors.primary}
                         />
                     ) : null}
                     <Text style={styles.actionText}>{action.label}</Text>

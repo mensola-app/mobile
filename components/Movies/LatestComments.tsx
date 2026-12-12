@@ -1,10 +1,9 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
 import InteractionView from "../Interaction";
 import EmptyState from "@/components/EmptyState";
 import { InteractionItemResponse } from "@/types/interaction.types";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 
 interface LatestCommentsProps {
@@ -15,6 +14,7 @@ interface LatestCommentsProps {
 }
 
 export default function LatestComments({ targetId, movieTitle, interactions, onRateReviewPress }: LatestCommentsProps) {
+    const styles = useStyles();
     const { t } = useTranslation();
     const router = useRouter();
     const { movieId } = useLocalSearchParams<{ movieId?: string }>();
@@ -70,7 +70,7 @@ export default function LatestComments({ targetId, movieTitle, interactions, onR
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         gap: 10,
         paddingTop: 14,
@@ -84,12 +84,12 @@ const styles = StyleSheet.create({
         marginBottom: 8,
     },
     title: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 16,
         fontWeight: "700",
     },
     seeAll: {
-        color: Colors.primary,
+        color: colors.primary,
         fontSize: 13,
         fontWeight: "600",
     },
@@ -103,10 +103,10 @@ const styles = StyleSheet.create({
         paddingHorizontal: 24,
         marginHorizontal: 16,
         marginTop: 14,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 16,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     emptyIcon: {
         marginBottom: 10,
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     },
     emptyText: {
         fontSize: 14,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
         lineHeight: 20,
         marginBottom: 16,
@@ -135,4 +135,4 @@ const styles = StyleSheet.create({
         fontWeight: "600",
         color: "#FFCC00",
     },
-});
+}));

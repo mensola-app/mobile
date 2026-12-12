@@ -1,9 +1,10 @@
 import SettingsView from "@/components/Settings";
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SettingsPage() {
+    const styles = useStyles();
+
     return (
         <SafeAreaView style={styles.container} edges={["bottom", "left", "right"]}>
             <SettingsView />
@@ -11,10 +12,10 @@ export default function SettingsPage() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingHorizontal: 24,
     },
-});
+}));

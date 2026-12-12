@@ -5,9 +5,9 @@ import { useRouter } from "expo-router";
 
 import { ListGroupItem } from "../ListGroup";
 import Toggle from "../Toggle";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { SettingsItemProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 export default function SettingsItem({
     item,
@@ -18,6 +18,8 @@ export default function SettingsItem({
     onActionPress,
 }: SettingsItemProps) {
     const router = useRouter();
+    const colors = useThemeColors();
+    const styles = useStyles();
 
     const isDisabled =
         !!item.disabled ||
@@ -51,7 +53,7 @@ export default function SettingsItem({
                         <Ionicons
                             name="chevron-forward"
                             size={18}
-                            color={isDisabled ? Colors.border : Colors.textMuted}
+                            color={isDisabled ? colors.border : colors.textMuted}
                         />
                     </>
                 );
@@ -66,7 +68,7 @@ export default function SettingsItem({
                         <Ionicons
                             name="chevron-forward"
                             size={18}
-                            color={isDisabled ? Colors.border : Colors.textMuted}
+                            color={isDisabled ? colors.border : colors.textMuted}
                         />
                     </>
                 );
@@ -100,7 +102,7 @@ export default function SettingsItem({
                     <Ionicons
                         name={item.icon as any}
                         size={20}
-                        color={isDangerAction ? Colors.danger : Colors.textSecondary}
+                        color={isDangerAction ? colors.danger : colors.textSecondary}
                         style={styles.icon}
                     />
                 ) : null}

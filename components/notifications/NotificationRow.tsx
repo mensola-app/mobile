@@ -5,11 +5,13 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
 import { NotificationRowProps } from "./types";
-import { styles } from "./styles";
-import { Colors } from "@/constants/colors";
+import { useStyles } from "./styles";
+import { useThemeColors } from "@/context/ThemeContext";
 import { formatRelativeTime } from "@/utils/date.utils";
 
 export default function NotificationRow({ item, onPress, onPressActor }: NotificationRowProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t, i18n } = useTranslation();
     const { actor, type, createdAt, isRead, target, message } = item;
     const formattedTime = formatRelativeTime(createdAt, i18n.language);
@@ -31,20 +33,20 @@ export default function NotificationRow({ item, onPress, onPressActor }: Notific
             case "follow":
                 return (
                     <View style={[styles.badgeIcon, styles.badgeFollow]}>
-                        <Ionicons name="person" size={10} color="#FFFFFF" />
+                        <Ionicons name="person" size={10} color={colors.onPrimary} />
                     </View>
                 );
             case "like":
                 return (
                     <View style={[styles.badgeIcon, styles.badgeLike]}>
-                        <Ionicons name="heart" size={10} color="#FFFFFF" />
+                        <Ionicons name="heart" size={10} color={colors.onPrimary} />
                     </View>
                 );
             case "review":
             case "comment":
                 return (
                     <View style={[styles.badgeIcon, styles.badgeComment]}>
-                        <Ionicons name="chatbubble" size={10} color="#FFFFFF" />
+                        <Ionicons name="chatbubble" size={10} color={colors.onPrimary} />
                     </View>
                 );
             default:
@@ -121,15 +123,15 @@ export default function NotificationRow({ item, onPress, onPressActor }: Notific
                 />
             ) : target?.type === "movie_list" ? (
                 <View style={[styles.targetThumbnail, styles.targetPlaceholder]}>
-                    <Ionicons name="film-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="film-outline" size={18} color={colors.textMuted} />
                 </View>
             ) : target?.type === "playlist" ? (
                 <View style={[styles.targetThumbnail, styles.targetPlaceholder]}>
-                    <Ionicons name="musical-notes-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="musical-notes-outline" size={18} color={colors.textMuted} />
                 </View>
             ) : target?.type === "comment" ? (
                 <View style={[styles.targetThumbnail, styles.targetPlaceholder]}>
-                    <Ionicons name="chatbubble-outline" size={18} color={Colors.textMuted} />
+                    <Ionicons name="chatbubble-outline" size={18} color={colors.textMuted} />
                 </View>
             ) : null}
 

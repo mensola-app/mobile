@@ -1,11 +1,12 @@
 import React from "react";
-import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import HomeScreen from "@/components/HomeScreen";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 export default function Home() {
+    const styles = useStyles();
+
     return (
         <SafeAreaView style={styles.container} edges={["top"]}>
             <HomeScreen />
@@ -13,9 +14,9 @@ export default function Home() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
-});
+}));

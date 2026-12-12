@@ -1,10 +1,9 @@
-import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     scrollContent: {
         paddingBottom: 40,
@@ -21,20 +20,20 @@ export const styles = StyleSheet.create({
         height: 80,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: Colors.border,
-        backgroundColor: Colors.surface,
+        borderColor: colors.border,
+        backgroundColor: colors.surface,
         marginBottom: 14,
     },
     appName: {
         fontSize: 24,
         fontWeight: "800",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         letterSpacing: -0.5,
         marginBottom: 4,
     },
     appVersion: {
         fontSize: 14,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontWeight: "500",
     },
     // List Items
@@ -56,11 +55,11 @@ export const styles = StyleSheet.create({
     itemTitle: {
         fontSize: 15,
         fontWeight: "500",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     itemSubtitle: {
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginTop: 4,
         lineHeight: 18,
     },
@@ -74,18 +73,18 @@ export const styles = StyleSheet.create({
     footerText: {
         fontSize: 13,
         fontWeight: "500",
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
         marginBottom: 6,
     },
     developerLink: {
-        color: Colors.primary,
+        color: colors.primary,
         fontWeight: "600",
         textDecorationLine: "underline",
     },
     copyrightText: {
         fontSize: 12,
-        color: Colors.textMuted,
+        color: colors.textMuted,
         textAlign: "center",
     },
-});
+}));

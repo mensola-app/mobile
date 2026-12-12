@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View, Alert } from "react-native";
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View, Alert } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import BottomSheet from "@/components/BottomSheet";
 import { MovieService } from "@/services/movie.service";
 import { TrackService } from "@/services/track.service";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import { MovieId, TrackId } from "@/types/common.types";
 
 interface ReplaceFavoriteBottomSheetProps {
@@ -32,6 +32,8 @@ export default function ReplaceFavoriteBottomSheet({
     newItemId,
     onSuccess,
 }: ReplaceFavoriteBottomSheetProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const [favorites, setFavorites] = useState<DisplayItem[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
@@ -125,7 +127,7 @@ export default function ReplaceFavoriteBottomSheet({
                 {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
                 {isLoading ? (
-                    <ActivityIndicator size="large" color={Colors.primary} style={{ paddingVertical: 24 }} />
+                    <ActivityIndicator size="large" color={colors.primary} style={{ paddingVertical: 24 }} />
                 ) : (
                     <FlatList
                         data={favorites}
@@ -155,9 +157,9 @@ export default function ReplaceFavoriteBottomSheet({
                                 </View>
                                 <View style={styles.actionContainer}>
                                     {actionLoadingId === item.id ? (
-                                        <ActivityIndicator size="small" color={Colors.primary} />
+                                        <ActivityIndicator size="small" color={colors.primary} />
                                     ) : (
-                                        <Ionicons name="swap-horizontal" size={22} color={Colors.primary} />
+                                        <Ionicons name="swap-horizontal" size={22} color={colors.primary} />
                                     )}
                                 </View>
                             </TouchableOpacity>
@@ -172,18 +174,18 @@ export default function ReplaceFavoriteBottomSheet({
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         paddingBottom: 24,
     },
     infoText: {
         fontSize: 14,
-        color: "#A7A7A7",
+        color: colors.textSecondary,
         marginBottom: 16,
         lineHeight: 20,
     },
     errorText: {
-        color: Colors.danger || "#FF3B30",
+        color: colors.danger,
         fontSize: 14,
         marginBottom: 12,
         textAlign: "center",
@@ -193,13 +195,13 @@ const styles = StyleSheet.create({
         alignItems: "center",
         paddingVertical: 12,
         borderBottomWidth: 1,
-        borderBottomColor: "#222222",
+        borderBottomColor: colors.border,
     },
     itemImage: {
         width: 50,
         height: 50,
         borderRadius: 6,
-        backgroundColor: "#1A1A1A",
+        backgroundColor: colors.surfaceLight,
     },
     itemInfo: {
         flex: 1,
@@ -208,13 +210,13 @@ const styles = StyleSheet.create({
     },
     itemTitle: {
         fontSize: 16,
-        color: "#FFFFFF",
+        color: colors.textPrimary,
         fontWeight: "600",
         marginBottom: 4,
     },
     itemSubtitle: {
         fontSize: 12,
-        color: "#A7A7A7",
+        color: colors.textSecondary,
     },
     actionContainer: {
         width: 40,
@@ -222,8 +224,8 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
     emptyText: {
-        color: "#A7A7A7",
+        color: colors.textSecondary,
         textAlign: "center",
         paddingVertical: 24,
     },
-});
+}));

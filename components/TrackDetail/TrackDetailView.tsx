@@ -6,10 +6,10 @@ import TrackHero from "./TrackHero";
 import LatestComments from "./LatestComments";
 import AddToPlaylistBottomSheet from "./AddToPlaylistBottomSheet";
 import TrackDetailSkeleton from "./TrackDetailSkeleton";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { ITrackDetailViewProps } from "./types";
 import { TrackId } from "@/types/common.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 
 export default function TrackDetailView({
@@ -20,6 +20,8 @@ export default function TrackDetailView({
     toggleLike,
     submitInteraction,
 }: ITrackDetailViewProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const [isInteractionSheetOpen, setIsInteractionSheetOpen] = useState<boolean>(false);
     const [isAddToPlaylistSheetOpen, setIsAddToPlaylistSheetOpen] = useState<boolean>(false);
@@ -76,8 +78,8 @@ export default function TrackDetailView({
                         <RefreshControl
                             refreshing={refreshing}
                             onRefresh={onRefresh}
-                            tintColor={Colors.primary}
-                            colors={[Colors.primary]}
+                            tintColor={colors.primary}
+                            colors={[colors.primary]}
                         />
                     ) : undefined
                 }

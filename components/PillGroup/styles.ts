@@ -1,25 +1,24 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: { flexDirection: "row", gap: 8, marginTop: 8 },
     pill: {
         paddingVertical: 4,
         paddingHorizontal: 16,
         borderRadius: 20,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         flexDirection: "row",
         alignItems: "center",
         gap: 4,
     },
     activePill: {
-        backgroundColor: Colors.primary,
-        borderColor: Colors.border,
+        backgroundColor: colors.primary,
+        borderColor: colors.primary,
     },
-    text: { color: Colors.textMuted, fontSize: 14, fontWeight: "600" },
-    activeText: { color: Colors.textPrimary },
-    icon: { color: Colors.textMuted, fontSize: 14, fontWeight: "600" },
-    activeIcon: { color: Colors.textPrimary },
-});
+    text: { color: colors.textMuted, fontSize: 14, fontWeight: "600" },
+    activeText: { color: colors.onPrimary },
+    icon: { color: colors.textMuted, fontSize: 14, fontWeight: "600" },
+    activeIcon: { color: colors.onPrimary },
+}));

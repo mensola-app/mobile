@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Animated, StyleProp, ViewStyle } from "react-native";
-import { Colors } from "@/constants/colors";
+import { useTheme } from "@/context/ThemeContext";
 
 interface SkeletonBoxProps {
     width: number | string;
@@ -15,6 +15,7 @@ interface SkeletonBoxProps {
  * to ensure consistent animation behaviour and colour.
  */
 export default function SkeletonBox({ width, height, borderRadius = 12, style }: SkeletonBoxProps) {
+    const { colors, isDark } = useTheme();
     const anim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {
@@ -36,7 +37,7 @@ export default function SkeletonBox({ width, height, borderRadius = 12, style }:
 
     const opacity = anim.interpolate({
         inputRange: [0, 1],
-        outputRange: [0.2, 0.5],
+        outputRange: isDark ? [0.25, 0.55] : [0.45, 0.85],
     });
 
     return (
@@ -46,7 +47,7 @@ export default function SkeletonBox({ width, height, borderRadius = 12, style }:
                     width: width as any,
                     ...(height !== undefined ? { height: height as any } : {}),
                     borderRadius,
-                    backgroundColor: Colors.surfaceLight,
+                    backgroundColor: colors.skeleton,
                     opacity,
                 },
                 style,

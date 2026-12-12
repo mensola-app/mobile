@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Alert, Text, TouchableOpacity, View } from "react-native";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IInteractionViewProps } from "./types";
 import Badge from "../Badge";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import Avatar from "../Avatar";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 import { useGlobalUser } from "@/context/AuthContext";
 import { CommentService } from "@/services/comment.service";
@@ -14,6 +14,8 @@ import { CommentId } from "@/types/common.types";
 import { logger } from "@/utils/logger";
 
 export default function InteractionView({ data, disabled = false, onLike }: IInteractionViewProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { user, comment, ...interaction } = data;
     const router = useRouter();
     const { t } = useTranslation();
@@ -187,14 +189,14 @@ export default function InteractionView({ data, disabled = false, onLike }: IInt
                         <Ionicons
                             name={isCommentLiked ? "heart" : "heart-outline"}
                             size={14}
-                            color={isCommentLiked ? Colors.danger : Colors.primary}
+                            color={isCommentLiked ? colors.danger : colors.primary}
                         />
                         <Text style={[styles.actionButtonText, isCommentLiked && styles.actionButtonTextLiked]}>
                             {commentLikesCount}
                         </Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.actionButton} activeOpacity={0.8} onPress={handleReplyPress}>
-                        <Ionicons name="chatbubble-outline" size={14} color={Colors.primary} />
+                        <Ionicons name="chatbubble-outline" size={14} color={colors.primary} />
                         <Text style={styles.actionButtonText}>{replyCount}</Text>
                     </TouchableOpacity>
                 </View>

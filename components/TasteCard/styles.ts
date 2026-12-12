@@ -1,5 +1,5 @@
 import { Dimensions, StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { DarkColors } from "@/constants/colors";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 export const CARD_WIDTH = Math.min(SCREEN_WIDTH - 44, 340);
@@ -91,13 +91,13 @@ export const styles = StyleSheet.create({
         justifyContent: "center",
     },
     userFullname: {
-        color: Colors.textPrimary,
+        color: DarkColors.textPrimary,
         fontSize: 14,
         fontWeight: "700",
         letterSpacing: -0.2,
     },
     userHandle: {
-        color: Colors.textSecondary,
+        color: DarkColors.textSecondary,
         fontSize: 12,
         fontWeight: "500",
     },
@@ -118,7 +118,7 @@ export const styles = StyleSheet.create({
         borderRadius: 6,
     },
     appName: {
-        color: Colors.textPrimary,
+        color: DarkColors.textPrimary,
         fontSize: 12.5,
         fontWeight: "700",
         letterSpacing: -0.2,
@@ -145,7 +145,7 @@ export const styles = StyleSheet.create({
     sectionTitle: {
         fontSize: 12,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: DarkColors.textPrimary,
         letterSpacing: 0.2,
     },
     itemsGrid: {
@@ -164,9 +164,9 @@ export const styles = StyleSheet.create({
         width: "100%",
         borderRadius: 14,
         minHeight: 48,
-        backgroundColor: Colors.primary,
+        backgroundColor: DarkColors.primary,
         elevation: 6,
-        shadowColor: Colors.primary,
+        shadowColor: DarkColors.primary,
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 10,

@@ -5,8 +5,8 @@ import NotificationRow from "./NotificationRow";
 import FollowRequestRow from "./FollowRequestRow";
 import NotificationEmptyState from "./NotificationEmptyState";
 import { NotificationItem, NotificationsViewProps } from "./types";
-import { styles } from "./styles";
-import { Colors } from "@/constants/colors";
+import { useStyles } from "./styles";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function NotificationsView({
     notifications,
@@ -17,6 +17,8 @@ export default function NotificationsView({
     onPressNotification,
     onPressActor,
 }: NotificationsViewProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const renderItem = ({ item }: { item: NotificationItem }) => {
         if (item.type === "follow_request") {
             return (
@@ -52,8 +54,8 @@ export default function NotificationsView({
                         <RefreshControl
                             refreshing={refreshing}
                             onRefresh={onRefresh}
-                            tintColor={Colors.primary}
-                            colors={[Colors.primary]}
+                            tintColor={colors.primary}
+                            colors={[colors.primary]}
                         />
                     ) : undefined
                 }

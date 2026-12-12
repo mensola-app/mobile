@@ -5,15 +5,17 @@ import { router } from "expo-router";
 
 import Button from "@/components/Button";
 import TextField from "@/components/TextField";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useChangePassword } from "@/hooks/user/useChangePassword";
 import { useTranslation } from "react-i18next";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IChangePasswordProps } from "./types";
 
 export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
     const { t } = useTranslation();
+    const colors = useThemeColors();
+    const styles = useStyles();
     const {
         currentPassword,
         setCurrentPassword,
@@ -48,7 +50,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                         <Ionicons
                             name="lock-closed-outline"
                             size={18}
-                            color={Colors.textMuted}
+                            color={colors.textMuted}
                             style={styles.inputIconLeft}
                         />
                         <TextField
@@ -67,7 +69,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                             <Ionicons
                                 name={secureCurrent ? "eye-off-outline" : "eye-outline"}
                                 size={20}
-                                color={Colors.textSecondary}
+                                color={colors.textSecondary}
                             />
                         </TouchableOpacity>
                     </View>
@@ -85,7 +87,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                 <View>
                     <Text style={styles.inputLabel}>{t("settings.changePassword.newPasswordLabel")}</Text>
                     <View style={styles.inputContainer}>
-                        <Ionicons name="key-outline" size={18} color={Colors.textMuted} style={styles.inputIconLeft} />
+                        <Ionicons name="key-outline" size={18} color={colors.textMuted} style={styles.inputIconLeft} />
                         <TextField
                             style={styles.textFieldOverride}
                             placeholder={t("settings.changePassword.newPasswordPlaceholder")}
@@ -102,7 +104,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                             <Ionicons
                                 name={secureNew ? "eye-off-outline" : "eye-outline"}
                                 size={20}
-                                color={Colors.textSecondary}
+                                color={colors.textSecondary}
                             />
                         </TouchableOpacity>
                     </View>
@@ -112,7 +114,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                 <View>
                     <Text style={styles.inputLabel}>{t("settings.changePassword.newPasswordRepeatLabel")}</Text>
                     <View style={styles.inputContainer}>
-                        <Ionicons name="key-outline" size={18} color={Colors.textMuted} style={styles.inputIconLeft} />
+                        <Ionicons name="key-outline" size={18} color={colors.textMuted} style={styles.inputIconLeft} />
                         <TextField
                             style={styles.textFieldOverride}
                             placeholder={t("settings.changePassword.newPasswordRepeatPlaceholder")}
@@ -129,7 +131,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                             <Ionicons
                                 name={secureConfirm ? "eye-off-outline" : "eye-outline"}
                                 size={20}
-                                color={Colors.textSecondary}
+                                color={colors.textSecondary}
                             />
                         </TouchableOpacity>
                     </View>
@@ -141,7 +143,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                         <Ionicons
                             name={isMinLength ? "checkmark-circle" : "ellipse-outline"}
                             size={16}
-                            color={isMinLength ? Colors.primary : Colors.textMuted}
+                            color={isMinLength ? colors.primary : colors.textMuted}
                         />
                         <Text style={[styles.requirementText, isMinLength && styles.requirementTextSuccess]}>
                             {t("settings.changePassword.reqMinLength")}
@@ -151,7 +153,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                         <Ionicons
                             name={hasNumberOrSpecial ? "checkmark-circle" : "ellipse-outline"}
                             size={16}
-                            color={hasNumberOrSpecial ? Colors.primary : Colors.textMuted}
+                            color={hasNumberOrSpecial ? colors.primary : colors.textMuted}
                         />
                         <Text style={[styles.requirementText, hasNumberOrSpecial && styles.requirementTextSuccess]}>
                             {t("settings.changePassword.reqSpecialChar")}
@@ -161,7 +163,7 @@ export default function ChangePassword({ onSuccess }: IChangePasswordProps) {
                         <Ionicons
                             name={isNotSameAsCurrent ? "checkmark-circle" : "ellipse-outline"}
                             size={16}
-                            color={isNotSameAsCurrent ? Colors.primary : Colors.textMuted}
+                            color={isNotSameAsCurrent ? colors.primary : colors.textMuted}
                         />
                         <Text style={[styles.requirementText, isNotSameAsCurrent && styles.requirementTextSuccess]}>
                             {t("settings.changePassword.reqNotSame")}

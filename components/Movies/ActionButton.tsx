@@ -1,8 +1,8 @@
 import { Ionicons } from "@expo/vector-icons";
 import { ActivityIndicator, TouchableOpacity } from "react-native";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IActionBtnProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function ActionButton({
     icon,
@@ -15,6 +15,8 @@ export default function ActionButton({
     style,
     testID,
 }: IActionBtnProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     return (
         <TouchableOpacity
             style={[
@@ -28,7 +30,7 @@ export default function ActionButton({
             disabled={disabled || isLoading}
             testID={testID}>
             {isLoading ? (
-                <ActivityIndicator size="small" color={Colors.textPrimary} />
+                <ActivityIndicator size="small" color={colors.textPrimary} />
             ) : iconComponent ? (
                 iconComponent
             ) : icon ? (

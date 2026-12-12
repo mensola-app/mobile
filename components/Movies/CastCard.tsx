@@ -1,7 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import { MovieCreditPerson } from "@/types/movie.types";
 
 interface CastCardProps {
@@ -9,6 +9,8 @@ interface CastCardProps {
 }
 
 export default function CastCard({ person }: CastCardProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const hasImage = !!person.profilePath && person.profilePath !== "";
 
     return (
@@ -24,7 +26,7 @@ export default function CastCard({ person }: CastCardProps) {
                     />
                 ) : (
                     <View style={[styles.image, styles.placeholder]}>
-                        <Ionicons name="person" size={28} color={Colors.textMuted} />
+                        <Ionicons name="person" size={28} color={colors.textMuted} />
                     </View>
                 )}
             </View>
@@ -42,7 +44,7 @@ export default function CastCard({ person }: CastCardProps) {
 
 const CARD_WIDTH = 100;
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     card: {
         width: CARD_WIDTH,
         alignItems: "center",
@@ -52,7 +54,7 @@ const styles = StyleSheet.create({
         height: CARD_WIDTH * 1.3,
         borderRadius: 12,
         overflow: "hidden",
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         marginBottom: 8,
     },
     image: {
@@ -62,20 +64,20 @@ const styles = StyleSheet.create({
     placeholder: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     name: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 12,
         fontWeight: "600",
         textAlign: "center",
         lineHeight: 16,
     },
     character: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 11,
         textAlign: "center",
         marginTop: 2,
         lineHeight: 14,
     },
-});
+}));

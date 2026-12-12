@@ -4,7 +4,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
 import Button from "@/components/Button";
-import { Colors } from "@/constants/colors";
+import { DarkColors } from "@/constants/colors";
+import { ThemeProvider } from "@/context/ThemeContext";
 import TasteCard from "./TasteCard";
 import { styles } from "./styles";
 import { ITasteCardViewProps } from "./types";
@@ -21,7 +22,8 @@ export default function TasteCardView({
     const { t } = useTranslation();
 
     return (
-        <View style={styles.overlayContainer}>
+        <ThemeProvider forcedTheme="dark">
+            <View style={styles.overlayContainer}>
             {/* Backdrop touch to close */}
             <Pressable style={styles.backdrop} onPress={onClose} />
 
@@ -34,7 +36,7 @@ export default function TasteCardView({
                         activeOpacity={0.7}
                         testID="taste-card-close-button"
                         accessibilityLabel="Kapat">
-                        <Ionicons name="close" size={22} color={Colors.textPrimary} />
+                        <Ionicons name="close" size={22} color={DarkColors.textPrimary} />
                     </TouchableOpacity>
                 </View>
 
@@ -70,6 +72,7 @@ export default function TasteCardView({
                     />
                 </View>
             </View>
-        </View>
+            </View>
+        </ThemeProvider>
     );
 }

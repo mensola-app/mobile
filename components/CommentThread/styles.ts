@@ -1,11 +1,10 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const threadStyles = StyleSheet.create({
+export const useThreadStyles = createThemedStyles((colors, isDark) => ({
     // ─── Screen ──────────────────────────────────────────────────────────────
     screen: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
 
     // ─── Hero Header ─────────────────────────────────────────────────────────
@@ -20,17 +19,17 @@ export const threadStyles = StyleSheet.create({
         alignItems: "center",
         gap: 10,
         padding: 10,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     heroPosterWrapper: {
         width: 36,
         height: 50,
         borderRadius: 6,
         overflow: "hidden",
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
     },
     heroPoster: {
         width: 36,
@@ -43,23 +42,23 @@ export const threadStyles = StyleSheet.create({
     heroMediaType: {
         fontSize: 10,
         fontWeight: "700",
-        color: Colors.primary,
+        color: colors.primary,
         textTransform: "uppercase",
         letterSpacing: 0.8,
     },
     heroMediaTitle: {
         fontSize: 13,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         lineHeight: 18,
     },
 
     // ─── Hero Interaction Card (Matches InteractionView exactly) ─────────────
     heroInteractionCard: {
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         borderRadius: 14,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         padding: 12,
         gap: 8,
         shadowColor: "#000",
@@ -82,11 +81,11 @@ export const threadStyles = StyleSheet.create({
     heroUserName: {
         fontSize: 14,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     heroUserHandle: {
         fontSize: 12,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginTop: 1,
     },
     heroBadgesRow: {
@@ -109,7 +108,7 @@ export const threadStyles = StyleSheet.create({
         color: "#FF8000",
     },
     heroCommentContainer: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 10,
         paddingHorizontal: 10,
         paddingVertical: 8,
@@ -117,7 +116,7 @@ export const threadStyles = StyleSheet.create({
     },
     heroComment: {
         fontSize: 13,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         lineHeight: 19,
     },
     heroActionsRow: {
@@ -128,7 +127,7 @@ export const threadStyles = StyleSheet.create({
     },
     heroDate: {
         fontSize: 11,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
     },
     heroActionButtons: {
         flexDirection: "row",
@@ -151,10 +150,10 @@ export const threadStyles = StyleSheet.create({
     heroLikeText: {
         fontSize: 12,
         fontWeight: "600",
-        color: Colors.primary,
+        color: colors.primary,
     },
     heroLikeTextActive: {
-        color: Colors.danger,
+        color: colors.danger,
     },
     heroReplyBtn: {
         flexDirection: "row",
@@ -169,7 +168,7 @@ export const threadStyles = StyleSheet.create({
     heroReplyText: {
         fontSize: 12,
         fontWeight: "600",
-        color: Colors.primary,
+        color: colors.primary,
     },
 
     // ─── Thread List ──────────────────────────────────────────────────────────
@@ -197,20 +196,20 @@ export const threadStyles = StyleSheet.create({
     errorText: {
         fontSize: 15,
         fontWeight: "600",
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
     },
     retryButton: {
         paddingHorizontal: 18,
         paddingVertical: 9,
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         marginTop: 4,
     },
     retryText: {
-        color: Colors.primary,
+        color: colors.primary,
         fontSize: 13,
         fontWeight: "600",
     },
@@ -224,11 +223,11 @@ export const threadStyles = StyleSheet.create({
     emptyText: {
         fontSize: 15,
         fontWeight: "600",
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
     },
     emptySubtext: {
         fontSize: 12,
-        color: Colors.textMuted,
+        color: colors.textMuted,
         textAlign: "center",
         paddingHorizontal: 32,
     },
@@ -240,10 +239,10 @@ export const threadStyles = StyleSheet.create({
     // ─── Thread Comment Card ──────────────────────────────────────────────────
     commentCard: {
         marginHorizontal: 16,
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         padding: 12,
         gap: 8,
     },
@@ -265,26 +264,26 @@ export const threadStyles = StyleSheet.create({
     commentUsername: {
         fontSize: 13,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     commentReplyTo: {
         fontSize: 12,
-        color: Colors.textMuted,
+        color: colors.textMuted,
     },
     commentReplyToName: {
         fontSize: 12,
-        color: Colors.primary,
+        color: colors.primary,
         fontWeight: "600",
     },
     commentTextContainer: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 8,
         paddingHorizontal: 10,
         paddingVertical: 8,
     },
     commentText: {
         fontSize: 13,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         lineHeight: 18,
     },
     commentFooter: {
@@ -295,7 +294,7 @@ export const threadStyles = StyleSheet.create({
     },
     commentDate: {
         fontSize: 11,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
     },
     commentActionsRow: {
         flexDirection: "row",
@@ -317,10 +316,10 @@ export const threadStyles = StyleSheet.create({
     commentActionText: {
         fontSize: 11,
         fontWeight: "600",
-        color: Colors.primary,
+        color: colors.primary,
     },
     commentActionTextLiked: {
-        color: Colors.danger,
+        color: colors.danger,
     },
 
     // ─── Reply Input Bar ──────────────────────────────────────────────────────
@@ -333,10 +332,10 @@ export const threadStyles = StyleSheet.create({
         zIndex: 10,
     },
     inputCard: {
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         borderRadius: 24,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         overflow: "hidden",
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 4 },
@@ -352,7 +351,7 @@ export const threadStyles = StyleSheet.create({
         paddingVertical: 8,
         backgroundColor: "rgba(74, 158, 255, 0.10)",
         borderBottomWidth: 1,
-        borderBottomColor: Colors.border,
+        borderBottomColor: colors.border,
     },
     replyingToLeft: {
         flexDirection: "row",
@@ -363,12 +362,12 @@ export const threadStyles = StyleSheet.create({
     },
     replyingToText: {
         fontSize: 12,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         flex: 1,
     },
     replyingToName: {
         fontWeight: "700",
-        color: Colors.primary,
+        color: colors.primary,
     },
     inputRow: {
         flexDirection: "row",
@@ -383,7 +382,7 @@ export const threadStyles = StyleSheet.create({
         minHeight: 38,
         maxHeight: 110,
         fontSize: 14,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         paddingTop: 8,
         paddingBottom: 8,
         paddingRight: 4,
@@ -392,14 +391,16 @@ export const threadStyles = StyleSheet.create({
         width: 36,
         height: 36,
         borderRadius: 18,
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         alignItems: "center",
         justifyContent: "center",
         marginBottom: 2,
     },
     sendBtnDisabled: {
-        backgroundColor: "rgba(255, 255, 255, 0.05)",
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.05)" : colors.surfaceLight,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
-});
+}));
+
+export const useStyles = useThreadStyles;

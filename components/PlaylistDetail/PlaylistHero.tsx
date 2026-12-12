@@ -10,10 +10,10 @@ import { Entypo, Ionicons } from "@expo/vector-icons";
 import ActionButton from "@/components/Movies/ActionButton";
 import Badge from "@/components/Badge";
 import PlaylistOwnersBottomSheet from "./PlaylistOwnersBottomSheet";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IPlaylistHeroProps } from "./types";
 import { sharePlaylist } from "@/utils/share";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import DetailHero from "@/components/DetailHero";
 
 export default function PlaylistHero({
@@ -26,6 +26,8 @@ export default function PlaylistHero({
     onCommentPress,
     onSharePress,
 }: IPlaylistHeroProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const [isOwnersSheetVisible, setIsOwnersSheetVisible] = useState(false);
 
     if (!playlistDetails) return null;
@@ -162,7 +164,7 @@ export default function PlaylistHero({
                         <ActionButton
                             icon={isSaved ? "bookmark" : "bookmark-outline"}
                             isActive={isSaved}
-                            activeColor={`${Colors.warning}66`}
+                            activeColor={`${colors.warning}66`}
                             onPress={toggleSave}
                         />
 
@@ -170,7 +172,7 @@ export default function PlaylistHero({
                         <ActionButton
                             icon="share-social-outline"
                             isActive={false}
-                            activeColor={`${Colors.primary}66`}
+                            activeColor={`${colors.primary}66`}
                             onPress={handleShare}
                         />
 
@@ -178,7 +180,7 @@ export default function PlaylistHero({
                         <ActionButton
                             icon="heart"
                             isActive={!!playlistDetails.isLiked}
-                            activeColor={`${Colors.accentPink}66`}
+                            activeColor={`${colors.accentPink}66`}
                             onPress={toggleLike}
                         />
 
@@ -186,7 +188,7 @@ export default function PlaylistHero({
                         <ActionButton
                             icon="star"
                             isActive={hasUserInteraction}
-                            activeColor={`${Colors.warning}66`}
+                            activeColor={`${colors.warning}66`}
                             onPress={onCommentPress}
                         />
                     </>

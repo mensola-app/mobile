@@ -1,27 +1,26 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
-    loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: Colors.background },
+export const useStyles = createThemedStyles((colors) => ({
+    loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: colors.background },
     resultsContainer: { flex: 1 },
     errorContainer: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         padding: 24,
     },
-    errorText: { color: Colors.textSecondary, fontSize: 16, textAlign: "center", marginBottom: 16 },
-    retryButton: { backgroundColor: Colors.primary, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 20 },
-    retryText: { color: Colors.textPrimary, fontWeight: "600" },
+    errorText: { color: colors.textSecondary, fontSize: 16, textAlign: "center", marginBottom: 16 },
+    retryButton: { backgroundColor: colors.primary, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 20 },
+    retryText: { color: colors.onPrimary, fontWeight: "600" },
     header: { paddingHorizontal: 12, marginBottom: 12 },
-    searchBarIcons: { color: Colors.textMuted, fontSize: 18 },
+    searchBarIcons: { color: colors.textMuted, fontSize: 18 },
     searchContainer: {
         height: 48,
         borderRadius: 34,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         paddingHorizontal: 16,
         marginTop: 24,
         flexDirection: "row",
@@ -32,4 +31,4 @@ export const styles = StyleSheet.create({
     historyRow: { flexDirection: "row", alignItems: "center" },
     historyCardContainer: { flex: 1, marginRight: 12 },
     closeButton: { padding: 6, alignItems: "center", justifyContent: "center" },
-});
+}));

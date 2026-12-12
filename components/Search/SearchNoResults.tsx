@@ -1,10 +1,12 @@
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { RefreshControl, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import { SearchNoResultsProps } from "./types";
 
 export default function SearchNoResults({ onRefresh, refreshing = false }: SearchNoResultsProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
 
     return (
@@ -17,15 +19,15 @@ export default function SearchNoResults({ onRefresh, refreshing = false }: Searc
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
-                        tintColor={Colors.primary}
-                        colors={[Colors.primary]}
+                        tintColor={colors.primary}
+                        colors={[colors.primary]}
                     />
                 ) : undefined
             }
         >
             <View style={styles.iconOuterRing}>
                 <View style={styles.iconInnerContainer}>
-                    <Ionicons name="search-outline" size={38} color={Colors.textMuted} />
+                    <Ionicons name="search-outline" size={38} color={colors.textMuted} />
                 </View>
             </View>
             <Text style={styles.title} accessibilityRole="header">
@@ -38,7 +40,7 @@ export default function SearchNoResults({ onRefresh, refreshing = false }: Searc
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors, isDark) => ({
     container: {
         flexGrow: 1,
         justifyContent: "center",
@@ -50,9 +52,9 @@ const styles = StyleSheet.create({
         width: 96,
         height: 96,
         borderRadius: 48,
-        backgroundColor: "rgba(74, 158, 255, 0.04)",
+        backgroundColor: isDark ? "rgba(74, 158, 255, 0.04)" : "rgba(37, 118, 232, 0.06)",
         borderWidth: 1,
-        borderColor: "rgba(74, 158, 255, 0.1)",
+        borderColor: isDark ? "rgba(74, 158, 255, 0.1)" : "rgba(37, 118, 232, 0.15)",
         justifyContent: "center",
         alignItems: "center",
         marginBottom: 20,
@@ -61,16 +63,16 @@ const styles = StyleSheet.create({
         width: 72,
         height: 72,
         borderRadius: 36,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         justifyContent: "center",
         alignItems: "center",
     },
     title: {
         fontSize: 18,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         textAlign: "center",
         marginBottom: 8,
         letterSpacing: -0.2,
@@ -78,8 +80,8 @@ const styles = StyleSheet.create({
     description: {
         fontSize: 14,
         lineHeight: 20,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
         maxWidth: 290,
     },
-});
+}));

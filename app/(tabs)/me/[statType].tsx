@@ -8,11 +8,12 @@ import { StatDetailView } from "@/components/StatDetailView";
 import CreateListBottomSheet from "@/components/CreateListBottomSheet";
 import { StatType } from "@/types/stat.types";
 import { UserId } from "@/types/common.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { usePreferences } from "@/hooks/usePreferences";
 import { IHeaderAction } from "@/components/PageHeader/types";
 
 export default function StatDetailPage() {
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const { statType } = useLocalSearchParams<{ statType: StatType }>();
     const pageTitle = getStatTitle(statType, t);
@@ -38,7 +39,7 @@ export default function StatDetailPage() {
             id: "toggle-layout",
             icon: shelfLayout === "grid" ? "list-outline" : "grid-outline",
             size: 24,
-            color: Colors.textMuted,
+            color: colors.textMuted,
             onPress: () => {
                 setPreference("shelf-layout", shelfLayout === "grid" ? "list" : "grid");
             },
@@ -50,7 +51,7 @@ export default function StatDetailPage() {
             id: "add-list",
             icon: "add",
             size: 26,
-            color: Colors.textMuted,
+            color: colors.textMuted,
             onPress: () => setIsCreateSheetVisible(true),
         });
     }

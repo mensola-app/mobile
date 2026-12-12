@@ -4,9 +4,10 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { EntityInteractionsView } from "@/components/EntityInteractions";
 import { useEntityInteractions } from "@/hooks/interactions/useEntityInteractions";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 export default function EntityInteractionsPage() {
+    const styles = useStyles();
     const { t } = useTranslation();
     const { type, id, title } = useLocalSearchParams<{
         type: string;
@@ -36,7 +37,7 @@ export default function EntityInteractionsPage() {
     };
 
     return (
-        <View style={{ flex: 1, backgroundColor: Colors.background }}>
+        <View style={styles.container}>
             <Stack.Screen
                 options={{
                     title: getHeaderTitle(),
@@ -57,3 +58,10 @@ export default function EntityInteractionsPage() {
         </View>
     );
 }
+
+const useStyles = createThemedStyles((colors) => ({
+    container: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+}));

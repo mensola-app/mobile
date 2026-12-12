@@ -2,9 +2,11 @@ import { Text, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 
 import { IArtistCardProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 export default function ArtistCard({ artist, onPress }: IArtistCardProps) {
+    const styles = useStyles();
+
     return (
         <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7}>
             <View style={styles.avatarWrapper}>

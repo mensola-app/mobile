@@ -1,9 +1,10 @@
 import SearchView from "@/components/Search";
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Search() {
+    const styles = useStyles();
+
     return (
         <SafeAreaView style={styles.container}>
             <SearchView />
@@ -11,10 +12,10 @@ export default function Search() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingHorizontal: 12,
     },
-});
+}));

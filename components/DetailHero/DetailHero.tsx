@@ -2,11 +2,11 @@ import React from "react";
 import { View, Text, ImageBackground, useWindowDimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useTranslation } from "react-i18next";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IDetailHeroProps } from "./types";
 import DetailHeroCover from "./DetailHeroCover";
 import ExpandableText from "@/components/ExpandableText";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function DetailHero({
     bannerImageUri,
@@ -22,6 +22,8 @@ export default function DetailHero({
     style,
     testID,
 }: IDetailHeroProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const { width: windowWidth } = useWindowDimensions();
     const isSmallScreen = windowWidth < 380;
@@ -34,14 +36,14 @@ export default function DetailHero({
                 {bannerImageUri ? (
                     <ImageBackground style={styles.bannerBackgroundImg} source={{ uri: bannerImageUri }}>
                         <LinearGradient
-                            colors={["transparent", "rgba(8, 12, 18, 0.8)", Colors.background]}
+                            colors={["transparent", colors.heroGradientMid, colors.background]}
                             style={styles.bannerGradient}
                         />
                     </ImageBackground>
                 ) : (
-                    <View style={[styles.bannerBackgroundImg, { backgroundColor: Colors.surface }]}>
+                    <View style={[styles.bannerBackgroundImg, { backgroundColor: colors.surface }]}>
                         <LinearGradient
-                            colors={["transparent", "rgba(8, 12, 18, 0.8)", Colors.background]}
+                            colors={["transparent", colors.heroGradientMid, colors.background]}
                             style={styles.bannerGradient}
                         />
                     </View>

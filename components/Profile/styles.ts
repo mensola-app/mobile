@@ -1,9 +1,6 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet, Dimensions } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-const { width } = Dimensions.get("window");
-
-const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     scrollContent: {
         paddingBottom: 120,
     },
@@ -20,8 +17,8 @@ const styles = StyleSheet.create({
         padding: 3,
         borderRadius: 999,
         borderWidth: 2,
-        borderColor: Colors.primary,
-        shadowColor: Colors.primary,
+        borderColor: colors.primary,
+        shadowColor: colors.primary,
         shadowOpacity: 0.4,
         shadowRadius: 12,
         shadowOffset: { width: 0, height: 0 },
@@ -35,7 +32,7 @@ const styles = StyleSheet.create({
     fullnameLabel: {
         fontSize: 20,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         letterSpacing: -0.4,
     },
     usernameRow: {
@@ -44,25 +41,25 @@ const styles = StyleSheet.create({
     },
     usernameLabel: {
         fontSize: 13,
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontWeight: "400",
     },
     proBadge: {
-        backgroundColor: Colors.secondary,
+        backgroundColor: colors.secondary,
         paddingHorizontal: 6,
         paddingVertical: 2,
         borderRadius: 4,
         marginLeft: 6,
     },
     proBadgeText: {
-        color: "#fff",
+        color: colors.onPrimary,
         fontSize: 10,
         fontWeight: "bold",
         letterSpacing: 0.5,
     },
 
     userBio: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 13,
         textAlign: "center",
         lineHeight: 18,
@@ -80,9 +77,9 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         paddingVertical: 9,
         borderRadius: 10,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     actionSquareButton: {
         width: 38,
@@ -90,25 +87,25 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         borderRadius: 10,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     actionButtonPrimary: {
-        backgroundColor: Colors.primary,
-        borderColor: Colors.primary,
+        backgroundColor: colors.primary,
+        borderColor: colors.primary,
     },
     actionButtonFollowing: {
         backgroundColor: "transparent",
-        borderColor: Colors.primary,
+        borderColor: colors.primary,
     },
     actionButtonText: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 13,
         fontWeight: "600",
     },
     actionButtonTextPrimary: {
-        color: "#fff",
+        color: colors.onPrimary,
     },
 
     statsContainer: {
@@ -123,27 +120,27 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         paddingVertical: 10,
         borderRadius: 12,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         gap: 2,
     },
     statValue: {
         fontSize: 16,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         letterSpacing: -0.4,
     },
     statLabel: {
         fontSize: 10,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textTransform: "uppercase",
         letterSpacing: 0.6,
     },
 
     divider: {
         height: 1,
-        backgroundColor: Colors.border,
+        backgroundColor: colors.border,
         marginHorizontal: 20,
         marginVertical: 4,
     },
@@ -156,7 +153,7 @@ const styles = StyleSheet.create({
     sectionLabel: {
         fontSize: 12,
         fontWeight: "700",
-        color: Colors.textMuted,
+        color: colors.textMuted,
         textTransform: "uppercase",
         letterSpacing: 0.8,
         marginBottom: 4,
@@ -170,7 +167,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     footerItemLabel: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 14,
         fontWeight: "400",
     },
@@ -180,7 +177,7 @@ const styles = StyleSheet.create({
         gap: 4,
     },
     footerItemValue: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 14,
     },
     privateContainer: {
@@ -192,20 +189,20 @@ const styles = StyleSheet.create({
     },
     privateText: {
         fontSize: 16,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontWeight: "600",
     },
     privateSubText: {
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
         paddingHorizontal: 32,
     },
     followRequestBanner: {
         width: "100%",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         borderRadius: 14,
         padding: 14,
         gap: 12,
@@ -228,7 +225,7 @@ const styles = StyleSheet.create({
         flex: 1,
         fontSize: 13,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         lineHeight: 18,
     },
     followRequestBannerActions: {
@@ -237,32 +234,30 @@ const styles = StyleSheet.create({
     },
     followRequestAcceptButton: {
         flex: 1,
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingVertical: 9,
         borderRadius: 8,
         alignItems: "center",
         justifyContent: "center",
     },
     followRequestAcceptButtonText: {
-        color: "#FFFFFF",
+        color: colors.onPrimary,
         fontSize: 13,
         fontWeight: "600",
     },
     followRequestDeclineButton: {
         flex: 1,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         paddingVertical: 9,
         borderRadius: 8,
         alignItems: "center",
         justifyContent: "center",
     },
     followRequestDeclineButtonText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 13,
         fontWeight: "600",
     },
-});
-
-export { styles };
+}));

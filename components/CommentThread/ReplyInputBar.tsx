@@ -3,8 +3,8 @@ import { Animated, Keyboard, Platform, Text, TextInput, TouchableOpacity, View }
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Colors } from "@/constants/colors";
-import { threadStyles as styles } from "./styles";
+import { useThemeColors } from "@/context/ThemeContext";
+import { useThreadStyles } from "./styles";
 import { ReplyTarget } from "./types";
 
 interface ReplyInputBarProps {
@@ -24,6 +24,8 @@ export default function ReplyInputBar({
     replyTarget,
     isSending,
 }: ReplyInputBarProps) {
+    const styles = useThreadStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     let insets = { top: 0, bottom: 0, left: 0, right: 0 };
     try {
@@ -102,13 +104,13 @@ export default function ReplyInputBar({
                 {replyTarget ? (
                     <View style={styles.replyingToBar}>
                         <View style={styles.replyingToLeft}>
-                            <Ionicons name="arrow-undo" size={13} color={Colors.primary} />
+                            <Ionicons name="arrow-undo" size={13} color={colors.primary} />
                             <Text style={styles.replyingToText} numberOfLines={1}>
                                 {t("comments.replyingTo", { username: replyTarget.username })}
                             </Text>
                         </View>
                         <TouchableOpacity onPress={onCancelReply} activeOpacity={0.7} hitSlop={8}>
-                            <Ionicons name="close-circle" size={18} color={Colors.textMuted} />
+                            <Ionicons name="close-circle" size={18} color={colors.textMuted} />
                         </TouchableOpacity>
                     </View>
                 ) : null}
@@ -125,7 +127,7 @@ export default function ReplyInputBar({
                                 ? t("comments.replyPlaceholder", { username: replyTarget.username })
                                 : t("comments.inputPlaceholder", "Bir şeyler yaz...")
                         }
-                        placeholderTextColor={Colors.textMuted}
+                        placeholderTextColor={colors.textMuted}
                         multiline
                         maxLength={2000}
                         returnKeyType="default"
@@ -139,7 +141,7 @@ export default function ReplyInputBar({
                         <Ionicons
                             name={isSending ? "hourglass-outline" : "arrow-up"}
                             size={18}
-                            color={canSend ? "#fff" : Colors.textMuted}
+                            color={canSend ? colors.onPrimary : colors.textMuted}
                         />
                     </TouchableOpacity>
                 </View>

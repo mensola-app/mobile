@@ -1,9 +1,9 @@
 import { forwardRef, useState } from "react";
 import { Text, TextInput } from "react-native";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { ITextFieldProps, TextFieldType } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 const typePresets: Record<TextFieldType, Partial<ITextFieldProps>> = {
     text: {},
@@ -16,6 +16,8 @@ const TextField = forwardRef<TextInput, ITextFieldProps>(function TextField(
     { label, type = "text", error, style, ...rest },
     ref
 ) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const presetProps = typePresets[type];
     const [isFocused, setIsFocused] = useState(false);
 
@@ -26,12 +28,12 @@ const TextField = forwardRef<TextInput, ITextFieldProps>(function TextField(
                 ref={ref}
                 style={[
                     styles.textField,
-                    isFocused && { borderColor: Colors.primary },
-                    Boolean(error) && { borderColor: Colors.danger },
+                    isFocused && { borderColor: colors.primary },
+                    Boolean(error) && { borderColor: colors.danger },
                     rest.editable === false && { opacity: 0.7 },
                     style,
                 ]}
-                placeholderTextColor={Colors.textMuted}
+                placeholderTextColor={colors.textMuted}
                 onFocus={(e) => {
                     setIsFocused(true);
                     rest.onFocus?.(e);

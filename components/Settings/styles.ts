@@ -1,7 +1,7 @@
-import { Colors } from "@/constants/colors";
 import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
     },
@@ -20,17 +20,17 @@ export const styles = StyleSheet.create({
     },
     label: {
         fontSize: 16,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontWeight: "500",
     },
     dangerLabel: {
         fontSize: 16,
-        color: Colors.danger,
+        color: colors.danger,
         fontWeight: "500",
     },
     description: {
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginTop: 4,
         lineHeight: 18,
     },
@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
     },
     valueText: {
         fontSize: 15,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginRight: 6,
     },
     icon: {
@@ -58,20 +58,20 @@ export const styles = StyleSheet.create({
         paddingVertical: 16,
         paddingHorizontal: 20,
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: Colors.border,
+        borderBottomColor: colors.border,
     },
     sheetOptionItemLast: {
         borderBottomWidth: 0,
     },
     sheetOptionText: {
         fontSize: 16,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     sheetOptionTextActive: {
-        color: Colors.primary,
+        color: colors.primary,
         fontWeight: "600",
     },
     disabledItem: {
         opacity: 0.5,
     },
-});
+}));

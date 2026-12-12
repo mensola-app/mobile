@@ -5,7 +5,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
 import { FollowRequestRowProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
+import { useThemeColors } from "@/context/ThemeContext";
 import { formatRelativeTime } from "@/utils/date.utils";
 
 export default function FollowRequestRow({
@@ -15,6 +16,8 @@ export default function FollowRequestRow({
     onPressActor,
     isLoading = false,
 }: FollowRequestRowProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t, i18n } = useTranslation();
     const { actor, createdAt, status = "pending" } = item;
     const formattedTime = formatRelativeTime(createdAt, i18n.language);
@@ -55,7 +58,7 @@ export default function FollowRequestRow({
                     </View>
                 )}
                 <View style={[styles.badgeIcon, styles.badgeRequest]}>
-                    <Ionicons name="person-add" size={10} color="#FFFFFF" />
+                    <Ionicons name="person-add" size={10} color={colors.onPrimary} />
                 </View>
             </View>
 

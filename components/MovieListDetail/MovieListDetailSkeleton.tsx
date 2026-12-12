@@ -1,7 +1,7 @@
 import React from "react";
-import { Dimensions, StyleSheet, View } from "react-native";
+import { Dimensions, View } from "react-native";
 import SkeletonBox from "@/components/ui/SkeletonBox";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 const { width } = Dimensions.get("window");
 
@@ -12,6 +12,7 @@ const MOVIE_ITEM_WIDTH = (width * 0.92 - 28) / 3;
 const MOVIE_ITEM_HEIGHT = MOVIE_ITEM_WIDTH * 1.5;
 
 export default function MovieListDetailSkeleton() {
+    const styles = useStyles();
     return (
         <View style={styles.container}>
             {/* Hero banner */}
@@ -58,10 +59,10 @@ export default function MovieListDetailSkeleton() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     bannerContent: {
         position: "absolute",
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingVertical: 14,
         borderBottomWidth: 1,
-        borderBottomColor: Colors.border,
+        borderBottomColor: colors.border,
     },
     grid: {
         flexDirection: "row",
@@ -106,4 +107,4 @@ const styles = StyleSheet.create({
     },
     mt4: { marginTop: 4 },
     mt6: { marginTop: 6 },
-});
+}));

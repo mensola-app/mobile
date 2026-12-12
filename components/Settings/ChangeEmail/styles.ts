@@ -1,10 +1,9 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors, isDark) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     scrollContent: {
         padding: 20,
@@ -16,24 +15,24 @@ export const styles = StyleSheet.create({
     currentBadge: {
         flexDirection: "row",
         alignItems: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         paddingVertical: 14,
         paddingHorizontal: 16,
         gap: 10,
     },
     currentBadgeText: {
         fontSize: 15,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontWeight: "500",
     },
 
     // ── Inputs ───────────────────────────────────────────────────────────────
     inputLabel: {
         fontSize: 14,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontWeight: "600",
         marginBottom: 6,
     },
@@ -63,7 +62,7 @@ export const styles = StyleSheet.create({
     // ── OTP Code Verification Container ─────────────────────────────────────
     otpDescription: {
         fontSize: 14,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         lineHeight: 20,
         marginBottom: 8,
     },
@@ -73,19 +72,19 @@ export const styles = StyleSheet.create({
         letterSpacing: 8,
         paddingLeft: 8, // Center letter spacing visually
         height: 56,
-        backgroundColor: Colors.surface,
-        color: Colors.textPrimary,
+        backgroundColor: colors.surface,
+        color: colors.textPrimary,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
 
     // ── Security Notice Card ─────────────────────────────────────────────────
     noticeCard: {
-        backgroundColor: "#0B1320",
+        backgroundColor: isDark ? "#0B1320" : colors.surface,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "rgba(74, 158, 255, 0.15)",
+        borderColor: `${colors.primary}26`,
         padding: 16,
         gap: 10,
     },
@@ -97,18 +96,18 @@ export const styles = StyleSheet.create({
     noticeTitle: {
         fontSize: 14,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     noticeText: {
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         lineHeight: 19,
     },
 
     // ── Helper/Error message ─────────────────────────────────────────────────
     helperText: {
         fontSize: 12,
-        color: Colors.danger,
+        color: colors.danger,
         marginTop: -6,
         paddingHorizontal: 4,
     },
@@ -122,9 +121,9 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 20,
         paddingBottom: 36,
         paddingTop: 16,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         borderTopWidth: 1,
-        borderTopColor: Colors.border,
+        borderTopColor: colors.border,
     },
     saveButton: {
         borderRadius: 14,
@@ -132,15 +131,15 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     saveButtonDisabled: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     saveButtonLabel: {
         fontSize: 16,
         fontWeight: "700",
     },
     saveButtonLabelDisabled: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
     },
-});
+}));

@@ -1,7 +1,7 @@
 import React from "react";
-import { Dimensions, StyleSheet, View } from "react-native";
+import { Dimensions, View } from "react-native";
 import SkeletonBox from "@/components/ui/SkeletonBox";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 const { width } = Dimensions.get("window");
 
@@ -17,6 +17,7 @@ interface SearchSkeletonProps {
 }
 
 export default function SearchSkeleton({ variant = "track" }: SearchSkeletonProps) {
+    const styles = useStyles();
     const isMovie = variant === "movie";
     const isUser = variant === "user";
 
@@ -48,10 +49,10 @@ export default function SearchSkeleton({ variant = "track" }: SearchSkeletonProp
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingHorizontal: 16,
         paddingTop: 8,
         gap: 12,
@@ -67,4 +68,4 @@ const styles = StyleSheet.create({
     },
     mt4: { marginTop: 4 },
     mt6: { marginTop: 6 },
-});
+}));

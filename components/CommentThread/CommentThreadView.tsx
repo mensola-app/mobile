@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 
 import DynamicList from "@/components/DynamicList";
 import EmptyState from "@/components/EmptyState";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import HeroHeader from "./HeroHeader";
 import ThreadCommentCard from "./ThreadCommentCard";
 import ReplyInputBar from "./ReplyInputBar";
-import { threadStyles as styles } from "./styles";
+import { useThreadStyles } from "./styles";
 import { CommentThreadViewProps, LocalCommentItem } from "./types";
 
 export default function CommentThreadView({
@@ -18,6 +18,8 @@ export default function CommentThreadView({
     mediaType,
     thread,
 }: CommentThreadViewProps) {
+    const styles = useThreadStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
 
     const {
@@ -58,16 +60,16 @@ export default function CommentThreadView({
         [allComments, rootCommentId, setReplyTarget, toggleLike, isLikePending],
     );
 
-    const renderSeparator = useCallback(() => <View style={styles.separator} />, []);
+    const renderSeparator = useCallback(() => <View style={styles.separator} />, [styles]);
 
     const renderFooter = useCallback(() => {
         if (!loadingMore) return null;
         return (
             <View style={styles.footerLoader}>
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={colors.primary} />
             </View>
         );
-    }, [loadingMore]);
+    }, [loadingMore, styles, colors.primary]);
 
     const renderEmpty = useCallback(
         () =>
@@ -87,11 +89,11 @@ export default function CommentThreadView({
             {/* Loading state */}
             {loading && !allComments.length ? (
                 <View style={styles.loadingContainer}>
-                    <ActivityIndicator size="large" color={Colors.primary} />
+                    <ActivityIndicator size="large" color={colors.primary} />
                 </View>
             ) : isError && !allComments.length ? (
                 <View style={styles.errorContainer}>
-                    <Ionicons name="alert-circle-outline" size={48} color={Colors.danger} />
+                    <Ionicons name="alert-circle-outline" size={48} color={colors.danger} />
                     <Text style={styles.errorText}>
                         {t("comments.loadError", "Yorumlar yüklenirken bir hata oluştu.")}
                     </Text>

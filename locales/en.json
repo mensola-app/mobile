@@ -361,7 +361,7 @@
             },
             "preferences": {
                 "title": "Preferences",
-                "theme": "Appearance (Coming Soon)",
+                "theme": "Appearance",
                 "theme-options": {
                     "dark": "Dark",
                     "light": "Light",

@@ -1,14 +1,16 @@
 import { Stack } from "expo-router";
 import PageHeader from "@/components/PageHeader";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function MovieListsLayout() {
+    const colors = useThemeColors();
+
     return (
         <Stack
             screenOptions={{
                 headerShown: true,
                 header: (props) => <PageHeader {...props} />,
-                contentStyle: { backgroundColor: Colors.background },
+                contentStyle: { backgroundColor: colors.background },
                 animation: "slide_from_right",
             }}
         >

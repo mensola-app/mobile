@@ -7,9 +7,10 @@ import { usePlaylistDetails } from "@/hooks/playlist/usePlaylistDetails";
 import { useGlobalUser } from "@/context/AuthContext";
 import { PlaylistId } from "@/types/common.types";
 import { PlaylistDetails } from "@/types/playlist.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function PlaylistDetailPage() {
+    const colors = useThemeColors();
     const { playlistId } = useLocalSearchParams<{ playlistId?: PlaylistId }>();
     const { user } = useGlobalUser();
     const [isEditSheetVisible, setIsEditSheetVisible] = useState(false);
@@ -53,7 +54,7 @@ export default function PlaylistDetailPage() {
                                       id: "edit-playlist",
                                       icon: "create-outline",
                                       size: 22,
-                                      color: Colors.textMuted,
+                                      color: colors.textMuted,
                                       onPress: () => setIsEditSheetVisible(true),
                                   },
                               ]

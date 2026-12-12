@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, Alert, ScrollView, StyleSheet, Platform, ActivityIndicator } from "react-native";
+import { View, Text, TouchableOpacity, Alert, ScrollView, Platform, ActivityIndicator } from "react-native";
 import DateTimePicker, { DateTimePickerEvent } from "@react-native-community/datetimepicker";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
 import BottomSheet from "@/components/BottomSheet";
 import Button from "@/components/Button";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useTheme } from "@/context/ThemeContext";
 import { WatchedMovie } from "@/types/movie.types";
 import { MovieId, WatchedMovieId } from "@/types/common.types";
 import { useWatched } from "@/hooks/movie/useWatched";
@@ -37,6 +37,8 @@ export default function WatchedMovieBottomSheet({
     onUpdated,
     onDeleted,
 }: WatchedMovieBottomSheetProps) {
+    const styles = useStyles();
+    const { colors, resolvedTheme } = useTheme();
     const { t, i18n } = useTranslation();
     const currentLocale = i18n.language === "tr" ? "tr-TR" : "en-US";
 
@@ -199,7 +201,7 @@ export default function WatchedMovieBottomSheet({
                     <Text style={styles.sectionTitle}>{t("movies.detail.watchedHistory.historySection")}</Text>
 
                     {isHistoryLoading ? (
-                        <ActivityIndicator size="small" color={Colors.primary} style={styles.loader} />
+                        <ActivityIndicator size="small" color={colors.primary} style={styles.loader} />
                     ) : historyError ? (
                         <Text style={styles.errorText}>{historyError}</Text>
                     ) : hasHistory ? (
@@ -217,7 +219,7 @@ export default function WatchedMovieBottomSheet({
                                             <Ionicons
                                                 name={isBeingEdited ? "pencil" : "checkmark-circle"}
                                                 size={20}
-                                                color={isBeingEdited ? Colors.primary : Colors.success}
+                                                color={isBeingEdited ? colors.primary : colors.success}
                                             />
                                             <View>
                                                 <Text
@@ -242,14 +244,14 @@ export default function WatchedMovieBottomSheet({
                                                 <Ionicons
                                                     name={isBeingEdited ? "close" : "pencil-outline"}
                                                     size={18}
-                                                    color={isBeingEdited ? Colors.textPrimary : Colors.textSecondary}
+                                                    color={isBeingEdited ? colors.textPrimary : colors.textSecondary}
                                                 />
                                             </TouchableOpacity>
                                             <TouchableOpacity
                                                 onPress={() => handleDelete(record)}
                                                 style={styles.deleteBtn}
                                                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                                                <Ionicons name="trash-outline" size={18} color={Colors.danger} />
+                                                <Ionicons name="trash-outline" size={18} color={colors.danger} />
                                             </TouchableOpacity>
                                         </View>
                                     </View>
@@ -276,7 +278,7 @@ export default function WatchedMovieBottomSheet({
 
                     {Platform.OS === "android" && !showDatePicker && (
                         <TouchableOpacity onPress={() => setShowDatePicker(true)} style={styles.dateButton}>
-                            <Ionicons name="calendar-outline" size={18} color={Colors.primary} />
+                            <Ionicons name="calendar-outline" size={18} color={colors.primary} />
                             <Text style={styles.dateButtonText}>{formatDate(selectedDate, currentLocale)}</Text>
                         </TouchableOpacity>
                     )}
@@ -289,8 +291,8 @@ export default function WatchedMovieBottomSheet({
                             onChange={handleDateChange}
                             maximumDate={new Date()}
                             style={styles.datePicker}
-                            textColor={Colors.textPrimary}
-                            themeVariant="dark"
+                            textColor={colors.textPrimary}
+                            themeVariant={resolvedTheme}
                             locale={currentLocale}
                         />
                     )}
@@ -324,7 +326,7 @@ export default function WatchedMovieBottomSheet({
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     historySection: {
         marginBottom: 8,
     },
@@ -332,7 +334,7 @@ const styles = StyleSheet.create({
         paddingBottom: 24,
     },
     sectionTitle: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 12,
         fontWeight: "600",
         textTransform: "uppercase",
@@ -347,12 +349,12 @@ const styles = StyleSheet.create({
         paddingHorizontal: 8,
         borderRadius: 10,
         borderBottomWidth: 1,
-        borderBottomColor: Colors.border,
+        borderBottomColor: colors.border,
     },
     historyRowActive: {
         backgroundColor: "rgba(56, 189, 248, 0.1)",
-        borderColor: Colors.primary,
-        borderBottomColor: Colors.primary,
+        borderColor: colors.primary,
+        borderBottomColor: colors.primary,
     },
     historyLeft: {
         flexDirection: "row",
@@ -361,15 +363,15 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     historyDate: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 15,
     },
     historyDateActive: {
-        color: Colors.primary,
+        color: colors.primary,
         fontWeight: "600",
     },
     editingBadge: {
-        color: Colors.primary,
+        color: colors.primary,
         fontSize: 11,
         fontWeight: "500",
         marginTop: 2,
@@ -389,11 +391,11 @@ const styles = StyleSheet.create({
     },
     divider: {
         height: 1,
-        backgroundColor: Colors.border,
+        backgroundColor: colors.border,
         marginVertical: 20,
     },
     dateLabel: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 14,
         marginBottom: 8,
     },
@@ -401,16 +403,16 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         gap: 10,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 12,
         paddingVertical: 14,
         paddingHorizontal: 16,
         marginBottom: 16,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     dateButtonText: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 15,
     },
     datePicker: {
@@ -430,12 +432,12 @@ const styles = StyleSheet.create({
     cancelButton: {
         flex: 1,
         borderRadius: 14,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     cancelButtonText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
     },
     submitButton: {
         flex: 1,
@@ -445,7 +447,7 @@ const styles = StyleSheet.create({
         marginVertical: 16,
     },
     errorText: {
-        color: Colors.danger,
+        color: colors.danger,
         fontSize: 14,
         marginBottom: 8,
     },
@@ -455,9 +457,9 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
     },
     emptyText: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 14,
         textAlign: "center",
         fontStyle: "italic",
     },
-});
+}));

@@ -6,10 +6,11 @@ import { useTranslation } from "react-i18next";
 
 import NotificationsView from "@/components/notifications/NotificationsView";
 import { NotificationItem } from "@/components/notifications/types";
-import { styles } from "@/components/notifications/styles";
+import { useStyles } from "@/components/notifications/styles";
 import { useNotifications } from "@/hooks/notifications/useNotifications";
 
 export default function NotificationsScreen() {
+    const styles = useStyles();
     const { t } = useTranslation();
     const router = useRouter();
 

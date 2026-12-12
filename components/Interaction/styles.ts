@@ -1,13 +1,12 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         padding: 12,
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         borderRadius: 14,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         shadowColor: "#000",
         shadowOpacity: 0.16,
         shadowRadius: 8,
@@ -35,20 +34,20 @@ export const styles = StyleSheet.create({
     },
     username: {
         fontSize: 12,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginTop: 2,
     },
     fullname: {
         fontSize: 14,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     interactionInfo: {
         alignItems: "flex-end",
         gap: 6,
     },
     date: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 11,
     },
     badges: {
@@ -64,7 +63,7 @@ export const styles = StyleSheet.create({
         paddingVertical: 3,
     },
     commentContainer: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 10,
         paddingHorizontal: 10,
         paddingVertical: 8,
@@ -72,7 +71,7 @@ export const styles = StyleSheet.create({
     },
     comment: {
         fontSize: 12.5,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         lineHeight: 18,
     },
     actionButtons: {
@@ -93,11 +92,11 @@ export const styles = StyleSheet.create({
         backgroundColor: "rgba(239, 68, 68, 0.15)",
     },
     actionButtonText: {
-        color: Colors.primary,
+        color: colors.primary,
         fontSize: 12,
         fontWeight: "600",
     },
     actionButtonTextLiked: {
-        color: Colors.danger,
+        color: colors.danger,
     },
-});
+}));

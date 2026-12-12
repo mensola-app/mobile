@@ -1,12 +1,11 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     button: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         paddingVertical: 14,
         alignItems: "center",
         justifyContent: "center",
@@ -28,8 +27,8 @@ export const styles = StyleSheet.create({
         justifyContent: "center",
     },
     label: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 15,
         fontWeight: "600",
     },
-});
+}));

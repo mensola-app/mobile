@@ -10,12 +10,12 @@ import InteractionView, { InteractionSheet } from "@/components/Interaction";
 import EmptyState from "@/components/EmptyState";
 import PlaylistHero from "./PlaylistHero";
 import PlaylistDetailSkeleton from "./PlaylistDetailSkeleton";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IPlaylistDetailViewProps } from "./types";
 import { ITrack } from "@/types/track.types";
 import { InteractionItemResponse } from "@/types/interaction.types";
 import { PlaylistId } from "@/types/common.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function PlaylistDetailView({
     refetchAll,
@@ -36,6 +36,8 @@ export default function PlaylistDetailView({
     toggleSave,
     ...props
 }: IPlaylistDetailViewProps & { refetch?: () => void }) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState<"tracks" | "comments">("tracks");
@@ -83,7 +85,7 @@ export default function PlaylistDetailView({
         if (!isFetchingNextInteractionPage || !isFetchingNextTrackPage || !isLoading) return null;
         return (
             <View style={styles.loadingContainer}>
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={colors.primary} />
             </View>
         );
     };
@@ -143,7 +145,7 @@ export default function PlaylistDetailView({
                                 <Ionicons
                                     name="musical-note-outline"
                                     size={18}
-                                    color={isTracksTab ? "#1DB954" : "#8c8c8c"}
+                                    color={isTracksTab ? "#1DB954" : colors.textMuted}
                                 />
                                 <Text style={[styles.tabText, isTracksTab && styles.activeTabText]}>
                                     Şarkılar ({totalTracksCount})
@@ -157,7 +159,7 @@ export default function PlaylistDetailView({
                                 <Ionicons
                                     name="chatbubble-ellipses-outline"
                                     size={18}
-                                    color={!isTracksTab ? "#1DB954" : "#8c8c8c"}
+                                    color={!isTracksTab ? "#1DB954" : colors.textMuted}
                                 />
                                 <Text style={[styles.tabText, !isTracksTab && styles.activeTabText]}>
                                     Yorumlar ({interactions.length})

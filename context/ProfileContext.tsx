@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useMemo, useCallback } from "react";
-import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
+import { Text, View, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Href, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -8,7 +8,7 @@ import { useProfile } from "../hooks/profile/useProfile";
 import { UserId } from "@/types/common.types";
 import { STAT_ROUTE_MAP, StatTypeKey } from "@/types/stat.types";
 import { IUser, UserFavorites, UserStats } from "@/types/user.types";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { useGlobalUser } from "@/context/AuthContext";
 import ProfileSkeleton from "@/components/Profile/ProfileSkeleton";
 
@@ -35,6 +35,7 @@ export interface ProfileContextType {
 const ProfileContext = createContext<ProfileContextType | null>(null);
 
 export function ProfileProvider({ children, userId = "me" }: { children: React.ReactNode; userId?: UserId | "me" }) {
+    const styles = useStyles();
     const { t } = useTranslation();
     const { user } = useGlobalUser();
     const { profile, fetchProfile, isLoading, error } = useProfile(userId);
@@ -140,7 +141,7 @@ export function ProfileProvider({ children, userId = "me" }: { children: React.R
     //  isLoading flips to true — guarding on !profile covers that gap too)
     if (isLoading || !profile || !contextValue) {
         return (
-            <SafeAreaView style={{ flex: 1, backgroundColor: Colors.background }}>
+            <SafeAreaView style={styles.skeletonContainer}>
                 <ProfileSkeleton />
             </SafeAreaView>
         );
@@ -161,10 +162,14 @@ export const useProfileContext = () => {
     return context;
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
+    skeletonContainer: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         justifyContent: "center",
         alignItems: "center",
     },
@@ -173,7 +178,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 24,
     },
     errorText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 15,
         textAlign: "center",
         marginBottom: 16,
@@ -181,12 +186,12 @@ const styles = StyleSheet.create({
     retryBtn: {
         paddingHorizontal: 20,
         paddingVertical: 10,
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         borderRadius: 8,
     },
     retryText: {
-        color: "#fff",
+        color: colors.onPrimary,
         fontWeight: "600",
         fontSize: 14,
     },
-});
+}));

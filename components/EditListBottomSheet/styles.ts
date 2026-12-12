@@ -1,9 +1,8 @@
-import { StyleSheet } from "react-native";
-import { styles as baseStyles } from "@/components/CreateListBottomSheet/styles";
-import { Colors } from "@/constants/colors";
+import { createListSheetBaseStyles } from "@/components/CreateListBottomSheet/styles";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
-    ...baseStyles,
+export const useStyles = createThemedStyles((colors) => ({
+    ...createListSheetBaseStyles(colors),
     deleteBtn: {
         backgroundColor: "rgba(239, 68, 68, 0.12)",
         borderWidth: 1,
@@ -11,6 +10,6 @@ export const styles = StyleSheet.create({
         marginTop: 4,
     },
     deleteBtnLabel: {
-        color: Colors.danger,
+        color: colors.danger,
     },
-});
+}));

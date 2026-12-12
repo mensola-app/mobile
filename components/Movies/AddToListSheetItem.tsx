@@ -2,10 +2,10 @@ import React from "react";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IAddToListSheetItemProps } from "./types";
 import { MovieListId } from "@/types/common.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function AddToListSheetItem({
     item,
@@ -13,6 +13,8 @@ export default function AddToListSheetItem({
     isLoading = false,
     onStatusChange,
 }: IAddToListSheetItemProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const handlePress = () => {
         onToggle(item.id as MovieListId, item.isWatchlist, onStatusChange);
     };
@@ -27,10 +29,10 @@ export default function AddToListSheetItem({
             </View>
 
             {isLoading ? (
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={colors.primary} />
             ) : (
                 <View style={[styles.checkbox, item.isChecked && styles.checkboxChecked]}>
-                    {item.isChecked && <Ionicons name="checkmark" size={16} color={Colors.textPrimary} />}
+                    {item.isChecked && <Ionicons name="checkmark" size={16} color={colors.onPrimary} />}
                 </View>
             )}
         </TouchableOpacity>

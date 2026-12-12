@@ -1,9 +1,11 @@
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { ISectionHeaderProps } from "./types";
-import { sectionHeaderStyles } from "./styles";
+import { useSectionHeaderStyles } from "./styles";
 
 export default function SectionHeader({ title, onSeeAll, seeAllLabel = "Tümü" }: ISectionHeaderProps) {
+    const sectionHeaderStyles = useSectionHeaderStyles();
+
     return (
         <View style={sectionHeaderStyles.row}>
             <Text style={sectionHeaderStyles.title}>{title}</Text>

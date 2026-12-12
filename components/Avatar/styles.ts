@@ -1,14 +1,13 @@
-import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     imageWrapper: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         width: 40,
         height: 40,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         overflow: "hidden",
         alignItems: "center",
         justifyContent: "center",
@@ -19,7 +18,7 @@ export const styles = StyleSheet.create({
         resizeMode: "cover",
     },
     initialText: {
-        color: Colors.textPrimary,
+        color: colors.onPrimary,
         fontWeight: "700",
     },
-});
+}));

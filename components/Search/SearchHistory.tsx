@@ -7,7 +7,8 @@ import MusicCard from "../MusicCard";
 import SearchUserRow from "./SearchUserRow";
 import { SpotifyTrackItem } from "@/types/spotify.types";
 import { Ionicons } from "@expo/vector-icons";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { MovieService } from "@/services/movie.service";
 import { TrackService } from "@/services/track.service";
@@ -15,6 +16,8 @@ import { TmdbId, SpotifyId } from "@/types/common.types";
 import { useTranslation } from "react-i18next";
 
 export default function SearchHistory({ history, addSearch, removeSearch, clearHistory }: SearchHistoryProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const params = useLocalSearchParams();
     const { t } = useTranslation();
@@ -112,7 +115,7 @@ export default function SearchHistory({ history, addSearch, removeSearch, clearH
                     onPress={() => removeSearch(item)}
                     style={styles.closeButton}
                     hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-                    <Ionicons name="close" size={20} color="#888" />
+                    <Ionicons name="close" size={20} color={colors.textMuted} />
                 </TouchableOpacity>
             </View>
         );

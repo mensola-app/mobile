@@ -1,11 +1,11 @@
 import { SafeAreaView } from "react-native-safe-area-context";
-import { StyleSheet } from "react-native";
 
 import ChangeEmail from "@/components/Settings/ChangeEmail";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { useGlobalUser } from "@/context/AuthContext";
 
 export default function UpdateEmailPage() {
+    const styles = useStyles();
     const { user } = useGlobalUser();
 
     return (
@@ -15,9 +15,9 @@ export default function UpdateEmailPage() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
-});
+}));

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from "react-native";
+import { Text, TouchableOpacity, View, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -6,9 +6,11 @@ import { useTranslation } from "react-i18next";
 import Avatar from "@/components/Avatar";
 import TextField from "@/components/TextField";
 import { useEditProfile } from "@/hooks/profile/useEditProfile";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 
 export default function EditProfileScreen() {
+    const colors = useThemeColors();
+    const styles = useStyles();
     const {
         user,
         selectedImageUri,
@@ -42,7 +44,7 @@ export default function EditProfileScreen() {
                     onPress={submitEdit}
                     disabled={isLoading}>
                     {isLoading ? (
-                        <ActivityIndicator size="small" color={Colors.textPrimary} />
+                        <ActivityIndicator size="small" color={colors.onPrimary} />
                     ) : (
                         <Text style={styles.saveButtonText}>{t("profile.editProfile.saveButton")}</Text>
                     )}
@@ -98,10 +100,10 @@ export default function EditProfileScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingHorizontal: 20,
     },
     header: {
@@ -111,18 +113,18 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
     },
     cancelButton: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         paddingVertical: 10,
         paddingHorizontal: 18,
         borderRadius: 12,
     },
     cancelButtonText: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 14,
         fontWeight: "600",
     },
     saveButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingVertical: 10,
         paddingHorizontal: 20,
         borderRadius: 12,
@@ -130,7 +132,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     saveButtonText: {
-        color: Colors.textPrimary,
+        color: colors.onPrimary,
         fontSize: 14,
         fontWeight: "700",
     },
@@ -146,25 +148,25 @@ const styles = StyleSheet.create({
         alignItems: "center",
         gap: 16,
         marginBottom: 32,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         padding: 16,
         borderRadius: 16,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     avatarActions: {
         flex: 1,
         gap: 8,
     },
     actionButton: {
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         paddingVertical: 9,
         paddingHorizontal: 14,
         borderRadius: 10,
         alignItems: "center",
     },
     actionButtonText: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 13,
         fontWeight: "600",
     },
@@ -174,11 +176,11 @@ const styles = StyleSheet.create({
         borderColor: "rgba(239, 68, 68, 0.2)",
     },
     deleteButtonText: {
-        color: Colors.danger,
+        color: colors.danger,
         fontSize: 13,
         fontWeight: "600",
     },
     formContainer: {
         gap: 8,
     },
-});
+}));

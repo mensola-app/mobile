@@ -1,7 +1,6 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         gap: 16,
         paddingVertical: 8,
@@ -15,20 +14,20 @@ export const styles = StyleSheet.create({
         width: 48,
         aspectRatio: 2 / 3,
         borderRadius: 8,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     posterSquare: {
         width: 56,
         aspectRatio: 1 / 1,
         borderRadius: 8,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     headerInfo: {
         flex: 1,
         gap: 4,
     },
     mediaTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 17,
         fontWeight: "bold",
     },
@@ -53,7 +52,7 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     sectionTitle: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 14,
         fontWeight: "600",
     },
@@ -75,7 +74,7 @@ export const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         paddingHorizontal: 14,
         paddingVertical: 12,
         borderRadius: 12,
@@ -86,13 +85,13 @@ export const styles = StyleSheet.create({
         gap: 10,
     },
     likeText: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 15,
         fontWeight: "500",
     },
     commentInput: {
-        backgroundColor: Colors.surface,
-        color: Colors.textPrimary,
+        backgroundColor: colors.surface,
+        color: colors.textPrimary,
         borderRadius: 12,
         padding: 12,
         minHeight: 88,
@@ -111,8 +110,8 @@ export const styles = StyleSheet.create({
         opacity: 0.6,
     },
     submitButtonText: {
-        color: Colors.textPrimary,
+        color: colors.onPrimary,
         fontSize: 16,
         fontWeight: "bold",
     },
-});
+}));

@@ -1,7 +1,6 @@
-import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors, isDark) => ({
     container: {
         paddingHorizontal: 20,
         paddingBottom: 32,
@@ -9,7 +8,7 @@ export const styles = StyleSheet.create({
     },
     subtitle: {
         fontSize: 14,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginBottom: 20,
         lineHeight: 20,
     },
@@ -26,22 +25,22 @@ export const styles = StyleSheet.create({
     },
     errorText: {
         flex: 1,
-        color: Colors.danger,
+        color: colors.danger,
         fontSize: 13,
         lineHeight: 18,
     },
     inputCard: {
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         borderRadius: 16,
         padding: 16,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         marginBottom: 16,
     },
     inputLabel: {
         fontSize: 13,
         fontWeight: "600",
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginBottom: 8,
         textTransform: "uppercase",
         letterSpacing: 0.5,
@@ -53,17 +52,17 @@ export const styles = StyleSheet.create({
     },
     textInput: {
         flex: 1,
-        backgroundColor: "rgba(255, 255, 255, 0.06)",
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.06)" : colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         borderRadius: 12,
         paddingHorizontal: 12,
         paddingVertical: 11,
         fontSize: 13,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     addButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         borderRadius: 12,
         paddingHorizontal: 14,
         paddingVertical: 11,
@@ -76,18 +75,18 @@ export const styles = StyleSheet.create({
     addButtonText: {
         fontSize: 13,
         fontWeight: "700",
-        color: "#FFFFFF",
+        color: colors.onPrimary,
     },
     inputHintText: {
         fontSize: 11.5,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginTop: 8,
         lineHeight: 16,
     },
     sectionTitle: {
         fontSize: 14,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         marginBottom: 10,
     },
     playlistsList: {
@@ -97,9 +96,9 @@ export const styles = StyleSheet.create({
     playlistItem: {
         flexDirection: "row",
         alignItems: "center",
-        backgroundColor: "rgba(255, 255, 255, 0.04)",
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.04)" : colors.surfaceLight,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         borderRadius: 12,
         paddingHorizontal: 12,
         paddingVertical: 10,
@@ -109,7 +108,7 @@ export const styles = StyleSheet.create({
     playlistItemText: {
         flex: 1,
         fontSize: 13,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     removeButton: {
         padding: 4,
@@ -117,8 +116,8 @@ export const styles = StyleSheet.create({
     publicNoticeBox: {
         flexDirection: "row",
         alignItems: "center",
-        backgroundColor: "rgba(74, 158, 255, 0.08)",
-        borderColor: "rgba(74, 158, 255, 0.2)",
+        backgroundColor: `${colors.primary}14`,
+        borderColor: `${colors.primary}33`,
         borderWidth: 1,
         borderRadius: 12,
         padding: 12,
@@ -128,11 +127,11 @@ export const styles = StyleSheet.create({
     publicNoticeText: {
         flex: 1,
         fontSize: 12,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         lineHeight: 18,
     },
     importButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         borderRadius: 12,
         paddingVertical: 14,
         alignItems: "center",
@@ -144,7 +143,7 @@ export const styles = StyleSheet.create({
     importButtonText: {
         fontSize: 15,
         fontWeight: "700",
-        color: "#FFFFFF",
+        color: colors.onPrimary,
     },
     // Progress Screen
     progressContainer: {
@@ -165,20 +164,20 @@ export const styles = StyleSheet.create({
     progressTitle: {
         fontSize: 17,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         marginBottom: 8,
         textAlign: "center",
     },
     progressSubtitle: {
         fontSize: 14,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         marginBottom: 24,
         textAlign: "center",
     },
     progressBarTrack: {
         width: "100%",
         height: 10,
-        backgroundColor: "rgba(255, 255, 255, 0.08)",
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.08)" : colors.surfaceLight,
         borderRadius: 5,
         overflow: "hidden",
         marginBottom: 14,
@@ -196,17 +195,17 @@ export const styles = StyleSheet.create({
     },
     progressStatText: {
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontWeight: "500",
     },
     progressStatValue: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontWeight: "600",
     },
     backgroundInfoBox: {
         flexDirection: "row",
         alignItems: "center",
-        backgroundColor: "rgba(74, 158, 255, 0.08)",
+        backgroundColor: `${colors.primary}14`,
         borderRadius: 12,
         padding: 12,
         gap: 10,
@@ -215,23 +214,23 @@ export const styles = StyleSheet.create({
     backgroundInfoText: {
         flex: 1,
         fontSize: 12,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         lineHeight: 18,
     },
     backgroundButton: {
         width: "100%",
-        backgroundColor: "rgba(255, 255, 255, 0.08)",
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.08)" : colors.surfaceLight,
         borderRadius: 12,
         paddingVertical: 14,
         alignItems: "center",
         justifyContent: "center",
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     backgroundButtonText: {
         fontSize: 15,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     // Success Screen
     successContainer: {
@@ -252,12 +251,12 @@ export const styles = StyleSheet.create({
     successTitle: {
         fontSize: 20,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         marginBottom: 8,
     },
     successMessage: {
         fontSize: 14,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
         lineHeight: 22,
         marginBottom: 20,
@@ -280,11 +279,11 @@ export const styles = StyleSheet.create({
     failedTitle: {
         fontSize: 14,
         fontWeight: "600",
-        color: Colors.warning,
+        color: colors.warning,
     },
     failedDesc: {
         fontSize: 12,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         lineHeight: 16,
         marginBottom: 10,
     },
@@ -297,7 +296,7 @@ export const styles = StyleSheet.create({
         justifyContent: "space-between",
         paddingVertical: 6,
         borderBottomWidth: 1,
-        borderBottomColor: "rgba(255, 255, 255, 0.06)",
+        borderBottomColor: colors.border,
     },
     failedItemInfo: {
         flex: 1,
@@ -305,16 +304,16 @@ export const styles = StyleSheet.create({
     failedItemName: {
         fontSize: 13,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         marginBottom: 2,
     },
     failedReason: {
         fontSize: 11,
-        color: Colors.danger,
+        color: colors.danger,
     },
     doneButton: {
         width: "100%",
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         borderRadius: 12,
         paddingVertical: 14,
         alignItems: "center",
@@ -323,6 +322,6 @@ export const styles = StyleSheet.create({
     doneButtonText: {
         fontSize: 15,
         fontWeight: "700",
-        color: "#FFFFFF",
+        color: colors.onPrimary,
     },
-});
+}));

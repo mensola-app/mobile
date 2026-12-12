@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import DynamicList from "@/components/DynamicList";
 import CastCard from "./CastCard";
 import CrewCard from "./CrewCard";
 import { MovieCredits, MovieCreditPerson } from "@/types/movie.types";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 interface MovieCreditsSectionProps {
     credits?: MovieCredits;
@@ -16,6 +16,7 @@ interface CrewItem {
 }
 
 export default function MovieCreditsSection({ credits }: MovieCreditsSectionProps) {
+    const styles = useStyles();
     const { t } = useTranslation();
 
     if (!credits) return null;
@@ -62,7 +63,7 @@ export default function MovieCreditsSection({ credits }: MovieCreditsSectionProp
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         gap: 8,
         paddingTop: 8,
@@ -72,10 +73,10 @@ const styles = StyleSheet.create({
         gap: 2,
     },
     sectionTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 18,
         fontWeight: "bold",
         marginBottom: 8,
         marginHorizontal: 8,
     },
-});
+}));

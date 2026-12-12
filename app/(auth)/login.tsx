@@ -10,9 +10,10 @@ import GoogleSignInButton from "../../components/GoogleSignInButton";
 
 import { useLogin } from "../../hooks/auth/useLogin";
 import { useGoogleLogin } from "../../hooks/auth/useGoogleLogin";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 export default function LoginScreen() {
+    const styles = useStyles();
     const router = useRouter();
     const { t } = useTranslation();
 
@@ -100,8 +101,8 @@ export default function LoginScreen() {
     );
 }
 
-const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: Colors.background },
+const useStyles = createThemedStyles((colors) => ({
+    container: { flex: 1, backgroundColor: colors.background },
     innerContainer: {
         flex: 1,
         justifyContent: "center",
@@ -111,7 +112,7 @@ const styles = StyleSheet.create({
     logoText: {
         fontSize: 42,
         fontWeight: "bold",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         letterSpacing: 1.5,
     },
     formContainer: { marginBottom: 24 },
@@ -119,7 +120,7 @@ const styles = StyleSheet.create({
         marginTop: 4,
     },
     forgotPasswordText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
     },
     dividerContainer: {
         flexDirection: "row",
@@ -129,10 +130,10 @@ const styles = StyleSheet.create({
     dividerLine: {
         flex: 1,
         height: StyleSheet.hairlineWidth,
-        backgroundColor: Colors.border,
+        backgroundColor: colors.border,
     },
     dividerText: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 13,
         marginHorizontal: 12,
         textTransform: "lowercase",
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginTop: 16,
     },
-    footerText: { color: Colors.textSecondary, fontSize: 14 },
-    registerLink: { color: Colors.primary, fontSize: 14, fontWeight: "bold" },
-});
+    footerText: { color: colors.textSecondary, fontSize: 14 },
+    registerLink: { color: colors.primary, fontSize: 14, fontWeight: "bold" },
+}));
 

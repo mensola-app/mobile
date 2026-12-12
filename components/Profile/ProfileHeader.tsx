@@ -4,7 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import ProfileStats from "./ProfileStats";
 
 import { useProfileContext } from "../../context/ProfileContext";
@@ -13,7 +13,7 @@ import { shareUserProfile } from "@/utils/share";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import Avatar from "../Avatar";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { notificationService } from "@/services/notification.service";
 import { logger } from "@/utils/logger";
 
@@ -22,6 +22,8 @@ const TIER_BADGES: Record<string, { label: string }> = {
 };
 
 export default function ProfileHeader() {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const { t } = useTranslation();
     const queryClient = useQueryClient();
@@ -96,7 +98,7 @@ export default function ProfileHeader() {
                 <View style={styles.followRequestBanner} testID="profile-follow-request-banner">
                     <View style={styles.followRequestBannerContent}>
                         <View style={styles.followRequestBannerIconWrapper}>
-                            <Ionicons name="person-add" size={18} color={Colors.primary} />
+                            <Ionicons name="person-add" size={18} color={colors.primary} />
                         </View>
                         <Text style={styles.followRequestBannerText} numberOfLines={2}>
                             {t("profile.followRequest.banner", {
@@ -113,7 +115,7 @@ export default function ProfileHeader() {
                             activeOpacity={0.8}
                             testID="profile-accept-follow-request">
                             {isHandlingRequest ? (
-                                <ActivityIndicator size="small" color="#FFFFFF" />
+                                <ActivityIndicator size="small" color={colors.onPrimary} />
                             ) : (
                                 <Text style={styles.followRequestAcceptButtonText}>{t("notifications.accept")}</Text>
                             )}
@@ -132,11 +134,11 @@ export default function ProfileHeader() {
             ) : null}
 
             <LinearGradient
-                colors={[Colors.primary, Colors.secondary, Colors.accentPink]}
+                colors={[colors.primary, colors.secondary, colors.accentPink]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={{ padding: 3, borderRadius: 999 }}>
-                <View style={{ borderRadius: 999, overflow: "hidden", borderWidth: 2, borderColor: Colors.background }}>
+                <View style={{ borderRadius: 999, overflow: "hidden", borderWidth: 2, borderColor: colors.background }}>
                     <Avatar url={headerData.avatar} user={{ ...headerData }} size={84} />
                 </View>
             </LinearGradient>
@@ -221,7 +223,7 @@ export default function ProfileHeader() {
                         {isLoading ? (
                             <ActivityIndicator
                                 size="small"
-                                color={isFollowing || isPending ? Colors.primary : "#fff"}
+                                color={isFollowing || isPending ? colors.primary : colors.onPrimary}
                             />
                         ) : (
                             <Text
@@ -253,7 +255,7 @@ export default function ProfileHeader() {
                         style={styles.actionSquareButton}
                         testID="profile-taste-card-button"
                         accessibilityLabel="Taste Card">
-                        <Ionicons name="sparkles" size={18} color={Colors.textPrimary} />
+                        <Ionicons name="sparkles" size={18} color={colors.textPrimary} />
                     </TouchableOpacity>
                 )}
             </View>

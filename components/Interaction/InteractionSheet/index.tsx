@@ -4,9 +4,9 @@ import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 
 import BottomSheet from "@/components/BottomSheet";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IInteractionSheetProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 
 export default function InteractionSheet({
@@ -23,6 +23,8 @@ export default function InteractionSheet({
     onSubmit,
     isLoading = false,
 }: IInteractionSheetProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const [rating, setRating] = useState<number>(initialRating);
     const [comment, setComment] = useState<string>(initialComment);
@@ -120,7 +122,7 @@ export default function InteractionSheet({
                                 <Ionicons
                                     name={starIndex <= rating ? "star" : "star-outline"}
                                     size={24}
-                                    color={starIndex <= rating ? "#FF8000" : Colors.border}
+                                    color={starIndex <= rating ? "#FF8000" : colors.border}
                                 />
                             </TouchableOpacity>
                         ))}
@@ -133,14 +135,14 @@ export default function InteractionSheet({
                         <Ionicons
                             name={isLiked ? "heart" : "heart-outline"}
                             size={22}
-                            color={isLiked ? "#FF3B30" : "#A7A7A7"}
+                            color={isLiked ? "#FF3B30" : colors.textMuted}
                         />
                         <Text style={styles.likeText}>{t("interactions.sheet.addToLikes")}</Text>
                     </View>
                     <Ionicons
                         name={isLiked ? "checkmark-circle" : "ellipse-outline"}
                         size={22}
-                        color={isLiked ? "#1DB954" : "#555555"}
+                        color={isLiked ? "#1DB954" : colors.textMuted}
                     />
                 </TouchableOpacity>
 
@@ -150,7 +152,7 @@ export default function InteractionSheet({
                     <TextInput
                         style={styles.commentInput}
                         placeholder={t("interactions.sheet.commentPlaceholder")}
-                        placeholderTextColor="#777777"
+                        placeholderTextColor={colors.textMuted}
                         multiline
                         numberOfLines={3}
                         value={comment}
@@ -165,7 +167,7 @@ export default function InteractionSheet({
                     disabled={isLoading || isSubmitting}
                     activeOpacity={0.8}>
                     {isLoading || isSubmitting ? (
-                        <ActivityIndicator color="#FFFFFF" />
+                        <ActivityIndicator color={colors.onPrimary} />
                     ) : (
                         <Text style={styles.submitButtonText}>{t("interactions.sheet.save")}</Text>
                     )}

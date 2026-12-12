@@ -1,10 +1,9 @@
-import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     listContent: {
         paddingHorizontal: 16,
@@ -38,14 +37,14 @@ export const styles = StyleSheet.create({
         opacity: 0.7,
     },
     emptyTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 16,
         fontWeight: "600",
         marginBottom: 8,
         textAlign: "center",
     },
     emptySubtitle: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 13,
         textAlign: "center",
         lineHeight: 18,
@@ -58,7 +57,7 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 24,
     },
     errorText: {
-        color: "#FF4D4F",
+        color: colors.danger,
         fontSize: 14,
         textAlign: "center",
         marginBottom: 16,
@@ -66,14 +65,14 @@ export const styles = StyleSheet.create({
     retryButton: {
         paddingVertical: 10,
         paddingHorizontal: 24,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     retryText: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 13,
         fontWeight: "600",
     },
-});
+}));

@@ -10,10 +10,11 @@ import InteractionView, { InteractionSheet } from "@/components/Interaction";
 import EmptyState from "@/components/EmptyState";
 import AlbumHero from "./AlbumHero";
 import AlbumDetailSkeleton from "./AlbumDetailSkeleton";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IAlbumDetailViewProps } from "./types";
+import { useThemeColors } from "@/context/ThemeContext";
 import { ITrack } from "@/types/track.types";
-import { InteractionItemResponse, UpsertInteractionRequest, UpsertInteractionSummary } from "@/types/interaction.types";
+import { InteractionItemResponse, UpsertInteractionSummary } from "@/types/interaction.types";
 import { AlbumId } from "@/types/common.types";
 
 export default function AlbumDetailView({
@@ -34,6 +35,8 @@ export default function AlbumDetailView({
     toggleLike,
     ...props
 }: IAlbumDetailViewProps & { refetch?: () => void }) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState<"tracks" | "comments">("tracks");
@@ -138,7 +141,7 @@ export default function AlbumDetailView({
                                 style={[styles.tabButton, isTracksTab && styles.activeTabButton]}
                                 onPress={() => setActiveTab("tracks")}
                                 activeOpacity={0.7}>
-                                <Ionicons name="disc-outline" size={18} color={isTracksTab ? "#1DB954" : "#8c8c8c"} />
+                                <Ionicons name="disc-outline" size={18} color={isTracksTab ? "#1DB954" : colors.textMuted} />
                                 <Text style={[styles.tabText, isTracksTab && styles.activeTabText]}>
                                     Şarkılar ({tracks.length})
                                 </Text>
@@ -151,7 +154,7 @@ export default function AlbumDetailView({
                                 <Ionicons
                                     name="chatbubble-ellipses-outline"
                                     size={18}
-                                    color={!isTracksTab ? "#1DB954" : "#8c8c8c"}
+                                    color={!isTracksTab ? "#1DB954" : colors.textMuted}
                                 />
                                 <Text style={[styles.tabText, !isTracksTab && styles.activeTabText]}>
                                     Yorumlar ({interactions.length})

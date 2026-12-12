@@ -1,23 +1,15 @@
 import React, { useState } from "react";
-import {
-    View,
-    Text,
-    TouchableOpacity,
-    Animated,
-    Linking,
-    ActivityIndicator,
-    ScrollView,
-} from "react-native";
+import { View, Text, TouchableOpacity, Animated, Linking, ActivityIndicator, ScrollView } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
 import BottomSheet from "@/components/BottomSheet";
 import { ImportService } from "@/services/import.service";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useImportJob } from "@/hooks/useImportJob";
 import { logger } from "@/utils/logger";
-import { styles } from "./ImportLetterboxdModal.styles";
+import { useStyles } from "./ImportLetterboxdModal.styles";
 
 interface Props {
     isVisible: boolean;
@@ -31,30 +23,17 @@ const ACTIVE_JOB_KEY = "active_import_job_id";
 
 export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }: Props) {
     const { t } = useTranslation();
+    const colors = useThemeColors();
+    const styles = useStyles();
     const [isUploading, setIsUploading] = useState<boolean>(false);
 
-    const {
-        step,
-        setStep,
-        progressData,
-        error,
-        setError,
-        progressWidth,
-        percent,
-        startJob,
-    } = useImportJob<ModalStep>({
+    const { step, setStep, progressData, error, setError, progressWidth, percent, startJob } = useImportJob<ModalStep>({
         storageKey: ACTIVE_JOB_KEY,
         keepAwakeTag: "letterboxd-import",
         isVisible,
         defaultStep: "guide",
         genericErrorMessage: t("settings.letterboxdImport.genericError"),
-        onSuccessQueryKeys: [
-            ["profile"],
-            ["movies"],
-            ["user"],
-            ["watchlist"],
-            ["movieLists"],
-        ],
+        onSuccessQueryKeys: [["profile"], ["movies"], ["user"], ["watchlist"], ["movieLists"]],
         onSuccess,
     });
 
@@ -71,12 +50,7 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
         setError(null);
         try {
             const result = await DocumentPicker.getDocumentAsync({
-                type: [
-                    "application/zip",
-                    "application/x-zip-compressed",
-                    "application/octet-stream",
-                    "*/*",
-                ],
+                type: ["application/zip", "application/x-zip-compressed", "application/octet-stream", "*/*"],
                 copyToCacheDirectory: true,
             });
 
@@ -112,10 +86,7 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
             await startJob(job.jobId, job.totalItems, "letterboxd");
         } catch (err: any) {
             setStep("guide");
-            const message =
-                err?.error?.message ||
-                err?.message ||
-                t("settings.letterboxdImport.genericError");
+            const message = err?.error?.message || err?.message || t("settings.letterboxdImport.genericError");
             setError(message);
         } finally {
             setIsUploading(false);
@@ -136,12 +107,11 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
             isVisible={isVisible}
             onClose={onClose}
             title={t("settings.letterboxdImport.title")}
-            showCloseButton
-        >
+            showCloseButton>
             <View style={styles.container}>
                 {error && (
                     <View style={styles.errorBanner}>
-                        <Ionicons name="alert-circle" size={20} color={Colors.danger} />
+                        <Ionicons name="alert-circle" size={20} color={colors.danger} />
                         <Text style={styles.errorText}>{error}</Text>
                     </View>
                 )}
@@ -149,40 +119,30 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                 {/* Step 1 & 2: Guide and File Selection */}
                 {(step === "guide" || step === "uploading") && (
                     <View>
-                        <Text style={styles.subtitle}>
-                            {t("settings.letterboxdImport.subtitle")}
-                        </Text>
+                        <Text style={styles.subtitle}>{t("settings.letterboxdImport.subtitle")}</Text>
 
                         <View style={styles.guideCard}>
-                            <Text style={styles.guideTitle}>
-                                {t("settings.letterboxdImport.guideTitle")}
-                            </Text>
+                            <Text style={styles.guideTitle}>{t("settings.letterboxdImport.guideTitle")}</Text>
 
                             <View style={styles.stepRow}>
                                 <View style={styles.stepBadge}>
                                     <Text style={styles.stepBadgeText}>1</Text>
                                 </View>
-                                <Text style={styles.stepText}>
-                                    {t("settings.letterboxdImport.step1")}
-                                </Text>
+                                <Text style={styles.stepText}>{t("settings.letterboxdImport.step1")}</Text>
                             </View>
 
                             <View style={styles.stepRow}>
                                 <View style={styles.stepBadge}>
                                     <Text style={styles.stepBadgeText}>2</Text>
                                 </View>
-                                <Text style={styles.stepText}>
-                                    {t("settings.letterboxdImport.step2")}
-                                </Text>
+                                <Text style={styles.stepText}>{t("settings.letterboxdImport.step2")}</Text>
                             </View>
 
                             <View style={styles.stepRow}>
                                 <View style={styles.stepBadge}>
                                     <Text style={styles.stepBadgeText}>3</Text>
                                 </View>
-                                <Text style={styles.stepText}>
-                                    {t("settings.letterboxdImport.step3")}
-                                </Text>
+                                <Text style={styles.stepText}>{t("settings.letterboxdImport.step3")}</Text>
                             </View>
                         </View>
 
@@ -190,20 +150,16 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                             style={styles.openLinkButton}
                             onPress={handleOpenLetterboxd}
                             activeOpacity={0.7}
-                            disabled={isUploading}
-                        >
-                            <Ionicons name="open-outline" size={18} color={Colors.textPrimary} />
-                            <Text style={styles.openLinkText}>
-                                {t("settings.letterboxdImport.openLetterboxd")}
-                            </Text>
+                            disabled={isUploading}>
+                            <Ionicons name="open-outline" size={18} color={colors.textPrimary} />
+                            <Text style={styles.openLinkText}>{t("settings.letterboxdImport.openLetterboxd")}</Text>
                         </TouchableOpacity>
 
                         <TouchableOpacity
                             style={styles.uploadButton}
                             onPress={handleSelectFile}
                             activeOpacity={0.8}
-                            disabled={isUploading}
-                        >
+                            disabled={isUploading}>
                             {isUploading ? (
                                 <ActivityIndicator size="small" color="#FFFFFF" />
                             ) : (
@@ -219,12 +175,10 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                 {step === "progress" && (
                     <View style={styles.progressContainer}>
                         <View style={styles.progressIconContainer}>
-                            <ActivityIndicator size="large" color={Colors.primary} />
+                            <ActivityIndicator size="large" color={colors.primary} />
                         </View>
 
-                        <Text style={styles.progressTitle}>
-                            {t("settings.letterboxdImport.processingTitle")}
-                        </Text>
+                        <Text style={styles.progressTitle}>{t("settings.letterboxdImport.processingTitle")}</Text>
 
                         <Text style={styles.progressSubtitle}>
                             {t("settings.letterboxdImport.progressText", {
@@ -235,22 +189,18 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                         </Text>
 
                         <View style={styles.progressBarTrack}>
-                            <Animated.View
-                                style={[styles.progressBarFill, { width: progressWidth }]}
-                            />
+                            <Animated.View style={[styles.progressBarFill, { width: progressWidth }]} />
                         </View>
 
                         <View style={styles.progressStatsRow}>
                             <Text style={styles.progressStatText}>
                                 {t("common.success")}:{" "}
-                                <Text style={styles.progressStatValue}>
-                                    {progressData?.successCount ?? 0}
-                                </Text>
+                                <Text style={styles.progressStatValue}>{progressData?.successCount ?? 0}</Text>
                             </Text>
                             {(progressData?.failedCount ?? 0) > 0 && (
                                 <Text style={styles.progressStatText}>
                                     Atlanan:{" "}
-                                    <Text style={[styles.progressStatValue, { color: Colors.warning }]}>
+                                    <Text style={[styles.progressStatValue, { color: colors.warning }]}>
                                         {progressData?.failedCount}
                                     </Text>
                                 </Text>
@@ -258,7 +208,7 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                         </View>
 
                         <View style={styles.backgroundInfoBox}>
-                            <Ionicons name="information-circle-outline" size={18} color={Colors.primary} />
+                            <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
                             <Text style={styles.backgroundInfoText}>
                                 {t("settings.letterboxdImport.backgroundInfo")}
                             </Text>
@@ -267,8 +217,7 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                         <TouchableOpacity
                             style={styles.backgroundButton}
                             onPress={handleRunInBackground}
-                            activeOpacity={0.7}
-                        >
+                            activeOpacity={0.7}>
                             <Text style={styles.backgroundButtonText}>
                                 {t("settings.letterboxdImport.backgroundButton")}
                             </Text>
@@ -280,12 +229,10 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                 {step === "completed" && (
                     <View style={styles.successContainer}>
                         <View style={styles.successIconContainer}>
-                            <Ionicons name="checkmark-circle" size={44} color={Colors.success} />
+                            <Ionicons name="checkmark-circle" size={44} color={colors.success} />
                         </View>
 
-                        <Text style={styles.successTitle}>
-                            {t("settings.letterboxdImport.successTitle")}
-                        </Text>
+                        <Text style={styles.successTitle}>{t("settings.letterboxdImport.successTitle")}</Text>
 
                         <Text style={styles.successMessage}>
                             {(() => {
@@ -330,7 +277,7 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
 
                         {(progressData?.listsCount ?? 0) > 0 && (
                             <View style={styles.listsNoticeBox}>
-                                <Ionicons name="information-circle-outline" size={18} color={Colors.primary} />
+                                <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
                                 <Text style={styles.listsNoticeText}>
                                     {t("settings.letterboxdImport.listsPublicNotice")}
                                 </Text>
@@ -340,21 +287,18 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                         {progressData?.errors && progressData.errors.length > 0 ? (
                             <View style={styles.failedMoviesContainer}>
                                 <View style={styles.failedHeader}>
-                                    <Ionicons name="alert-circle-outline" size={18} color={Colors.warning} />
+                                    <Ionicons name="alert-circle-outline" size={18} color={colors.warning} />
                                     <Text style={styles.failedTitle}>
                                         {t("settings.letterboxdImport.failedMoviesTitle", {
                                             count: progressData.errors.length,
                                         })}
                                     </Text>
                                 </View>
-                                <Text style={styles.failedDesc}>
-                                    {t("settings.letterboxdImport.failedMoviesDesc")}
-                                </Text>
+                                <Text style={styles.failedDesc}>{t("settings.letterboxdImport.failedMoviesDesc")}</Text>
                                 <ScrollView
                                     style={styles.failedList}
                                     nestedScrollEnabled
-                                    showsVerticalScrollIndicator={true}
-                                >
+                                    showsVerticalScrollIndicator={true}>
                                     {progressData.errors.map((item, idx) => (
                                         <View key={idx} style={styles.failedItemRow}>
                                             <View style={styles.failedMovieInfo}>
@@ -373,7 +317,7 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                             </View>
                         ) : (progressData?.failedCount ?? 0) > 0 ? (
                             <View style={styles.skippedNoticeBox}>
-                                <Ionicons name="alert-circle-outline" size={18} color={Colors.warning} />
+                                <Ionicons name="alert-circle-outline" size={18} color={colors.warning} />
                                 <Text style={styles.skippedNoticeText}>
                                     {t("settings.letterboxdImport.skippedNotice", {
                                         count: progressData?.failedCount,
@@ -382,14 +326,8 @@ export default function ImportLetterboxdModal({ isVisible, onClose, onSuccess }:
                             </View>
                         ) : null}
 
-                        <TouchableOpacity
-                            style={styles.doneButton}
-                            onPress={handleFinish}
-                            activeOpacity={0.8}
-                        >
-                            <Text style={styles.doneButtonText}>
-                                {t("settings.letterboxdImport.doneButton")}
-                            </Text>
+                        <TouchableOpacity style={styles.doneButton} onPress={handleFinish} activeOpacity={0.8}>
+                            <Text style={styles.doneButtonText}>{t("settings.letterboxdImport.doneButton")}</Text>
                         </TouchableOpacity>
                     </View>
                 )}

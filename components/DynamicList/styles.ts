@@ -1,12 +1,11 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         width: "100%",
     },
     listTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 18,
         fontWeight: "bold",
         marginHorizontal: 24,
@@ -19,7 +18,7 @@ export const styles = StyleSheet.create({
         alignItems: "center",
         paddingRight: 16,
     },
-    seeAll: { color: Colors.primary, fontSize: 14, marginTop: 12 },
+    seeAll: { color: colors.primary, fontSize: 14, marginTop: 12 },
     horizontalContent: {
         paddingHorizontal: 24,
     },
@@ -27,4 +26,4 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingBottom: 16,
     },
-});
+}));

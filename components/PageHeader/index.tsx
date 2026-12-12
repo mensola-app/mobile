@@ -2,12 +2,14 @@ import { View, Text, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IHeaderAction } from "./types";
 import { NativeStackHeaderProps } from "expo-router";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function PageHeader({ options, navigation, back }: NativeStackHeaderProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const insets = useSafeAreaInsets();
 
     const title = options.title || (typeof options.headerTitle === "string" ? options.headerTitle : "");
@@ -41,7 +43,7 @@ export default function PageHeader({ options, navigation, back }: NativeStackHea
                                 style={styles.headerButton}
                                 activeOpacity={0.7}
                                 testID="back-button">
-                                <Ionicons name="chevron-back" size={24} color={Colors.textMuted} />
+                                <Ionicons name="chevron-back" size={24} color={colors.textMuted} />
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -65,7 +67,7 @@ export default function PageHeader({ options, navigation, back }: NativeStackHea
                                     <Ionicons
                                         name={action.icon}
                                         size={action.size || 24}
-                                        color={action.color || Colors.textMuted}
+                                        color={action.color || colors.textMuted}
                                     />
                                 </TouchableOpacity>
                             </View>

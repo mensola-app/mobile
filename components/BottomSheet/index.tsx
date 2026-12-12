@@ -16,7 +16,8 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
 
-import { styles } from "./styles";
+import { useThemeColors } from "@/context/ThemeContext";
+import { useStyles } from "./styles";
 import { IBottomSheetProps } from "./types";
 
 const SCREEN_HEIGHT = Dimensions.get("window").height;
@@ -37,6 +38,8 @@ export default function BottomSheet({
     testID = "bottom-sheet",
     scrollable = true,
 }: IBottomSheetProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const [modalVisible, setModalVisible] = useState(isVisible);
     const [keyboardPadding, setKeyboardPadding] = useState(0);
     const translateY = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
@@ -182,7 +185,7 @@ export default function BottomSheet({
                                     style={styles.closeButton}
                                     activeOpacity={0.7}
                                     testID={`${testID}-close-button`}>
-                                    <Ionicons name="close" size={24} color="#A7A7A7" />
+                                    <Ionicons name="close" size={24} color={colors.textSecondary} />
                                 </TouchableOpacity>
                             )}
                         </View>

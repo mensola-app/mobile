@@ -1,7 +1,7 @@
 import React from "react";
-import { Dimensions, ScrollView, StyleSheet, View } from "react-native";
+import { Dimensions, ScrollView, View } from "react-native";
 import SkeletonBox from "@/components/ui/SkeletonBox";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 const { width } = Dimensions.get("window");
 
@@ -10,6 +10,7 @@ const POSTER_SIZE = 110;
 const COMMENT_COUNT = 3;
 
 export default function TrackDetailSkeleton() {
+    const styles = useStyles();
     return (
         <ScrollView
             style={styles.container}
@@ -66,10 +67,10 @@ export default function TrackDetailSkeleton() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     heroBanner: {
         width: "100%",
@@ -116,4 +117,4 @@ const styles = StyleSheet.create({
     },
     mt4: { marginTop: 4 },
     mt6: { marginTop: 6 },
-});
+}));

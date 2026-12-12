@@ -1,4 +1,4 @@
-import { Dimensions, StyleSheet, Text, View, TouchableOpacity } from "react-native";
+import { Dimensions, Text, View, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Ionicons } from "@expo/vector-icons";
@@ -7,12 +7,14 @@ import MusicCard from "../MusicCard";
 
 import { useProfileContext } from "../../context/ProfileContext";
 import { MovieSummaryViaInteraction } from "@/types/movie.types";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 
 const { width } = Dimensions.get("window");
 const ITEM_WIDTH = (width - 48 - 24) / 3; // Horizontal padding (24 * 2) and gaps (12 * 2)
 
 export default function ProfileBody() {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { bodyData, isOwnProfile } = useProfileContext();
     const { t } = useTranslation();
     const { favoriteMovies, favoriteTracks } = bodyData;
@@ -58,7 +60,7 @@ export default function ProfileBody() {
                                 onPress={() => router.push("/search?mode=favorite&type=movie")}
                                 activeOpacity={0.7}
                             >
-                                <Ionicons name="add" size={32} color={Colors.textMuted} />
+                                <Ionicons name="add" size={32} color={colors.textMuted} />
                             </TouchableOpacity>
                         ))}
                     </View>
@@ -87,7 +89,7 @@ export default function ProfileBody() {
                                 onPress={() => router.push("/search?mode=favorite&type=track")}
                                 activeOpacity={0.7}
                             >
-                                <Ionicons name="add" size={32} color={Colors.textMuted} />
+                                <Ionicons name="add" size={32} color={colors.textMuted} />
                             </TouchableOpacity>
                         ))}
                     </View>
@@ -97,7 +99,7 @@ export default function ProfileBody() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors, isDark) => ({
     container: {
         width: "100%",
     },
@@ -111,7 +113,7 @@ const styles = StyleSheet.create({
         paddingRight: 24,
     },
     listTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 18,
         fontWeight: "bold",
         marginHorizontal: 24,
@@ -132,9 +134,9 @@ const styles = StyleSheet.create({
         aspectRatio: 2 / 3,
         borderRadius: 12,
         borderWidth: 2,
-        borderColor: "rgba(255, 255, 255, 0.15)",
+        borderColor: isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(15, 23, 42, 0.18)",
         borderStyle: "dashed",
-        backgroundColor: "rgba(255, 255, 255, 0.02)",
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.02)" : colors.surfaceLight,
         justifyContent: "center",
         alignItems: "center",
     },
@@ -143,10 +145,10 @@ const styles = StyleSheet.create({
         aspectRatio: 1,
         borderRadius: 12,
         borderWidth: 2,
-        borderColor: "rgba(255, 255, 255, 0.15)",
+        borderColor: isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(15, 23, 42, 0.18)",
         borderStyle: "dashed",
-        backgroundColor: "rgba(255, 255, 255, 0.02)",
+        backgroundColor: isDark ? "rgba(255, 255, 255, 0.02)" : colors.surfaceLight,
         justifyContent: "center",
         alignItems: "center",
     },
-});
+}));

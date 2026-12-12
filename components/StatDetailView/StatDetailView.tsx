@@ -1,5 +1,5 @@
 import { StatDetailProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import DynamicList from "../DynamicList";
 import StatDetailItem from "./StatDetailItem";
 import { View, Text, TouchableOpacity, Alert, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
@@ -11,7 +11,7 @@ import { useRouter } from "expo-router";
 import { UserId } from "@/types/common.types";
 import { StatDetailsItemMap, StatType } from "@/types/stat.types";
 import { FollowUsersResponseDataItem } from "@/types/user.types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { usePreferences } from "@/hooks/usePreferences";
 import EmptyState from "@/components/EmptyState";
 
@@ -29,6 +29,8 @@ export default function StatDetailView<T extends StatType = StatType>({
     isOwnProfile = false,
     layout,
 }: StatDetailProps<T>) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const { t } = useTranslation();
     const { followHandler, unfollowHandler } = useFollow();
@@ -60,7 +62,7 @@ export default function StatDetailView<T extends StatType = StatType>({
     if (isLoading) {
         return (
             <View style={styles.container}>
-                <ActivityIndicator size="large" color={Colors.primary} />
+                <ActivityIndicator size="large" color={colors.primary} />
             </View>
         );
     }
@@ -108,8 +110,8 @@ export default function StatDetailView<T extends StatType = StatType>({
                         <RefreshControl
                             refreshing={isRefetching ?? false}
                             onRefresh={refetch}
-                            tintColor={Colors.primary}
-                            colors={[Colors.primary]}
+                            tintColor={colors.primary}
+                            colors={[colors.primary]}
                         />
                     ) : undefined
                 }
@@ -293,7 +295,7 @@ export default function StatDetailView<T extends StatType = StatType>({
         if (!isFetchingNextPage) return null;
         return (
             <View style={styles.loadingContainer}>
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={colors.primary} />
             </View>
         );
     };

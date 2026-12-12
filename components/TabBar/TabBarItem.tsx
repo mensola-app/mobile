@@ -3,11 +3,13 @@ import { TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { TABS_CONFIG } from "../../constants/tabs";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { ITabBarItemProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 function TabBarItem({ routeName, onPress, isFocused, hasBadge }: ITabBarItemProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { activeIcon, inactiveIcon } = TABS_CONFIG[routeName];
     const iconName = isFocused ? activeIcon : inactiveIcon;
 
@@ -21,7 +23,7 @@ function TabBarItem({ routeName, onPress, isFocused, hasBadge }: ITabBarItemProp
                 <Ionicons
                     name={iconName}
                     size={isFocused ? 32 : 28}
-                    color={isFocused ? Colors.textPrimary : Colors.textMuted}
+                    color={isFocused ? colors.onPrimary : colors.textMuted}
                 />
                 {hasBadge ? (
                     <View

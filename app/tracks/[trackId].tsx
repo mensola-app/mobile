@@ -6,10 +6,12 @@ import { TrackDetailView } from "@/components/TrackDetail";
 import { useTrackDetails } from "@/hooks/track/useTrackDetails";
 import { SpotifyId, TrackId } from "@/types/common.types";
 import { useFavoriteTracks } from "@/hooks/track/useFavoriteTracks";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 import ReplaceFavoriteBottomSheet from "@/components/ReplaceFavoriteBottomSheet";
 
 export default function TrackDetailScreen() {
+    const colors = useThemeColors();
+    const styles = useStyles();
     const { t } = useTranslation();
     const { trackId, type } = useLocalSearchParams<{
         trackId: string;
@@ -67,14 +69,14 @@ export default function TrackDetailScreen() {
                                 id: "add-favorite",
                                 icon: "sparkles",
                                 size: 22,
-                                color: isFavorite ? "#FFD700" : Colors.textMuted,
+                                color: isFavorite ? "#FFD700" : colors.textMuted,
                                 onPress: handleToggleFavorite,
                             },
                         ],
                     } as any
                 }
             />
-            <View style={{ flex: 1, backgroundColor: "#121212" }}>
+            <View style={styles.container}>
                 <TrackDetailView
                     trackDetails={trackDetails}
                     isLoading={isLoading}
@@ -98,3 +100,10 @@ export default function TrackDetailScreen() {
         </>
     );
 }
+
+const useStyles = createThemedStyles((colors) => ({
+    container: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+}));

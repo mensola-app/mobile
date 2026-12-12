@@ -3,7 +3,7 @@ import { RefreshControl, ScrollView, Text, TouchableOpacity, View } from "react-
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useHome } from "@/hooks/home/useHome";
 import { HeroMovie, NowPlayingMovie, NewTrack } from "@/services/home.service";
 
@@ -13,9 +13,11 @@ import SectionHeader from "./SectionHeader";
 import NowPlayingList from "./NowPlayingList";
 import NewTracksList from "./NewTracksList";
 import HomeSkeleton from "./HomeSkeleton";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 export default function HomeScreen() {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const router = useRouter();
     const { data, isLoading, isRefetching, error, refetch } = useHome();
@@ -65,8 +67,8 @@ export default function HomeScreen() {
                     <RefreshControl
                         refreshing={isRefetching}
                         onRefresh={refetch}
-                        tintColor={Colors.primary}
-                        colors={[Colors.primary]}
+                        tintColor={colors.primary}
+                        colors={[colors.primary]}
                     />
                 }>
                 {data?.heroMovies && data.heroMovies.length > 0 && (

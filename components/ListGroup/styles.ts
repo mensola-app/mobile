@@ -1,7 +1,7 @@
-import { Colors } from "@/constants/colors";
 import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     // Group Container
     groupContainer: {
         marginBottom: 16,
@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     sectionLabel: {
         fontSize: 12,
         fontWeight: "700",
-        color: Colors.textMuted,
+        color: colors.textMuted,
         textTransform: "uppercase",
         letterSpacing: 0.8,
         marginBottom: 4,
@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         paddingHorizontal: 16,
         paddingVertical: 13,
     },
@@ -39,6 +39,6 @@ export const styles = StyleSheet.create({
     },
     rowDivider: {
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: Colors.border,
+        borderBottomColor: colors.border,
     },
-});
+}));

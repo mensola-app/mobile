@@ -10,10 +10,10 @@ import { Entypo, Ionicons } from "@expo/vector-icons";
 import ActionButton from "@/components/Movies/ActionButton";
 import Badge from "@/components/Badge";
 import MovieListOwnersBottomSheet from "./MovieListOwnersBottomSheet";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IMovieListHeroProps } from "./types";
 import { shareMovieList } from "@/utils/share";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import DetailHero from "@/components/DetailHero";
 
 export default function MovieListHero({
@@ -26,6 +26,8 @@ export default function MovieListHero({
     onCommentPress,
     onSharePress,
 }: IMovieListHeroProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const [isOwnersSheetVisible, setIsOwnersSheetVisible] = useState(false);
 
     if (!listDetails) return null;
@@ -156,7 +158,7 @@ export default function MovieListHero({
                         <ActionButton
                             icon={isSaved ? "bookmark" : "bookmark-outline"}
                             isActive={isSaved}
-                            activeColor={`${Colors.warning}66`}
+                            activeColor={`${colors.warning}66`}
                             onPress={toggleSave}
                         />
 
@@ -164,7 +166,7 @@ export default function MovieListHero({
                         <ActionButton
                             icon="share-social-outline"
                             isActive={false}
-                            activeColor={`${Colors.primary}66`}
+                            activeColor={`${colors.primary}66`}
                             onPress={handleShare}
                         />
 
@@ -172,7 +174,7 @@ export default function MovieListHero({
                         <ActionButton
                             icon="heart"
                             isActive={!!listDetails.isLiked}
-                            activeColor={`${Colors.accentPink}66`}
+                            activeColor={`${colors.accentPink}66`}
                             onPress={toggleLike}
                         />
 
@@ -180,7 +182,7 @@ export default function MovieListHero({
                         <ActionButton
                             icon="star"
                             isActive={hasUserInteraction}
-                            activeColor={`${Colors.warning}66`}
+                            activeColor={`${colors.warning}66`}
                             onPress={onCommentPress}
                         />
                     </>

@@ -3,10 +3,11 @@ import { View } from "react-native";
 import { Ionicons, Entypo } from "@expo/vector-icons";
 
 import Badge from "@/components/Badge";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IMovieCardFooterProps } from "./types";
 
 export default memo(function MovieCardFooter({ interactions, variant = "profile" }: IMovieCardFooterProps) {
+    const styles = useStyles();
     const isProfile = variant === "profile";
 
     return (

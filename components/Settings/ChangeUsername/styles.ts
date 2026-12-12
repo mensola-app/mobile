@@ -1,10 +1,9 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors, isDark) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     scrollContent: {
         padding: 20,
@@ -16,10 +15,10 @@ export const styles = StyleSheet.create({
     previewCard: {
         flexDirection: "row",
         alignItems: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 14,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         padding: 16,
         gap: 14,
     },
@@ -30,11 +29,11 @@ export const styles = StyleSheet.create({
     previewName: {
         fontSize: 16,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     previewHandle: {
         fontSize: 14,
-        color: Colors.primary,
+        color: colors.primary,
         fontWeight: "500",
     },
 
@@ -47,7 +46,7 @@ export const styles = StyleSheet.create({
     },
     urlText: {
         fontSize: 13,
-        color: Colors.textMuted,
+        color: colors.textMuted,
     },
 
     // ── Input Field ──────────────────────────────────────────────────────────
@@ -60,7 +59,7 @@ export const styles = StyleSheet.create({
         left: 14,
         zIndex: 1,
         fontSize: 17,
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontWeight: "500",
     },
     statusIcon: {
@@ -86,18 +85,18 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 4,
     },
     helperAvailable: {
-        color: Colors.success,
+        color: colors.success,
     },
     helperTaken: {
-        color: Colors.danger,
+        color: colors.danger,
     },
 
     // ── Guidelines Card ───────────────────────────────────────────────────────
     guidelinesCard: {
-        backgroundColor: "#0B1320",
+        backgroundColor: isDark ? "#0B1320" : colors.surface,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "rgba(74, 158, 255, 0.15)",
+        borderColor: `${colors.primary}26`,
         padding: 16,
         gap: 10,
     },
@@ -109,7 +108,7 @@ export const styles = StyleSheet.create({
     guidelinesTitle: {
         fontSize: 14,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     bulletRow: {
         flexDirection: "row",
@@ -120,17 +119,17 @@ export const styles = StyleSheet.create({
         width: 4,
         height: 4,
         borderRadius: 2,
-        backgroundColor: Colors.textSecondary,
+        backgroundColor: colors.textSecondary,
         marginTop: 7,
     },
     bulletText: {
         flex: 1,
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         lineHeight: 19,
     },
     bulletHighlight: {
-        color: Colors.primary,
+        color: colors.primary,
         fontWeight: "600",
     },
 
@@ -143,9 +142,9 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 20,
         paddingBottom: 36,
         paddingTop: 16,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         borderTopWidth: 1,
-        borderTopColor: Colors.border,
+        borderTopColor: colors.border,
     },
     saveButton: {
         borderRadius: 14,
@@ -153,15 +152,15 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     saveButtonDisabled: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     saveButtonLabel: {
         fontSize: 16,
         fontWeight: "700",
     },
     saveButtonLabelDisabled: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
     },
-});
+}));

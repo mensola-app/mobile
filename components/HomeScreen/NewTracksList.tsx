@@ -2,10 +2,12 @@ import React from "react";
 import DynamicList from "@/components/DynamicList";
 import MusicCard from "@/components/MusicCard";
 import { INewTracksListProps } from "./types";
-import { listStyles } from "./styles";
+import { useListStyles } from "./styles";
 import { NewTrack } from "@/services/home.service";
 
 export default function NewTracksList({ tracks, onPress }: INewTracksListProps) {
+    const listStyles = useListStyles();
+
     return (
         <DynamicList
             data={tracks}

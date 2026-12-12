@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { captureException } from "@/utils/monitoring";
 
 interface ErrorFallbackProps {
@@ -13,8 +13,10 @@ interface ErrorFallbackProps {
 /**
  * Root error boundary UI (used as expo-router's `ErrorBoundary` export).
  * Rendered instead of the whole app, so it must not depend on any provider (Auth, Query, ...).
+ * `createThemedStyles` safely falls back to the default ThemeContext (`DarkColors`) outside `<ThemeProvider>`.
  */
 export default function ErrorFallback({ error, retry }: ErrorFallbackProps) {
+    const styles = useStyles();
     const { t } = useTranslation();
 
     useEffect(() => {
@@ -37,41 +39,41 @@ export default function ErrorFallback({ error, retry }: ErrorFallbackProps) {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
         alignItems: "center",
         justifyContent: "center",
         padding: 24,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     title: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 20,
         fontWeight: "700",
         marginBottom: 8,
         textAlign: "center",
     },
     message: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 14,
         textAlign: "center",
         marginBottom: 20,
     },
     debug: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 12,
         textAlign: "center",
         marginBottom: 20,
     },
     button: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingHorizontal: 24,
         paddingVertical: 12,
         borderRadius: 20,
     },
     buttonText: {
-        color: Colors.textPrimary,
+        color: colors.onPrimary,
         fontWeight: "600",
     },
-});
+}));

@@ -1,14 +1,13 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     backdrop: {
         flex: 1,
-        backgroundColor: "rgba(0, 0, 0, 0.6)",
+        backgroundColor: colors.overlayBackdrop,
         justifyContent: "flex-end",
     },
     sheetContainer: {
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
         paddingHorizontal: 20,
@@ -33,7 +32,7 @@ const styles = StyleSheet.create({
         width: 40,
         height: 4,
         borderRadius: 2,
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
     },
     header: {
         flexDirection: "row",
@@ -41,13 +40,13 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
         paddingVertical: 12,
         borderBottomWidth: 1,
-        borderBottomColor: Colors.border,
+        borderBottomColor: colors.border,
         marginBottom: 16,
     },
     title: {
         fontSize: 18,
         fontWeight: "600",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         flex: 1,
     },
     closeButton: {
@@ -64,6 +63,4 @@ const styles = StyleSheet.create({
     staticArea: {
         flexShrink: 1,
     },
-});
-
-export { styles };
+}));

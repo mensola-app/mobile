@@ -1,38 +1,38 @@
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { StyleSheet } from "react-native";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors, isDark) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     loadingContainer: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     errorContainer: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         padding: 24,
     },
     errorText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 16,
         textAlign: "center",
         marginBottom: 16,
     },
     retryButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingHorizontal: 20,
         paddingVertical: 10,
         borderRadius: 20,
     },
     retryText: {
-        color: "white",
+        color: colors.onPrimary,
         fontWeight: "600",
     },
     rowWrapper: {
@@ -68,12 +68,12 @@ export const styles = StyleSheet.create({
         width: "100%",
         aspectRatio: 1,
         borderRadius: 12,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     posterPlaceholder: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     infoContainer: {
         flex: 1,
@@ -85,7 +85,7 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     trackTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 20,
         fontWeight: "bold",
     },
@@ -101,17 +101,17 @@ export const styles = StyleSheet.create({
         marginRight: 6,
     },
     avatarPlaceholder: {
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         justifyContent: "center",
         alignItems: "center",
     },
     avatarLetter: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 11,
         fontWeight: "bold",
     },
     creatorName: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 13,
         fontWeight: "500",
     },
@@ -141,7 +141,7 @@ export const styles = StyleSheet.create({
         paddingVertical: 48,
     },
     emptyText: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         fontSize: 15,
         marginTop: 12,
     },
@@ -151,13 +151,13 @@ export const styles = StyleSheet.create({
         flexShrink: 1,
     },
     sheetError: {
-        color: Colors.danger,
+        color: colors.danger,
         fontSize: 14,
         marginBottom: 8,
         textAlign: "center",
     },
     bottomSheetEmptyText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 15,
         paddingVertical: 24,
         textAlign: "center",
@@ -169,7 +169,7 @@ export const styles = StyleSheet.create({
         paddingVertical: 14,
         paddingHorizontal: 4,
         borderBottomWidth: 1,
-        borderBottomColor: Colors.border,
+        borderBottomColor: colors.border,
     },
     listItemLeft: {
         flexDirection: "row",
@@ -178,11 +178,11 @@ export const styles = StyleSheet.create({
         flex: 1,
     },
     listItemIcon: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 20,
     },
     listItemTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 16,
         fontWeight: "500",
         flex: 1,
@@ -192,13 +192,13 @@ export const styles = StyleSheet.create({
         height: 24,
         borderRadius: 6,
         borderWidth: 2,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         alignItems: "center",
         justifyContent: "center",
     },
     checkboxChecked: {
-        backgroundColor: Colors.primary,
-        borderColor: Colors.primary,
+        backgroundColor: colors.primary,
+        borderColor: colors.primary,
     },
     commentsContainer: {
         gap: 10,
@@ -213,12 +213,12 @@ export const styles = StyleSheet.create({
         marginBottom: 8,
     },
     commentsTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 16,
         fontWeight: "700",
     },
     seeAll: {
-        color: Colors.primary,
+        color: colors.primary,
         fontSize: 13,
         fontWeight: "600",
     },
@@ -232,10 +232,10 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 24,
         marginHorizontal: 16,
         marginTop: 14,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 16,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     emptyIcon: {
         marginBottom: 10,
@@ -243,7 +243,7 @@ export const styles = StyleSheet.create({
     },
     emptyCommentsText: {
         fontSize: 14,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
         lineHeight: 20,
         marginBottom: 16,
@@ -252,16 +252,16 @@ export const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         gap: 6,
-        backgroundColor: "rgba(255, 204, 0, 0.12)",
+        backgroundColor: isDark ? "rgba(255, 204, 0, 0.12)" : "rgba(217, 119, 6, 0.12)",
         paddingVertical: 10,
         paddingHorizontal: 18,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: "rgba(255, 204, 0, 0.3)",
+        borderColor: isDark ? "rgba(255, 204, 0, 0.3)" : "rgba(217, 119, 6, 0.3)",
     },
     rateButtonText: {
         fontSize: 14,
         fontWeight: "600",
-        color: "#FFCC00",
+        color: isDark ? "#FFCC00" : colors.warning,
     },
-});
+}));

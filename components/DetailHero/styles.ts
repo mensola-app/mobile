@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     heroBanner: {
         minHeight: 320,
         height: 320,
@@ -30,13 +30,13 @@ export const styles = StyleSheet.create({
         width: "100%",
         borderRadius: 16,
         marginBottom: 8,
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
         overflow: "hidden",
     },
     posterPlaceholder: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
     },
     infoContainer: {
         flex: 1,
@@ -51,13 +51,13 @@ export const styles = StyleSheet.create({
         width: "100%",
     },
     title: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 20,
         fontWeight: "bold",
         flexShrink: 1,
     },
     titleRight: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 14,
         fontWeight: "normal",
         flexShrink: 0,
@@ -88,7 +88,7 @@ export const styles = StyleSheet.create({
         paddingBottom: 4,
     },
     description: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 14,
         lineHeight: 20,
     },
@@ -97,8 +97,8 @@ export const styles = StyleSheet.create({
         alignSelf: "flex-start",
     },
     readMoreText: {
-        color: Colors.primary,
+        color: colors.primary,
         fontSize: 13,
         fontWeight: "600",
     },
-});
+}));

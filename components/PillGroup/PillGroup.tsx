@@ -1,9 +1,10 @@
 import { View } from "react-native";
 import PillItem from "./PillItem";
 import { PillGroupProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 export default function PillGroup<T extends string | number>(props: PillGroupProps<T>) {
+    const styles = useStyles();
     const { options, containerStyle, multiSelect } = props;
     const handlePress = (optionValue: T) => {
         if (multiSelect) {

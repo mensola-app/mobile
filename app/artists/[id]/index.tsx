@@ -3,9 +3,11 @@ import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { ArtistDetailView } from "@/components/ArtistDetail";
 import { useArtistDetails } from "@/hooks/artist/useArtistDetails";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles, useThemeColors } from "@/context/ThemeContext";
 
 export default function ArtistDetailScreen() {
+    const colors = useThemeColors();
+    const styles = useStyles();
     const { t } = useTranslation();
     const { id } = useLocalSearchParams<{ id: string }>();
 
@@ -17,10 +19,10 @@ export default function ArtistDetailScreen() {
                 options={{
                     headerTransparent: true,
                     title: details?.name || t("common.artist", "Sanatçı"),
-                    headerTintColor: Colors.textPrimary,
+                    headerTintColor: colors.textPrimary,
                 }}
             />
-            <View style={{ flex: 1, backgroundColor: Colors.background }}>
+            <View style={styles.container}>
                 <ArtistDetailView
                     artistDetails={details}
                     isLoading={isLoading}
@@ -34,3 +36,10 @@ export default function ArtistDetailScreen() {
         </>
     );
 }
+
+const useStyles = createThemedStyles((colors) => ({
+    container: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+}));

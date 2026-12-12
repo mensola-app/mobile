@@ -1,7 +1,7 @@
 import React from "react";
 import { Dimensions, View } from "react-native";
 import SkeletonBox from "@/components/ui/SkeletonBox";
-import { skeletonStyles } from "./styles";
+import { useSkeletonStyles } from "./styles";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
@@ -10,6 +10,8 @@ const CARD_WIDTH = 120;
 const TRACK_SIZE = 140;
 
 export default function HomeSkeleton() {
+    const skeletonStyles = useSkeletonStyles();
+
     return (
         <View style={skeletonStyles.wrapper}>
             {/* Hero carousel placeholder */}

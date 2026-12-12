@@ -1,7 +1,7 @@
-import { Colors } from "@/constants/colors";
 import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     posterWrapper: {
         width: 120,
     },
@@ -10,12 +10,12 @@ export const styles = StyleSheet.create({
         aspectRatio: 2 / 3,
         borderRadius: 16,
         marginBottom: 8,
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
     },
     posterPlaceholder: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.surfaceLight,
+        backgroundColor: colors.surfaceLight,
     },
     heroBanner: {
         minHeight: 320,
@@ -52,13 +52,13 @@ export const styles = StyleSheet.create({
         width: "100%",
     },
     movieTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 20,
         fontWeight: "bold",
         flexShrink: 1,
     },
     releaseDate: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 14,
         fontWeight: "normal",
         flexShrink: 0,
@@ -70,17 +70,17 @@ export const styles = StyleSheet.create({
         width: "100%",
     },
     duration: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 13,
         flexShrink: 0,
     },
     dot: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 14,
         flexShrink: 0,
     },
     genres: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 13,
         flex: 1,
     },
@@ -105,13 +105,13 @@ export const styles = StyleSheet.create({
         maxWidth: 48,
         aspectRatio: 1,
         borderRadius: 999,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
-    actionBtnIcon: { color: Colors.textPrimary, fontSize: 18 },
+    actionBtnIcon: { color: colors.textPrimary, fontSize: 18 },
     overviewWrapper: { paddingHorizontal: 16 },
-    overview: { color: Colors.textSecondary },
+    overview: { color: colors.textSecondary },
     expandBtn: {},
-    expandBtnText: { color: Colors.textPrimary },
+    expandBtnText: { color: colors.textPrimary },
     listItem: {
         flexDirection: "row",
         alignItems: "center",
@@ -119,7 +119,7 @@ export const styles = StyleSheet.create({
         paddingVertical: 14,
         paddingHorizontal: 4,
         borderBottomWidth: 1,
-        borderBottomColor: Colors.surface,
+        borderBottomColor: colors.border,
     },
     listItemLeft: {
         flexDirection: "row",
@@ -128,11 +128,11 @@ export const styles = StyleSheet.create({
         flex: 1,
     },
     listItemIcon: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 20,
     },
     listItemTitle: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 16,
         fontWeight: "500",
         flex: 1,
@@ -142,22 +142,22 @@ export const styles = StyleSheet.create({
         height: 24,
         borderRadius: 6,
         borderWidth: 2,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         alignItems: "center",
         justifyContent: "center",
     },
     checkboxChecked: {
-        backgroundColor: Colors.primary,
-        borderColor: Colors.primary,
+        backgroundColor: colors.primary,
+        borderColor: colors.primary,
     },
     listContainer: {
         paddingVertical: 8,
         flexShrink: 1,
     },
     sheetError: {
-        color: Colors.danger,
+        color: colors.danger,
         fontSize: 14,
         marginBottom: 8,
         textAlign: "center",
     },
-});
+}));

@@ -1,11 +1,13 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { AddToPlaylistSheetItemProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 
 export default function AddToPlaylistSheetItem({ item, onToggle, isLoading = false }: AddToPlaylistSheetItemProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     return (
         <TouchableOpacity
             style={styles.listItem}
@@ -20,10 +22,10 @@ export default function AddToPlaylistSheetItem({ item, onToggle, isLoading = fal
             </View>
 
             {isLoading ? (
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={colors.primary} />
             ) : (
                 <View style={[styles.checkbox, item.isChecked && styles.checkboxChecked]}>
-                    {item.isChecked && <Ionicons name="checkmark" size={16} color="#FFFFFF" />}
+                    {item.isChecked && <Ionicons name="checkmark" size={16} color={colors.onPrimary} />}
                 </View>
             )}
         </TouchableOpacity>

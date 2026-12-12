@@ -1,6 +1,6 @@
 import { View, Text } from "react-native";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IUserCardProps, FollowState } from "./types";
 
 import Button from "../Button";
@@ -9,6 +9,7 @@ import { ListGroupItem } from "../ListGroup";
 import { useTranslation } from "react-i18next";
 
 export default function UserCard({ user, currentUserId, onFollowPress, onCardPress, isFirst, isLast }: IUserCardProps) {
+    const styles = useStyles();
     const isSelf = user.id === currentUserId;
     const { t } = useTranslation();
 
@@ -32,21 +33,25 @@ export default function UserCard({ user, currentUserId, onFollowPress, onCardPre
                 return {
                     text: t("userCard.following"),
                     style: styles.btnFollowing,
+                    labelStyle: styles.btnFollowingText,
                 };
             case "REQUESTED":
                 return {
                     text: t("userCard.requested"),
                     style: styles.btnFollowing,
+                    labelStyle: styles.btnFollowingText,
                 };
             case "FOLLOW_BACK":
                 return {
                     text: t("userCard.followBack"),
                     style: styles.btnFollow,
+                    labelStyle: styles.btnText,
                 };
             case "FOLLOW":
                 return {
                     text: t("userCard.follow"),
                     style: styles.btnFollow,
+                    labelStyle: styles.btnText,
                 };
             default:
                 return null;
@@ -69,7 +74,7 @@ export default function UserCard({ user, currentUserId, onFollowPress, onCardPre
                     label={buttonConfig.text}
                     onPress={() => onFollowPress?.(user.id, user.isFollowing ?? false, user.isPending ?? false)}
                     style={buttonConfig.style}
-                    labelStyle={styles.btnText}
+                    labelStyle={buttonConfig.labelStyle}
                     activeOpacity={0.7}
                 />
             )}

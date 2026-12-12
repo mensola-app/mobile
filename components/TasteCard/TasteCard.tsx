@@ -7,7 +7,8 @@ import { useTranslation } from "react-i18next";
 import Avatar from "@/components/Avatar";
 import MovieCard from "@/components/MovieCard";
 import MusicCard from "@/components/MusicCard";
-import { Colors } from "@/constants/colors";
+import { DarkColors } from "@/constants/colors";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { styles } from "./styles";
 import { ITasteCardProps } from "./types";
 import { IUser } from "@/types/user.types";
@@ -17,10 +18,11 @@ export const TasteCard = forwardRef<View, Omit<ITasteCardProps, "cardRef">>(
         const { t } = useTranslation();
 
         return (
-            <View
-                ref={ref}
-                collapsable={false}
-                style={[styles.cardContainer, squareCorners && styles.squareCardContainer]}>
+            <ThemeProvider forcedTheme="dark">
+                <View
+                    ref={ref}
+                    collapsable={false}
+                    style={[styles.cardContainer, squareCorners && styles.squareCardContainer]}>
                 <LinearGradient
                     colors={["#141D2F", "#0E1524", "#090D16"]}
                     start={{ x: 0, y: 0 }}
@@ -67,7 +69,7 @@ export const TasteCard = forwardRef<View, Omit<ITasteCardProps, "cardRef">>(
                     <View style={styles.sectionContainer}>
                         <View style={styles.sectionHeaderRow}>
                             <View style={[styles.sectionIconBadge, { backgroundColor: "rgba(99, 102, 241, 0.15)" }]}>
-                                <Ionicons name="film" size={13} color={Colors.primary} />
+                                <Ionicons name="film" size={13} color={DarkColors.primary} />
                             </View>
                             <Text style={styles.sectionTitle}>
                                 {t("profile.tasteCard.movies", { defaultValue: "Favori Filmler" })}
@@ -90,7 +92,7 @@ export const TasteCard = forwardRef<View, Omit<ITasteCardProps, "cardRef">>(
                     <View style={styles.sectionContainer}>
                         <View style={styles.sectionHeaderRow}>
                             <View style={[styles.sectionIconBadge, { backgroundColor: "rgba(236, 72, 153, 0.15)" }]}>
-                                <Ionicons name="musical-notes" size={13} color={Colors.secondary} />
+                                <Ionicons name="musical-notes" size={13} color={DarkColors.secondary} />
                             </View>
                             <Text style={styles.sectionTitle}>
                                 {t("profile.tasteCard.tracks", { defaultValue: "Favori Şarkılar" })}
@@ -109,7 +111,8 @@ export const TasteCard = forwardRef<View, Omit<ITasteCardProps, "cardRef">>(
                         </View>
                     </View>
                 </LinearGradient>
-            </View>
+                </View>
+            </ThemeProvider>
         );
     }
 );

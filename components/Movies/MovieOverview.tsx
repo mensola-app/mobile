@@ -1,9 +1,10 @@
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { MovieOverviewProps } from "./types";
 import { useTranslation } from "react-i18next";
 import ExpandableText from "@/components/ExpandableText";
 
 export default function MovieOverview({ movie }: MovieOverviewProps) {
+    const styles = useStyles();
     const { t } = useTranslation();
     const overviewText = movie?.overview ?? t("movies.detail.emptyOverview");
 

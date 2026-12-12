@@ -1,10 +1,9 @@
-import { Colors } from "@/constants/colors";
-import { StyleSheet } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     scrollContent: {
         padding: 20,
@@ -15,7 +14,7 @@ export const styles = StyleSheet.create({
     // ── Inputs ───────────────────────────────────────────────────────────────
     inputLabel: {
         fontSize: 14,
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontWeight: "600",
         marginBottom: 6,
     },
@@ -50,16 +49,16 @@ export const styles = StyleSheet.create({
     },
     forgotPasswordText: {
         fontSize: 13,
-        color: Colors.primary,
+        color: colors.primary,
         fontWeight: "600",
     },
 
     // ── Requirements Checklist ───────────────────────────────────────────────
     requirementsContainer: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         padding: 16,
         gap: 10,
         marginTop: 8,
@@ -71,17 +70,17 @@ export const styles = StyleSheet.create({
     },
     requirementText: {
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
     },
     requirementTextSuccess: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
         textDecorationLine: "line-through",
     },
 
     // ── Helper/Error message ─────────────────────────────────────────────────
     helperText: {
         fontSize: 12,
-        color: Colors.danger,
+        color: colors.danger,
         marginTop: 4,
         paddingHorizontal: 4,
     },
@@ -95,9 +94,9 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 20,
         paddingBottom: 36,
         paddingTop: 16,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         borderTopWidth: 1,
-        borderTopColor: Colors.border,
+        borderTopColor: colors.border,
     },
     saveButton: {
         borderRadius: 14,
@@ -105,15 +104,15 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     saveButtonDisabled: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     saveButtonLabel: {
         fontSize: 16,
         fontWeight: "700",
     },
     saveButtonLabelDisabled: {
-        color: Colors.textMuted,
+        color: colors.textMuted,
     },
-});
+}));

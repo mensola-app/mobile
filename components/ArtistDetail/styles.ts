@@ -1,10 +1,10 @@
 import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
     },
     heroBanner: {
         height: 310,
@@ -35,14 +35,14 @@ export const styles = StyleSheet.create({
         width: 110,
         height: 110,
         borderRadius: 55,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     posterPlaceholder: {
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     infoContainer: {
         flex: 1,
@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
     artistName: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 20,
         fontWeight: "bold",
     },
@@ -65,16 +65,16 @@ export const styles = StyleSheet.create({
     },
     followersText: {
         fontSize: 13,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontWeight: "500",
     },
     dot: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 14,
     },
     genresText: {
         fontSize: 13,
-        color: Colors.textMuted,
+        color: colors.textMuted,
         textTransform: "capitalize",
         flexShrink: 1,
     },
@@ -93,22 +93,22 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 16,
     },
     followButtonActive: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
     },
     followButtonInactive: {
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
     },
     followButtonText: {
         fontSize: 14,
         fontWeight: "600",
     },
     followButtonTextActive: {
-        color: "#FFFFFF",
+        color: colors.onPrimary,
     },
     followButtonTextInactive: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
     },
     sectionContainer: {
         paddingTop: 16,
@@ -117,7 +117,7 @@ export const styles = StyleSheet.create({
     sectionTitle: {
         fontSize: 18,
         fontWeight: "bold",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         marginBottom: 12,
         paddingHorizontal: 16,
     },
@@ -130,7 +130,7 @@ export const styles = StyleSheet.create({
     trackIndexText: {
         fontSize: 15,
         fontWeight: "500",
-        color: Colors.textMuted,
+        color: colors.textMuted,
         width: 20,
         textAlign: "center",
         marginRight: 12,
@@ -139,7 +139,7 @@ export const styles = StyleSheet.create({
         width: 44,
         height: 44,
         borderRadius: 6,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
     },
     trackInfo: {
         flex: 1,
@@ -149,34 +149,34 @@ export const styles = StyleSheet.create({
     trackTitle: {
         fontSize: 15,
         fontWeight: "500",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         marginBottom: 2,
     },
     trackDuration: {
         fontSize: 13,
-        color: Colors.textMuted,
+        color: colors.textMuted,
     },
     errorContainer: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         padding: 24,
     },
     errorText: {
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         fontSize: 16,
         textAlign: "center",
         marginBottom: 16,
     },
     retryButton: {
-        backgroundColor: Colors.primary,
+        backgroundColor: colors.primary,
         paddingHorizontal: 20,
         paddingVertical: 10,
         borderRadius: 20,
     },
     retryText: {
-        color: "white",
+        color: colors.onPrimary,
         fontWeight: "600",
     },
-});
+}));

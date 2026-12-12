@@ -3,10 +3,10 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import InteractionView from "../Interaction";
-import { Colors } from "@/constants/colors";
+import { useTheme } from "@/context/ThemeContext";
 
 import { LatestCommentsProps } from "./types";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 export default function LatestComments({
     targetId,
@@ -15,6 +15,8 @@ export default function LatestComments({
     commentsCount,
     onRateReviewPress,
 }: LatestCommentsProps) {
+    const styles = useStyles();
+    const { colors, isDark } = useTheme();
     const { t } = useTranslation();
     const router = useRouter();
     const { trackId } = useLocalSearchParams<{ trackId?: string }>();
@@ -34,7 +36,7 @@ export default function LatestComments({
     if (commentInteractions.length === 0) {
         return (
             <View style={styles.emptyCommentsContainer} testID="tracks-empty-reviews">
-                <Ionicons name="chatbubble-ellipses-outline" size={32} color={Colors.textMuted} style={styles.emptyIcon} />
+                <Ionicons name="chatbubble-ellipses-outline" size={32} color={colors.textMuted} style={styles.emptyIcon} />
                 <Text style={styles.emptyCommentsText}>
                     {t("tracks.detail.emptyReviewsText")}
                 </Text>
@@ -44,7 +46,7 @@ export default function LatestComments({
                         onPress={onRateReviewPress}
                         activeOpacity={0.8}
                         testID="tracks-rate-review-button">
-                        <Ionicons name="star" size={16} color="#FFCC00" />
+                        <Ionicons name="star" size={16} color={isDark ? "#FFCC00" : colors.warning} />
                         <Text style={styles.rateButtonText}>{t("tracks.detail.rateAndReview")}</Text>
                     </TouchableOpacity>
                 )}

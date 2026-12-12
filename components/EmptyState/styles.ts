@@ -1,7 +1,6 @@
-import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 
-export const styles = StyleSheet.create({
+export const useStyles = createThemedStyles((colors) => ({
     container: {
         alignItems: "center",
         justifyContent: "center",
@@ -23,16 +22,16 @@ export const styles = StyleSheet.create({
         width: 60,
         height: 60,
         borderRadius: 30,
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         justifyContent: "center",
         alignItems: "center",
     },
     title: {
         fontSize: 16,
         fontWeight: "700",
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         textAlign: "center",
         marginBottom: 6,
         letterSpacing: -0.2,
@@ -40,7 +39,7 @@ export const styles = StyleSheet.create({
     subtitle: {
         fontSize: 14,
         lineHeight: 20,
-        color: Colors.textSecondary,
+        color: colors.textSecondary,
         textAlign: "center",
         maxWidth: 300,
     },
@@ -48,9 +47,9 @@ export const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: Colors.surface,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: Colors.border,
+        borderColor: colors.border,
         paddingVertical: 10,
         paddingHorizontal: 18,
         borderRadius: 20,
@@ -58,8 +57,8 @@ export const styles = StyleSheet.create({
         gap: 6,
     },
     actionText: {
-        color: Colors.textPrimary,
+        color: colors.textPrimary,
         fontSize: 14,
         fontWeight: "600",
     },
-});
+}));

@@ -12,11 +12,15 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 
 import Badge from "@/components/Badge";
+import { useThemeColors } from "@/context/ThemeContext";
 import { HeroMovie } from "@/services/home.service";
 import { IHeroCarouselProps } from "./types";
-import { heroStyles } from "./styles";
+import { useHeroStyles } from "./styles";
 
 function HeroCard({ item, onPress }: { item: HeroMovie; onPress: () => void }) {
+    const heroStyles = useHeroStyles();
+    const colors = useThemeColors();
+
     return (
         <TouchableOpacity
             activeOpacity={0.88}
@@ -30,7 +34,7 @@ function HeroCard({ item, onPress }: { item: HeroMovie; onPress: () => void }) {
                 transition={150}
             />
             <LinearGradient
-                colors={["transparent", "rgba(8,12,18,0.55)", "rgba(8,12,18,0.97)"]}
+                colors={["transparent", colors.heroGradientMid, colors.heroGradientEnd]}
                 locations={[0.35, 0.65, 1]}
                 style={heroStyles.heroGradient}
             />
@@ -54,6 +58,7 @@ function HeroCard({ item, onPress }: { item: HeroMovie; onPress: () => void }) {
 }
 
 export default function HeroCarousel({ movies, onMoviePress }: IHeroCarouselProps) {
+    const heroStyles = useHeroStyles();
     const [activeIndex, setActiveIndex] = useState(0);
     const viewabilityConfig = useRef({ viewAreaCoveragePercentThreshold: 50 }).current;
 

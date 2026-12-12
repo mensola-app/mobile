@@ -1,6 +1,6 @@
 import { ActivityIndicator, Text, TouchableOpacity, View, Alert } from "react-native";
 import DynamicList from "../DynamicList";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import MusicCard from "../MusicCard";
 import { SpotifyTrackItem } from "@/types/spotify.types";
 import MovieCard from "../MovieCard";
@@ -8,7 +8,7 @@ import { TmdbMovieItem } from "@/types/tmdb.types";
 import { SearchResultListProps } from "./types";
 import SearchUserRow from "./SearchUserRow";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { MovieService } from "@/services/movie.service";
 import { TrackService } from "@/services/track.service";
 import { TmdbId, SpotifyId } from "@/types/common.types";
@@ -29,6 +29,8 @@ export default function SearchResultList({
     error,
     addSearch,
 }: SearchResultListProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const router = useRouter();
     const params = useLocalSearchParams();
     const { t } = useTranslation();
@@ -128,7 +130,7 @@ export default function SearchResultList({
         if (!isFetchingNextPage) return null;
         return (
             <View style={styles.loadingContainer}>
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={colors.primary} />
             </View>
         );
     };

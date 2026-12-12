@@ -4,13 +4,15 @@ import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import BottomSheet from "@/components/BottomSheet";
 import { useUserPlaylists } from "@/hooks/playlist/useUserPlaylists";
 import AddToPlaylistSheetItem from "./AddToPlaylistSheetItem";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 
 import { AddToPlaylistBottomSheetProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 
 export default function AddToPlaylistBottomSheet({ isVisible, onClose, trackId }: AddToPlaylistBottomSheetProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const {
         playlists,
@@ -47,7 +49,7 @@ export default function AddToPlaylistBottomSheet({ isVisible, onClose, trackId }
                 {error ? <Text style={styles.sheetError}>{error}</Text> : null}
 
                 {isLoading ? (
-                    <ActivityIndicator size="large" color={Colors.primary} style={{ paddingVertical: 24 }} />
+                    <ActivityIndicator size="large" color={colors.primary} style={{ paddingVertical: 24 }} />
                 ) : playlists.length === 0 ? (
                     <Text style={styles.bottomSheetEmptyText}>{t("tracks.detail.emptyPlaylist")}</Text>
                 ) : (
@@ -67,7 +69,7 @@ export default function AddToPlaylistBottomSheet({ isVisible, onClose, trackId }
                             isLoadingMore ? (
                                 <ActivityIndicator
                                     size="small"
-                                    color={Colors.primary}
+                                    color={colors.primary}
                                     style={{ paddingVertical: 12 }}
                                 />
                             ) : null

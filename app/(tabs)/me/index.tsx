@@ -1,12 +1,12 @@
-import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import ProfileView from "../../../components/Profile";
-import { Colors } from "@/constants/colors";
+import { createThemedStyles } from "@/context/ThemeContext";
 import { Stack, useRouter } from "expo-router";
 import { ProfileProvider } from "../../../context/ProfileContext";
 
 export default function Profile() {
+    const styles = useStyles();
     const router = useRouter();
     return (
         <ProfileProvider userId="me">
@@ -33,10 +33,10 @@ export default function Profile() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         flex: 1,
-        backgroundColor: Colors.background,
+        backgroundColor: colors.background,
         paddingTop: 20,
     },
-});
+}));

@@ -4,9 +4,9 @@ import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import BottomSheet from "@/components/BottomSheet";
 import { useMovieLists } from "@/hooks/movie/useMovieLists";
 import AddToListSheetItem from "./AddToListSheetItem";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IAddToListBottomSheetProps } from "./types";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useTranslation } from "react-i18next";
 
 export default function AddToListBottomSheet({
@@ -16,6 +16,8 @@ export default function AddToListBottomSheet({
     isWatchlisted,
     onStatusChange,
 }: IAddToListBottomSheetProps) {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const { t } = useTranslation();
     const {
         lists,
@@ -52,7 +54,7 @@ export default function AddToListBottomSheet({
                 {error ? <Text style={styles.sheetError}>{error}</Text> : null}
 
                 {isLoading ? (
-                    <ActivityIndicator size="large" color={Colors.primary} style={{ paddingVertical: 24 }} />
+                    <ActivityIndicator size="large" color={colors.primary} style={{ paddingVertical: 24 }} />
                 ) : (
                     <FlatList
                         data={lists}
@@ -71,7 +73,7 @@ export default function AddToListBottomSheet({
                             isLoadingMore ? (
                                 <ActivityIndicator
                                     size="small"
-                                    color={Colors.primary}
+                                    color={colors.primary}
                                     style={{ paddingVertical: 12 }}
                                 />
                             ) : null

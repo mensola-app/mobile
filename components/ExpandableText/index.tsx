@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import {
     NativeSyntheticEvent,
     StyleProp,
-    StyleSheet,
     Text,
     TextLayoutEventData,
     TextStyle,
@@ -10,6 +9,7 @@ import {
     View,
     ViewStyle,
 } from "react-native";
+import { createThemedStyles } from "@/context/ThemeContext";
 
 export interface ExpandableTextProps {
     text: string;
@@ -42,6 +42,7 @@ export default function ExpandableText({
     pressWholeText = false,
     testID,
 }: ExpandableTextProps) {
+    const styles = useStyles();
     const [isExpanded, setIsExpanded] = useState(false);
     const [isTruncated, setIsTruncated] = useState(false);
     const [hasMeasured, setHasMeasured] = useState(false);
@@ -109,7 +110,7 @@ export default function ExpandableText({
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles(() => ({
     measureWrapper: {
         position: "relative",
     },
@@ -120,4 +121,4 @@ const styles = StyleSheet.create({
         right: 0,
         opacity: 0,
     },
-});
+}));

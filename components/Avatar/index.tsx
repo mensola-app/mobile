@@ -1,5 +1,5 @@
 import { View, Text } from "react-native";
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IAvatarProps } from "./types";
 import { Image } from "expo-image";
 
@@ -13,6 +13,7 @@ const getAvatarColor = (id: string) => {
 };
 
 export default function Avatar({ url, name, user, size }: IAvatarProps) {
+    const styles = useStyles();
     const avatarUrl = url || user?.avatar;
     if (avatarUrl) {
         return (

@@ -4,15 +4,17 @@ import { Ionicons } from "@expo/vector-icons";
 
 import Button from "@/components/Button";
 import TextField from "@/components/TextField";
-import { Colors } from "@/constants/colors";
+import { useThemeColors } from "@/context/ThemeContext";
 import { useChangeEmail } from "@/hooks/user/useChangeEmail";
 import { useTranslation } from "react-i18next";
 
-import { styles } from "./styles";
+import { useStyles } from "./styles";
 import { IChangeEmailProps } from "./types";
 
 export default function ChangeEmail({ currentEmail, onSuccess }: IChangeEmailProps) {
     const { t } = useTranslation();
+    const colors = useThemeColors();
+    const styles = useStyles();
     const {
         email,
         setEmail,
@@ -39,7 +41,7 @@ export default function ChangeEmail({ currentEmail, onSuccess }: IChangeEmailPro
 
                 {/* ── Current Email Badge ── */}
                 <View style={styles.currentBadge}>
-                    <Ionicons name="lock-closed" size={16} color={Colors.textSecondary} />
+                    <Ionicons name="lock-closed" size={16} color={colors.textSecondary} />
                     <Text style={styles.currentBadgeText}>{t("settings.changeEmail.current", { email: currentEmail })}</Text>
                 </View>
 
@@ -52,7 +54,7 @@ export default function ChangeEmail({ currentEmail, onSuccess }: IChangeEmailPro
                                 <Ionicons
                                     name="mail-outline"
                                     size={18}
-                                    color={Colors.textMuted}
+                                    color={colors.textMuted}
                                     style={styles.inputIconLeft}
                                 />
                                 <TextField
@@ -74,7 +76,7 @@ export default function ChangeEmail({ currentEmail, onSuccess }: IChangeEmailPro
                                 <Ionicons
                                     name="key-outline"
                                     size={18}
-                                    color={Colors.textMuted}
+                                    color={colors.textMuted}
                                     style={styles.inputIconLeft}
                                 />
                                 <TextField
@@ -94,7 +96,7 @@ export default function ChangeEmail({ currentEmail, onSuccess }: IChangeEmailPro
                                     <Ionicons
                                         name={secureTextEntry ? "eye-off-outline" : "eye-outline"}
                                         size={20}
-                                        color={Colors.textSecondary}
+                                        color={colors.textSecondary}
                                     />
                                 </TouchableOpacity>
                             </View>
@@ -106,7 +108,7 @@ export default function ChangeEmail({ currentEmail, onSuccess }: IChangeEmailPro
                                 <Ionicons
                                     name="information-circle-outline"
                                     size={16}
-                                    color={Colors.primary}
+                                    color={colors.primary}
                                 />
                                 <Text style={styles.noticeTitle}>{t("settings.changeEmail.securityWarning")}</Text>
                             </View>
