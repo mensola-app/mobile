@@ -1,17 +1,11 @@
-import React, { useState } from "react";
-import {
-    View,
-    Text,
-    ImageBackground,
-    TouchableOpacity,
-    useWindowDimensions,
-    NativeSyntheticEvent,
-    TextLayoutEventData,
-} from "react-native";
+import React from "react";
+import { View, Text, ImageBackground, useWindowDimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import { useTranslation } from "react-i18next";
 import { styles } from "./styles";
 import { IDetailHeroProps } from "./types";
 import DetailHeroCover from "./DetailHeroCover";
+import ExpandableText from "@/components/ExpandableText";
 import { Colors } from "@/constants/colors";
 
 export default function DetailHero({
@@ -28,28 +22,17 @@ export default function DetailHero({
     style,
     testID,
 }: IDetailHeroProps) {
+    const { t } = useTranslation();
     const { width: windowWidth } = useWindowDimensions();
     const isSmallScreen = windowWidth < 380;
     const posterWidth = isSmallScreen ? 106 : 120;
     const contentGap = isSmallScreen ? 12 : 16;
 
-    const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
-    const [isDescriptionTruncated, setIsDescriptionTruncated] = useState(false);
-
-    const handleTextLayout = (e: NativeSyntheticEvent<TextLayoutEventData>) => {
-        if (e.nativeEvent.lines.length > descriptionNumberOfLines && !isDescriptionTruncated) {
-            setIsDescriptionTruncated(true);
-        }
-    };
-
     return (
         <View style={style} testID={testID}>
             <View style={styles.heroBanner}>
                 {bannerImageUri ? (
-                    <ImageBackground
-                        style={styles.bannerBackgroundImg}
-                        source={{ uri: bannerImageUri }}
-                    >
+                    <ImageBackground style={styles.bannerBackgroundImg} source={{ uri: bannerImageUri }}>
                         <LinearGradient
                             colors={["transparent", "rgba(8, 12, 18, 0.8)", Colors.background]}
                             style={styles.bannerGradient}
@@ -65,9 +48,7 @@ export default function DetailHero({
                 )}
 
                 <View style={[styles.bannerContent, { gap: contentGap }]}>
-                    <View style={[styles.posterWrapper, { width: posterWidth }]}>
-                        {cover}
-                    </View>
+                    <View style={[styles.posterWrapper, { width: posterWidth }]}>{cover}</View>
 
                     <View style={styles.infoContainer}>
                         <View style={styles.titleWrapper}>
@@ -87,47 +68,27 @@ export default function DetailHero({
                             ) : null}
                         </View>
 
-                        {subtitle ? (
-                            <View style={styles.subtitleWrapper}>
-                                {subtitle}
-                            </View>
-                        ) : null}
+                        {subtitle ? <View style={styles.subtitleWrapper}>{subtitle}</View> : null}
 
-                        {stats ? (
-                            <View style={styles.stats}>
-                                {stats}
-                            </View>
-                        ) : null}
+                        {stats ? <View style={styles.stats}>{stats}</View> : null}
 
-                        {actions ? (
-                            <View style={styles.actionBar}>
-                                {actions}
-                            </View>
-                        ) : null}
+                        {actions ? <View style={styles.actionBar}>{actions}</View> : null}
                     </View>
                 </View>
             </View>
 
             {description ? (
-                <View style={styles.descriptionSection}>
-                    <Text
-                        style={styles.description}
-                        numberOfLines={isDescriptionExpanded ? undefined : descriptionNumberOfLines}
-                        onTextLayout={handleTextLayout}
-                    >
-                        {description}
-                    </Text>
-                    {isDescriptionTruncated && (
-                        <TouchableOpacity
-                            style={styles.readMoreButton}
-                            onPress={() => setIsDescriptionExpanded(!isDescriptionExpanded)}
-                        >
-                            <Text style={styles.readMoreText}>
-                                {isDescriptionExpanded ? "Daha Az" : "Daha Fazla"}
-                            </Text>
-                        </TouchableOpacity>
-                    )}
-                </View>
+                <ExpandableText
+                    text={description}
+                    maxLines={descriptionNumberOfLines}
+                    style={styles.description}
+                    moreText={t("lists.detail.seeMore", { defaultValue: "Daha Fazla" })}
+                    lessText={t("lists.detail.seeLess", { defaultValue: "Daha Az" })}
+                    toggleStyle={styles.readMoreText}
+                    toggleButtonStyle={styles.readMoreButton}
+                    containerStyle={styles.descriptionSection}
+                    testID="detail-hero-description"
+                />
             ) : null}
 
             {children}

@@ -4,27 +4,51 @@ import MovieOverview from "./MovieOverview";
 
 describe("MovieOverview Component", () => {
     it("should render movie description correctly", () => {
-        const { getByText } = render(
-            <MovieOverview movie={{ overview: "Bu bir bilim kurgu filmidir." } as any} />
-        );
+        const { getByTestId } = render(<MovieOverview movie={{ overview: "Bu bir bilim kurgu filmidir." } as any} />);
 
-        expect(getByText("Bu bir bilim kurgu filmidir.")).toBeTruthy();
+        expect(getByTestId("movie-overview-text").props.children).toBe("Bu bir bilim kurgu filmidir.");
     });
 
     it("should render fallback text when description is missing", () => {
-        const { getByText } = render(<MovieOverview movie={{} as any} />);
+        const { getByTestId } = render(<MovieOverview movie={{} as any} />);
 
-        expect(getByText("movies.detail.emptyOverview")).toBeTruthy();
+        expect(getByTestId("movie-overview-text").props.children).toBe("movies.detail.emptyOverview");
     });
 
-    it("should toggle expanded state on press", () => {
-        const { getByText } = render(
-            <MovieOverview movie={{ overview: "Test açıklaması." } as any} />
+    it("should show seeMore immediately when text exceeds 3 lines and toggle on press", () => {
+        const longOverview = "Çok uzun bir film açıklaması. ".repeat(10);
+        const { getByTestId, getByText, queryByText } = render(
+            <MovieOverview movie={{ overview: longOverview } as any} />,
         );
 
-        const overviewText = getByText("Test açıklaması.");
-        fireEvent.press(overviewText);
+        const visibleText = getByTestId("movie-overview-text");
+        expect(visibleText.props.numberOfLines).toBe(3);
 
-        expect(overviewText).toBeTruthy();
+        // Simulate initial layout measurement from the hidden un-clamped Text
+        const measureText = getByTestId("movie-overview-text-measure", { includeHiddenElements: true });
+        fireEvent(measureText, "textLayout", {
+            nativeEvent: { lines: [{}, {}, {}, {}] },
+        });
+
+        expect(getByText("movies.detail.seeMore")).toBeTruthy();
+
+        fireEvent.press(visibleText);
+        expect(visibleText.props.numberOfLines).toBeUndefined();
+        expect(getByText("movies.detail.seeLess")).toBeTruthy();
+
+        fireEvent.press(visibleText);
+        expect(visibleText.props.numberOfLines).toBe(3);
+        expect(queryByText("movies.detail.seeMore")).toBeTruthy();
+    });
+
+    it("should not show seeMore when text is 3 lines or shorter", () => {
+        const { getByTestId, queryByText } = render(<MovieOverview movie={{ overview: "Kısa açıklama." } as any} />);
+
+        const measureText = getByTestId("movie-overview-text-measure", { includeHiddenElements: true });
+        fireEvent(measureText, "textLayout", {
+            nativeEvent: { lines: [{}, {}, {}] },
+        });
+
+        expect(queryByText("movies.detail.seeMore")).toBeNull();
     });
 });
