@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { HomeService, HomeData } from "@/services/home.service";
+import { getErrorMessage } from "@/utils/api.utils";
 
 interface UseHomeReturn {
     data: HomeData | null;
@@ -25,7 +26,7 @@ export const useHome = (): UseHomeReturn => {
         data: data ?? null,
         isLoading,
         isRefetching,
-        error: error ? (error instanceof Error ? error.message : "Sunucuya bağlanılamadı.") : null,
+        error: error ? getErrorMessage(error) : null,
         refetch,
     };
 };

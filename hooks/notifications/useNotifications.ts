@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { notificationService, NotificationsData } from "@/services/notification.service";
+import { getErrorMessage } from "@/utils/api.utils";
 import { NotificationItem } from "@/components/notifications/types";
 
 export interface UseNotificationsReturn {
@@ -173,7 +174,7 @@ export const useNotifications = (): UseNotificationsReturn => {
         notifications,
         isLoading,
         isRefetching,
-        error: error ? (error instanceof Error ? error.message : "Sunucuya bağlanılamadı.") : null,
+        error: error ? getErrorMessage(error) : null,
         refetch: handleRefetch,
         acceptRequest: handleAcceptRequest,
         declineRequest: handleDeclineRequest,
